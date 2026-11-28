@@ -160,4 +160,6 @@
     <string name="repeat">Repetir</string>
     <string name="favorite">Favorito</string>
     <string name="sleep_timer">Temporizador de suspensão</string>
+    <string name="lyrics_fading_edges">Desvanecer as extremidades da letra</string>
+    <string name="lyrics_fading_edges_desc">Desvanece a letra no topo e no fundo da página em ecrã inteiro.</string>
 </resources>

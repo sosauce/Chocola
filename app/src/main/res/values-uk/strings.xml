@@ -164,4 +164,6 @@
     <string name="repeat">Повтор</string>
     <string name="favorite">Улюблене</string>
     <string name="sleep_timer">Таймер сну</string>
+    <string name="lyrics_fading_edges">Плавне зникання тексту на краях</string>
+    <string name="lyrics_fading_edges_desc">Поступово приховувати рядки біля верхнього й нижнього країв повноекранної сторінки тексту.</string>
 </resources>

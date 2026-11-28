@@ -223,4 +223,6 @@
     <string name="repeat">تكرار</string>
     <string name="favorite">المفضلة</string>
     <string name="sleep_timer">مؤقت النوم</string>
+    <string name="lyrics_fading_edges">تلاشي حواف كلمات الأغنية</string>
+    <string name="lyrics_fading_edges_desc">تتلاشى كلمات الأغنية تدريجيًا عند أعلى صفحة الكلمات بملء الشاشة وأسفلها.</string>
 </resources>

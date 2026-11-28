@@ -212,4 +212,6 @@
     <string name="repeat">Ulangi</string>
     <string name="favorite">Favorit</string>
     <string name="sleep_timer">Timer tidur</string>
+    <string name="lyrics_fading_edges">Pudarkan tepi lirik</string>
+    <string name="lyrics_fading_edges_desc">Pudarkan lirik di bagian atas dan bawah halaman lirik layar penuh.</string>
 </resources>

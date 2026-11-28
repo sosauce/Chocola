@@ -229,4 +229,6 @@
     <string name="repeat">Répéter</string>
     <string name="favorite">Favori</string>
     <string name="sleep_timer">Minuteur de sommeil</string>
+    <string name="lyrics_fading_edges">Fondre les bords des paroles</string>
+    <string name="lyrics_fading_edges_desc">Estompe les paroles en haut et en bas de la page en plein écran.</string>
 </resources>

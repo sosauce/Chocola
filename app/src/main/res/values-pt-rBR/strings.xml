@@ -157,4 +157,6 @@
     <string name="repeat">Repetir</string>
     <string name="favorite">Favorito</string>
     <string name="sleep_timer">Timer de desligamento</string>
+    <string name="lyrics_fading_edges">Esmaecer as bordas da letra</string>
+    <string name="lyrics_fading_edges_desc">Esmaece a letra na parte superior e inferior da tela cheia.</string>
 </resources>

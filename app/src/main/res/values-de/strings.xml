@@ -200,4 +200,6 @@
     <string name="repeat">Wiederholen</string>
     <string name="favorite">Favorit</string>
     <string name="sleep_timer">Schlaf-Timer</string>
+    <string name="lyrics_fading_edges">Liedtext an den Rändern ausblenden</string>
+    <string name="lyrics_fading_edges_desc">Liedtext am oberen und unteren Rand der Vollbildansicht ausblenden.</string>
 </resources>

@@ -246,4 +246,6 @@
     <string name="repeat">Korda</string>
     <string name="favorite">Lemmik</string>
     <string name="sleep_timer">Unetaimer</string>
+    <string name="lyrics_fading_edges">Laulusõnade servade hajutamine</string>
+    <string name="lyrics_fading_edges_desc">Hajuta laulusõnad täisekraanivaate üla- ja alaservas.</string>
 </resources>

@@ -161,4 +161,6 @@
     <string name="repeat">تکرار</string>
     <string name="favorite">موردعلاقه</string>
     <string name="sleep_timer">زمان‌سنج خواب</string>
+    <string name="lyrics_fading_edges">محو لبه‌های متن آهنگ</string>
+    <string name="lyrics_fading_edges_desc">متن آهنگ را در بالا و پایین صفحهٔ تمام‌صفحه به‌تدریج محو کن.</string>
 </resources>

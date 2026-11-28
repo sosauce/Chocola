@@ -34,4 +34,6 @@
     <string name="repeat">दोहोर्याउनुहोस्</string>
     <string name="favorite">मनपर्ने</string>
     <string name="sleep_timer">स्लिप टाइमर</string>
+    <string name="lyrics_fading_edges">गीतका किनारहरू मधुरो पार्नुहोस्</string>
+    <string name="lyrics_fading_edges_desc">पूरा स्क्रिनको गीत पृष्ठको माथि र तल गीतका शब्दहरू क्रमशः मधुरो पार्नुहोस्।</string>
 </resources>

@@ -216,4 +216,6 @@
     <string name="repeat">Tekrarla</string>
     <string name="favorite">Favori</string>
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
+    <string name="lyrics_fading_edges">Şarkı sözü kenarlarını soldur</string>
+    <string name="lyrics_fading_edges_desc">Tam ekran şarkı sözü sayfasının üst ve alt kenarlarındaki sözleri soldur.</string>
 </resources>

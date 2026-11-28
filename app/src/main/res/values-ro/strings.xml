@@ -35,4 +35,6 @@
     <string name="repeat">Repetare</string>
     <string name="favorite">Favorit</string>
     <string name="sleep_timer">Temporizator de somn</string>
+    <string name="lyrics_fading_edges">Estompează marginile versurilor</string>
+    <string name="lyrics_fading_edges_desc">Estompează versurile în partea de sus și de jos a paginii pe tot ecranul.</string>
 </resources>

@@ -179,4 +179,6 @@
     <string name="repeat">Ripeti</string>
     <string name="favorite">Preferito</string>
     <string name="sleep_timer">Timer di spegnimento</string>
+    <string name="lyrics_fading_edges">Dissolvenza ai bordi del testo</string>
+    <string name="lyrics_fading_edges_desc">Sfuma il testo nella parte superiore e inferiore della pagina a schermo intero.</string>
 </resources>

@@ -212,4 +212,6 @@
     <string name="repeat">Повтор</string>
     <string name="favorite">Избранное</string>
     <string name="sleep_timer">Таймер сна</string>
+    <string name="lyrics_fading_edges">Плавное исчезновение текста по краям</string>
+    <string name="lyrics_fading_edges_desc">Плавно скрывать строки у верхнего и нижнего краёв полноэкранной страницы текста.</string>
 </resources>

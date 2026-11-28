@@ -159,4 +159,6 @@
     <string name="repeat">Lặp lại</string>
     <string name="favorite">Yêu thích</string>
     <string name="sleep_timer">Hẹn giờ ngủ</string>
+    <string name="lyrics_fading_edges">Làm mờ viền lời bài hát</string>
+    <string name="lyrics_fading_edges_desc">Làm mờ lời bài hát ở mép trên và dưới của trang lời bài hát toàn màn hình.</string>
 </resources>

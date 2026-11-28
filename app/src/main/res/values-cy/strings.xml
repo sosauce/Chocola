@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="lyrics_fading_edges">Pylu ymylon geiriau\'r gân</string>
+    <string name="lyrics_fading_edges_desc">Pylu geiriau\'r gân ar frig a gwaelod y dudalen sgrin lawn.</string>
 </resources>

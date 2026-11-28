@@ -258,4 +258,6 @@
     <string name="repeat">Powtarzaj</string>
     <string name="favorite">Ulubione</string>
     <string name="sleep_timer">Wyłącznik czasowy</string>
+    <string name="lyrics_fading_edges">Zanikanie krawędzi tekstu</string>
+    <string name="lyrics_fading_edges_desc">Stopniowo wygaszaj tekst u góry i u dołu widoku pełnoekranowego.</string>
 </resources>

@@ -163,4 +163,6 @@
     <string name="repeat">Repetir</string>
     <string name="favorite">Favorito</string>
     <string name="sleep_timer">Temporizador de apagado</string>
+    <string name="lyrics_fading_edges">Desvanecer bordes de la letra</string>
+    <string name="lyrics_fading_edges_desc">Desvanece la letra en los bordes superior e inferior de la pantalla completa.</string>
 </resources>

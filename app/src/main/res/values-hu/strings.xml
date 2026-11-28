@@ -19,4 +19,6 @@
     <string name="repeat">Ismétlés</string>
     <string name="favorite">Kedvenc</string>
     <string name="sleep_timer">Elalvási időzítő</string>
+    <string name="lyrics_fading_edges">Dalszöveg széleinek elhalványítása</string>
+    <string name="lyrics_fading_edges_desc">A dalszöveg fokozatosan elhalványul a teljes képernyős oldal tetején és alján.</string>
 </resources>
