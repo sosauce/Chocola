@@ -17,6 +17,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
@@ -26,12 +27,12 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.components.PlayPauseButton
 import com.sosauce.chocola.core.domain.player.MusicState
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.navigation.Screen
+import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFadingEdges
 import com.sosauce.chocola.core.presentation.util.selfAlignHorizontally
 import com.sosauce.nekobites.animations.AnimatedFab
 
@@ -42,6 +43,14 @@ fun LyricsScreen(
     musicState: MusicState,
     onHandlePlayerActions: (PlayerActions) -> Unit
 ) {
+    val fadingEdges by rememberLyricsFadingEdges()
+    val emptyLyrics: @Composable () -> Unit = {
+        DefaultEmptyLyricsScreen(
+            onNavigate = onNavigate,
+            musicState = musicState,
+            onHandlePlayerActions = onHandlePlayerActions
+        )
+    }
     Scaffold(
         bottomBar = {
             HorizontalFloatingToolbar(
@@ -83,10 +92,17 @@ fun LyricsScreen(
             }
         }
     ) { paddingValues ->
-        BoxWithConstraints(Modifier.padding(paddingValues).fillMaxSize()) {
+        if (!fadingEdges || musicState.lyrics.isEmpty()) {
             LyricsList(
-                modifier = if (musicState.lyrics.isNotEmpty()) {
-                    Modifier
+                contentPadding = paddingValues,
+                musicState = musicState,
+                onHandlePlayerActions = onHandlePlayerActions,
+                emptyLyrics = emptyLyrics
+            )
+        } else {
+            BoxWithConstraints(Modifier.padding(paddingValues).fillMaxSize()) {
+                LyricsList(
+                    modifier = Modifier
                         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                         .drawWithContent {
                             drawContent()
@@ -108,21 +124,13 @@ fun LyricsScreen(
                                 ),
                                 blendMode = BlendMode.DstIn
                             )
-                        }
-                } else Modifier,
-                contentPadding = if (musicState.lyrics.isNotEmpty()) {
-                    PaddingValues(vertical = maxHeight / 2)
-                } else PaddingValues(0.dp),
-                musicState = musicState,
-                onHandlePlayerActions = onHandlePlayerActions,
-                emptyLyrics = {
-                    DefaultEmptyLyricsScreen(
-                        onNavigate = onNavigate,
-                        musicState = musicState,
-                        onHandlePlayerActions = onHandlePlayerActions
-                    )
-                }
-            )
+                        },
+                    contentPadding = PaddingValues(vertical = maxHeight / 2),
+                    musicState = musicState,
+                    onHandlePlayerActions = onHandlePlayerActions,
+                    emptyLyrics = emptyLyrics
+                )
+            }
         }
     }
 

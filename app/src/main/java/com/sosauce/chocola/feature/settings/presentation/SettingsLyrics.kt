@@ -19,6 +19,7 @@ import com.sosauce.chocola.core.designsystem.LyricsAlignment
 import com.sosauce.chocola.core.presentation.preferences.rememberArtLyrics
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsAlignment
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFontSize
+import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFadingEdges
 import com.sosauce.nekobites.components.settings.SelectableTile
 import com.sosauce.nekobites.components.settings.SettingsGroup
 import com.sosauce.nekobites.components.settings.SettingsPicker
@@ -30,6 +31,7 @@ fun ColumnScope.SettingsLyrics() {
     var lyricsAlignment by rememberLyricsAlignment()
     var lyricsFontSize by rememberLyricsFontSize()
     var artLyrics by rememberArtLyrics()
+    var fadingEdges by rememberLyricsFadingEdges()
 
     val alignments = listOf(
         AlignmentOption(LyricsAlignment.START, R.drawable.align_left, R.string.start),
@@ -58,6 +60,12 @@ fun ColumnScope.SettingsLyrics() {
             value = lyricsFontSize,
             range = 20..30,
             onValueChange = { lyricsFontSize = it }
+        )
+        SettingsSwitch(
+            title = stringResource(R.string.lyrics_fading_edges),
+            description = stringResource(R.string.lyrics_fading_edges_desc),
+            checked = fadingEdges,
+            onCheckedChange = { fadingEdges = it }
         )
         SettingsSwitch(
             title = stringResource(R.string.art_lyrics),

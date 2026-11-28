@@ -163,6 +163,8 @@
     <string name="rescan_tracks_desc">This will force Android to rescan all files on the device</string>
     <string name="generic_error">An error occurred!</string>
     <string name="art_lyrics">Art lyrics</string>
+    <string name="lyrics_fading_edges">Fade lyric edges</string>
+    <string name="lyrics_fading_edges_desc">Fade lyrics at the top and bottom of the full-screen lyrics page.</string>
     <string name="art_lyrics_desc">Shows lyrics directly on the artwork instead of a separate page. Click the artwork to view lyrics.</string>
     <string name="play_next">Play next</string>
     <string name="default_launch_screen">Default launch screen</string>
