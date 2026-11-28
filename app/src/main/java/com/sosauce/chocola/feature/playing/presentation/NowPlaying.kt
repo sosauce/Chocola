@@ -48,6 +48,7 @@ import com.sosauce.chocola.core.presentation.components.TitleAndArtist
 import com.sosauce.chocola.core.presentation.components.dialogs.tracksDetails.TracksDetailsDialog
 import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberHiddenNowPlayingButtons
+import com.sosauce.chocola.core.presentation.preferences.rememberAnimatedArtBackground
 import com.sosauce.chocola.core.presentation.preferences.rememberIsLandscape
 import com.sosauce.chocola.core.presentation.preferences.rememberSnapSpeedAndPitch
 import com.sosauce.chocola.core.presentation.preferences.rememberUseArtAsBackground
@@ -123,6 +124,7 @@ private fun NowPlayingContent(
     var showPlaylistDialog by remember { mutableStateOf(false) }
     var showDetailsDialog by remember { mutableStateOf(false) }
     val useArtBackground by rememberUseArtAsBackground()
+    val animatedArtBackground by rememberAnimatedArtBackground()
 
 
     if (showDetailsDialog) {
@@ -216,7 +218,9 @@ private fun NowPlayingContent(
     ) { paddingValues ->
 
 
-        if (useArtBackground) {
+        if (animatedArtBackground) {
+            AnimatedArtworkBackground(artUri = musicState.track.artUri)
+        } else if (useArtBackground) {
             AsyncImage(
                 model = musicState.track.artUri,
                 contentDescription = null,

@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ALBUM_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_ENABLE_GESTURES
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_SHOW_CONTROLS
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ANIMATED_ART_BACKGROUND
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTIST_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTWORK_SHAPE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ART_AS_BACKGROUND
@@ -114,6 +115,10 @@ fun rememberArtworkShape() =
 @Composable
 fun rememberUseArtAsBackground() =
     rememberPreference(key = ART_AS_BACKGROUND, defaultValue = false)
+
+@Composable
+fun rememberAnimatedArtBackground() =
+    rememberPreference(key = ANIMATED_ART_BACKGROUND, defaultValue = false)
 
 @Composable
 fun rememberUseTurntable() =

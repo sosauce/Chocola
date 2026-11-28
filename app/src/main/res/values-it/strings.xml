@@ -179,4 +179,6 @@
     <string name="repeat">Ripeti</string>
     <string name="favorite">Preferito</string>
     <string name="sleep_timer">Timer di spegnimento</string>
+    <string name="animated_art_background">Colori animati della copertina</string>
+    <string name="animated_art_background_desc">Usa una sfumatura animata basata sulla copertina. Sostituisce lo sfondo della copertina quando attiva.</string>
 </resources>

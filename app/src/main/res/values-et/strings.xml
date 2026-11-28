@@ -246,4 +246,6 @@
     <string name="repeat">Korda</string>
     <string name="favorite">Lemmik</string>
     <string name="sleep_timer">Unetaimer</string>
+    <string name="animated_art_background">Animeeritud kaanepildi värvid</string>
+    <string name="animated_art_background_desc">Kasuta kaanepildil põhinevat liikuvat värviüleminekut. Sisselülitatuna asendab see kaanepildi tausta.</string>
 </resources>

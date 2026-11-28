@@ -19,4 +19,6 @@
     <string name="repeat">Ismétlés</string>
     <string name="favorite">Kedvenc</string>
     <string name="sleep_timer">Elalvási időzítő</string>
+    <string name="animated_art_background">Borító animált színei</string>
+    <string name="animated_art_background_desc">A borítón alapuló mozgó színátmenetet használ. Bekapcsolva felváltja a borító hátterét.</string>
 </resources>

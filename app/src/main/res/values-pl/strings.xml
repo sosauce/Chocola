@@ -258,4 +258,6 @@
     <string name="repeat">Powtarzaj</string>
     <string name="favorite">Ulubione</string>
     <string name="sleep_timer">Wyłącznik czasowy</string>
+    <string name="animated_art_background">Animowane kolory okładki</string>
+    <string name="animated_art_background_desc">Użyj ruchomego gradientu opartego na okładce. Po włączeniu zastępuje tło okładki.</string>
 </resources>

@@ -22,6 +22,7 @@ import com.sosauce.chocola.core.designsystem.ArtworkShape
 import com.sosauce.chocola.core.designsystem.ThumbStyle
 import com.sosauce.chocola.core.designsystem.TrackStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberArtworkShape
+import com.sosauce.chocola.core.presentation.preferences.rememberAnimatedArtBackground
 import com.sosauce.chocola.core.presentation.preferences.rememberCarousel
 import com.sosauce.chocola.core.presentation.preferences.rememberCenterTitle
 import com.sosauce.chocola.core.presentation.preferences.rememberDynamicDuration
@@ -46,6 +47,7 @@ fun ColumnScope.SettingsNowPlaying() {
     var thumbStyle by rememberThumbStyle()
     var trackStyle by rememberTrackStyle()
     var useArtBackground by rememberUseArtAsBackground()
+    var animatedArtBackground by rememberAnimatedArtBackground()
     var useTurntable by rememberUseTurntable()
     var dynamicDuration by rememberDynamicDuration()
     var shapeMorph by rememberNowPlayingShapeMorph()
@@ -114,6 +116,12 @@ fun ColumnScope.SettingsNowPlaying() {
             title = stringResource(R.string.art_as_bg),
             checked = useArtBackground,
             onCheckedChange = { useArtBackground = !useArtBackground }
+        )
+        SettingsSwitch(
+            title = stringResource(R.string.animated_art_background),
+            description = stringResource(R.string.animated_art_background_desc),
+            checked = animatedArtBackground,
+            onCheckedChange = { animatedArtBackground = it }
         )
         SettingsSwitch(
             checked = useTurntable,
