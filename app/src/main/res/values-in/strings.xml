@@ -212,4 +212,6 @@
     <string name="repeat">Ulangi</string>
     <string name="favorite">Favorit</string>
     <string name="sleep_timer">Timer tidur</string>
+    <string name="animated_art_background">Warna sampul animasi</string>
+    <string name="animated_art_background_desc">Gunakan gradasi bergerak berdasarkan sampul. Menggantikan latar sampul saat diaktifkan.</string>
 </resources>

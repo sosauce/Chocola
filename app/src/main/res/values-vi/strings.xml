@@ -159,4 +159,6 @@
     <string name="repeat">Lặp lại</string>
     <string name="favorite">Yêu thích</string>
     <string name="sleep_timer">Hẹn giờ ngủ</string>
+    <string name="animated_art_background">Màu ảnh bìa chuyển động</string>
+    <string name="animated_art_background_desc">Dùng dải màu chuyển động dựa trên ảnh bìa. Khi bật, tùy chọn này thay thế nền ảnh bìa.</string>
 </resources>

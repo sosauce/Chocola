@@ -223,4 +223,6 @@
     <string name="repeat">تكرار</string>
     <string name="favorite">المفضلة</string>
     <string name="sleep_timer">مؤقت النوم</string>
+    <string name="animated_art_background">ألوان متحركة من الغلاف</string>
+    <string name="animated_art_background_desc">استخدم تدرجًا متحركًا من ألوان الغلاف. يحل محل خلفية الغلاف عند تفعيله.</string>
 </resources>
