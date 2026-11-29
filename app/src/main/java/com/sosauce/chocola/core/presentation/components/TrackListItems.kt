@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sosauce.chocola.core.designsystem.components.SelectOverlayAction
-import com.sosauce.chocola.core.designsystem.components.SelectOverlayItem
+import com.sosauce.nekobites.components.SelectOverlayAction
+import com.sosauce.nekobites.components.SelectOverlayItem
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.player.PlaySource
 import com.sosauce.chocola.core.domain.player.PlayerActions
