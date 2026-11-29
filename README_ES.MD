@@ -81,7 +81,7 @@ Puede encontrar una copia de la Licencia Pública General GNU v3 [aquí](https:/
 
 ---
 
-Para empezar a contribuir, consulte el [readme de introducción](https://github.com/sosauce/Chocola/blob/main/GET_STARTED.md).
+Para empezar a contribuir, consulte la [guía de contribución](https://github.com/sosauce/Chocola/blob/main/CONTRIBUTING.md).
 
 ---
 

@@ -93,7 +93,7 @@ You can find a copy of the GNU General Public License v3 [here](https://www.gnu.
 
 
 ---
-To get started with contributing, please check the [get started readme](https://github.com/sosauce/Chocola/blob/main/GET_STARTED.md)
+To get started with contributing, please check the [contributing guide](https://github.com/sosauce/Chocola/blob/main/CONTRIBUTING.md)
 
 ---
 
