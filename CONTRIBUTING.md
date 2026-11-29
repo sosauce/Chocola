@@ -29,12 +29,12 @@ Thank you for taking the time to contribute and improve Chocola ❤️
 
 ## UI & Design Guidelines
 
-Chocola follows the CuteApps UI guidelines:
+Chocola follows the NekoApps UI guidelines:
 
-- **Clutter-free experience:** Avoid adding unnecessary elements. Reuse or enhance existing controls where possible—for example, the flashing music icon in the search bar signals that it is interactive, and the seek-to-previous button automatically becomes a restart button 10 seconds into a song instead of adding a separate button.
+- **Clutter-free experience:** Avoid adding unnecessary elements. Reuse or enhance existing controls where possible - for example, the flashing music icon in the search bar signals that it is interactive, and the seek-to-previous button automatically becomes a restart button 10 seconds into a song instead of adding a separate button.
 - **Make things clear:** Any new feature should have an obvious purpose, clear text or descriptions, and an accurate icon.
-- **Landscape support:** CuteApps **must** be fully compatible with landscape mode. If a portrait layout does not adapt well to landscape, provide a dedicated landscape layout.
-- **Creativity:** While not mandatory, feel free to be creative when designing screens or interactions—try fresh ideas!
+- **Landscape support:** NekoApps **must** be fully compatible with landscape mode. If a portrait layout does not adapt well to landscape, provide a dedicated landscape layout.
+- **Creativity:** While not mandatory, feel free to be creative when designing screens or interactions - try fresh ideas!
 
 ### NekoBites UI Library
 
@@ -47,7 +47,7 @@ Chocola uses the **NekoBites** library (`io.github.sosauce:nekobites`) for UI co
 - **Keep PRs focused and small:** Address one feature, improvement, or bug fix per pull request.
 - **Test your changes:** Verify your changes on a real Android device or emulator before opening a PR.
 - **Include media for UI changes:** Attach screenshots or screen recordings for any visual or UI changes.
-- **Use resources and theme colors:** Put all user-facing text in Android string resources (`strings.xml`) and use theme colors—never hardcode user-facing strings or colors.
+- **Use resources and theme colors:** Put all user-facing text in Android string resources (`strings.xml`) and use theme colors - never hardcode user-facing strings or colors.
 - **Follow project conventions:** Match the project's existing architecture, package layout, and conventions (see [AGENTS.md](AGENTS.md)).
 
 ### AI Usage Disclosure
