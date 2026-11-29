@@ -96,6 +96,6 @@
     <string name="repeat">Repeteix</string>
     <string name="favorite">Preferit</string>
     <string name="sleep_timer">Temporitzador de son</string>
-    <string name="animated_art_background">Colors animats de la portada</string>
-    <string name="animated_art_background_desc">Mostra un degradat animat basat en la portada. Substitueix el fons de portada mentre està activat.</string>
+    <string name="lyrics_fading_edges">Esvaeix les vores de la lletra</string>
+    <string name="lyrics_fading_edges_desc">Esvaeix la lletra a la part superior i inferior de la pantalla completa.</string>
 </resources>

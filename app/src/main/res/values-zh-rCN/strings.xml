@@ -149,6 +149,8 @@
     <string name="rescan_tracks_desc">这将强制 Android 重新扫描设备上的所有文件</string>
     <string name="generic_error">发生错误！</string>
     <string name="art_lyrics">艺术歌词</string>
+    <string name="lyrics_fading_edges">歌词边缘渐隐</string>
+    <string name="lyrics_fading_edges_desc">让全屏歌词页面顶部和底部的歌词逐渐淡出。</string>
     <string name="art_lyrics_desc">直接在专辑封面图上显示歌词，无需跳转至单独页面。点击封面图即可查看歌词。</string>
     <plurals name="delete_playlists">
         <item quantity="other">删除播放列表</item>

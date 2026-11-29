@@ -160,6 +160,6 @@
     <string name="repeat">Repetir</string>
     <string name="favorite">Favorito</string>
     <string name="sleep_timer">Temporizador de suspensão</string>
-    <string name="animated_art_background">Cores animadas da capa</string>
-    <string name="animated_art_background_desc">Usa um degradê animado baseado na capa. Substitui o fundo da capa quando ativado.</string>
+    <string name="lyrics_fading_edges">Desvanecer as extremidades da letra</string>
+    <string name="lyrics_fading_edges_desc">Desvanece a letra no topo e no fundo da página em ecrã inteiro.</string>
 </resources>

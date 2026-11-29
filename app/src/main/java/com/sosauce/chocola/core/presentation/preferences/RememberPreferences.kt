@@ -28,6 +28,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.INITIAL_SCREEN
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.KEEP_ALIVE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LYRICS_ALIGNMENT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LYRICS_FONT_SIZE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LYRICS_FADING_EDGES
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.MATCH_CASE_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.MIN_TRACK_DURATION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NEW_FOLDER_POLICY
@@ -187,6 +188,10 @@ fun rememberLyricsAlignment() =
 @Composable
 fun rememberLyricsFontSize() =
     rememberPreference(key = LYRICS_FONT_SIZE, defaultValue = 22)
+
+@Composable
+fun rememberLyricsFadingEdges() =
+    rememberPreference(key = LYRICS_FADING_EDGES, defaultValue = false)
 
 @Composable
 fun rememberSortArtistsAscending() =

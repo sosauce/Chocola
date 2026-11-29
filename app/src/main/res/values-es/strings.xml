@@ -163,6 +163,6 @@
     <string name="repeat">Repetir</string>
     <string name="favorite">Favorito</string>
     <string name="sleep_timer">Temporizador de apagado</string>
-    <string name="animated_art_background">Colores animados de la portada</string>
-    <string name="animated_art_background_desc">Usa un degradado animado basado en la portada. Sustituye el fondo de portada mientras está activado.</string>
+    <string name="lyrics_fading_edges">Desvanecer bordes de la letra</string>
+    <string name="lyrics_fading_edges_desc">Desvanece la letra en los bordes superior e inferior de la pantalla completa.</string>
 </resources>

@@ -50,6 +50,6 @@
     <string name="repeat">تكرار</string>
     <string name="favorite">المفضلة</string>
     <string name="sleep_timer">مؤقت النوم</string>
-    <string name="animated_art_background">ألوان متحركة من الغلاف</string>
-    <string name="animated_art_background_desc">استخدم تدرجًا متحركًا من ألوان الغلاف. بيحل محل خلفية الغلاف لما يتفعّل.</string>
+    <string name="lyrics_fading_edges">تلاشي أطراف كلمات الأغنية</string>
+    <string name="lyrics_fading_edges_desc">خلّي كلمات الأغنية تتلاشى تدريجيًا عند أعلى وأسفل صفحة الكلمات بملء الشاشة.</string>
 </resources>
