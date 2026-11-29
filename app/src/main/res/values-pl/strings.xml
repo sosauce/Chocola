@@ -14,7 +14,7 @@
     <string name="no_artists_found">Nie znaleziono artystów!</string>
     <string name="artwork">Okładka</string>
     <string name="artists">Wykonawcy</string>
-    <string name="albums">Album</string>
+    <string name="albums">Albumy</string>
     <string name="app_icon">Ikona aplikacji</string>
     <string name="close">Zamknij</string>
     <string name="request_permission">Przyznaj uprawnienia</string>

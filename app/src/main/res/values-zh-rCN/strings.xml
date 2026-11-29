@@ -168,6 +168,8 @@
     <string name="click_hint">点击我！</string>
     <string name="add_queue">添加到队列</string>
     <string name="art_as_bg">封面作为背景</string>
+    <string name="animated_art_background">封面动态渐变背景</string>
+    <string name="animated_art_background_desc">根据封面颜色显示流动渐变。开启时会替代封面背景。</string>
     <string name="no_artist_desc">没有歌手也不用在意，反正你唱得比他们好</string>
     <string name="lyrics">歌词</string>
     <string name="its_empty_here">这里空空的</string>
@@ -219,4 +221,5 @@
     <string name="repeat">重复</string>
     <string name="favorite">收藏</string>
     <string name="sleep_timer">睡眠定时器</string>
+    <string name="support">支持</string>
 </resources>

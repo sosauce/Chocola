@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.sosauce.chocola.R
-import com.sosauce.chocola.core.designsystem.components.SelectOverlayAction
+import com.sosauce.nekobites.components.SelectOverlayAction
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.components.dialogs.DeletionDialog

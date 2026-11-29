@@ -9,15 +9,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.sosauce.chocola.R
 import com.sosauce.chocola.app.navigation.Nav
 import com.sosauce.chocola.core.data.library.FoldersClassifier
 import com.sosauce.chocola.core.data.local.PlaylistCleanup
-import com.sosauce.chocola.core.designsystem.components.SelectOverlayHost
-import com.sosauce.chocola.core.designsystem.components.rememberSelectOverlayState
+import com.sosauce.nekobites.components.SelectOverlayHost
+import com.sosauce.nekobites.components.rememberSelectOverlayState
 import com.sosauce.chocola.core.designsystem.theme.ChocolaTheme
 import com.sosauce.chocola.core.presentation.player.MusicViewModel
 import com.sosauce.chocola.core.presentation.util.hasMusicPermission
@@ -61,7 +63,10 @@ class MainActivity : ComponentActivity() {
                         }
                     }
 
-                    SelectOverlayHost(state = rememberSelectOverlayState()) {
+                    SelectOverlayHost(
+                        state = rememberSelectOverlayState(),
+                        selectLabel = stringResource(R.string.select)
+                    ) {
                         Nav(
                             musicViewModel = musicViewModel
                         )
