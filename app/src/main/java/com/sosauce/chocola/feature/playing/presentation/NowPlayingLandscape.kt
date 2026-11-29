@@ -36,6 +36,7 @@ import com.sosauce.chocola.core.presentation.components.TitleAndArtist
 import com.sosauce.chocola.core.presentation.components.dialogs.tracksDetails.TracksDetailsDialog
 import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberSnapSpeedAndPitch
+import com.sosauce.chocola.core.presentation.preferences.rememberAnimatedArtBackground
 import com.sosauce.chocola.feature.playing.presentation.components.Artwork
 import com.sosauce.chocola.feature.playing.presentation.components.PlayingTopRow
 import com.sosauce.chocola.feature.playing.presentation.components.QuickActionsRow
@@ -53,6 +54,7 @@ fun NowPlayingLandscape(
     var showPlaylistDialog by remember { mutableStateOf(false) }
 
     var showDetailsDialog by remember { mutableStateOf(false) }
+    val animatedArtBackground by rememberAnimatedArtBackground()
 
     Scaffold { paddingValues ->
 
@@ -81,6 +83,9 @@ fun NowPlayingLandscape(
             )
         }
 
+        if (animatedArtBackground) {
+            AnimatedArtworkBackground(artUri = musicState.track.artUri)
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier

@@ -34,4 +34,6 @@
     <string name="repeat">दोहोर्याउनुहोस्</string>
     <string name="favorite">मनपर्ने</string>
     <string name="sleep_timer">स्लिप टाइमर</string>
+    <string name="animated_art_background">कभरका गतिशील रङहरू</string>
+    <string name="animated_art_background_desc">कभरमा आधारित गतिशील रङ प्रयोग गर्नुहोस्। सक्षम हुँदा यसले कभरको पृष्ठभूमि बदल्छ।</string>
 </resources>
