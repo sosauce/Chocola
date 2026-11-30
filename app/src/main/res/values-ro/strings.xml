@@ -37,4 +37,5 @@
     <string name="sleep_timer">Temporizator de somn</string>
     <string name="lyrics_fading_edges">Estompează marginile versurilor</string>
     <string name="lyrics_fading_edges_desc">Estompează versurile în partea de sus și de jos a paginii pe tot ecranul.</string>
+    <string name="equalizer_unavailable">Efectul audio al dispozitivului nu este disponibil. Egalizatorul nu poate fi folosit.</string>
 </resources>

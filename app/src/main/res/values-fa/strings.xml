@@ -163,4 +163,5 @@
     <string name="sleep_timer">زمان‌سنج خواب</string>
     <string name="lyrics_fading_edges">محو لبه‌های متن آهنگ</string>
     <string name="lyrics_fading_edges_desc">متن آهنگ را در بالا و پایین صفحهٔ تمام‌صفحه به‌تدریج محو کن.</string>
+    <string name="equalizer_unavailable">افکت صوتی دستگاه در دسترس نیست. اکولایزر قابل استفاده نیست.</string>
 </resources>

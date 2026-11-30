@@ -36,4 +36,5 @@
     <string name="sleep_timer">स्लिप टाइमर</string>
     <string name="lyrics_fading_edges">गीतका किनारहरू मधुरो पार्नुहोस्</string>
     <string name="lyrics_fading_edges_desc">पूरा स्क्रिनको गीत पृष्ठको माथि र तल गीतका शब्दहरू क्रमशः मधुरो पार्नुहोस्।</string>
+    <string name="equalizer_unavailable">उपकरणको अडियो प्रभाव उपलब्ध छैन। इक्वेलाइजर प्रयोग गर्न सकिँदैन।</string>
 </resources>

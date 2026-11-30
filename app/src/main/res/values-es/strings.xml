@@ -165,4 +165,5 @@
     <string name="sleep_timer">Temporizador de apagado</string>
     <string name="lyrics_fading_edges">Desvanecer bordes de la letra</string>
     <string name="lyrics_fading_edges_desc">Desvanece la letra en los bordes superior e inferior de la pantalla completa.</string>
+    <string name="equalizer_unavailable">El efecto de audio del dispositivo no está disponible. No se puede usar el ecualizador.</string>
 </resources>
