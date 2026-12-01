@@ -231,4 +231,11 @@
     <string name="sleep_timer">Minuteur de sommeil</string>
     <string name="lyrics_fading_edges">Fondre les bords des paroles</string>
     <string name="lyrics_fading_edges_desc">Estompe les paroles en haut et en bas de la page en plein écran.</string>
+    <string name="favorite_playlists">Favoris</string>
+    <string name="other_playlists">Listes de lecture</string>
+    <string name="select">Selectionner</string>
+    <string name="enable_gestures">Activer les gestes</string>
+    <string name="enable_gestures_desc">Si désactivé, tu peux toujous fermer l\'écran en appuyant deux fois dessus.</string>
+    <string name="add_favorite">Ajouter aux favoris</string>
+    <string name="remove_favorite">Retirer des favoris</string>
 </resources>
