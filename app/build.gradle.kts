@@ -21,7 +21,11 @@ androidComponents {
 
 android {
     namespace = "com.sosauce.chocola"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.sosauce.cutemusic"

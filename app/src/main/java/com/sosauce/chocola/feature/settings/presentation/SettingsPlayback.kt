@@ -27,6 +27,7 @@ import androidx.compose.material3.VerticalSlider
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -150,6 +151,7 @@ private fun EqualizerBand(
         value = gain,
         trackRange = -15f..15f
     )
+    LaunchedEffect(gain) { sliderState.value = gain }
     val label =
         if (frequency >= 1000) "${frequency.toInt() / 1000}kHz" else "${frequency.toInt()}Hz"
 
