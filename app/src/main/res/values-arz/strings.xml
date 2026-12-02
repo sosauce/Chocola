@@ -52,4 +52,5 @@
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="lyrics_fading_edges">تلاشي أطراف كلمات الأغنية</string>
     <string name="lyrics_fading_edges_desc">خلّي كلمات الأغنية تتلاشى تدريجيًا عند أعلى وأسفل صفحة الكلمات بملء الشاشة.</string>
+    <string name="equalizer_unavailable">مؤثر الصوت في الجهاز مش متاح. مش ممكن استخدام معادل الصوت.</string>
 </resources>

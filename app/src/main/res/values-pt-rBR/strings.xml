@@ -159,4 +159,5 @@
     <string name="sleep_timer">Timer de desligamento</string>
     <string name="lyrics_fading_edges">Esmaecer as bordas da letra</string>
     <string name="lyrics_fading_edges_desc">Esmaece a letra na parte superior e inferior da tela cheia.</string>
+    <string name="equalizer_unavailable">O efeito de áudio do dispositivo está indisponível. Não é possível usar o equalizador.</string>
 </resources>

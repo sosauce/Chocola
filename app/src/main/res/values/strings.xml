@@ -300,4 +300,5 @@
     <string name="github" translatable="false">GitHub</string>
     <string name="settings_alignment">Alignment</string>
     <string name="settings_eq_presets">Presets</string>
+    <string name="equalizer_unavailable">The device audio effect is unavailable. The equalizer cannot be used.</string>
 </resources>

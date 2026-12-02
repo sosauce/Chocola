@@ -24,6 +24,11 @@ class PlaybackSettingsViewModel(
 
     init {
         viewModelScope.launch {
+            equalizerManager.availability.collectLatest { available ->
+                _state.update { it.copy(equalizerAvailable = available) }
+            }
+        }
+        viewModelScope.launch {
             equalizerManager.eqBands.collectLatest { bands ->
                 _state.update {
                     it.copy(
@@ -61,7 +66,8 @@ class PlaybackSettingsViewModel(
 @Stable
 data class PlaybackSettingsState(
     val eqBands: List<EqualizerBand> = emptyList(),
-    val eqPresets: List<EqualizerPreset> = emptyList()
+    val eqPresets: List<EqualizerPreset> = emptyList(),
+    val equalizerAvailable: Boolean? = null
 )
 
 sealed interface PlaybackSettingsActions {

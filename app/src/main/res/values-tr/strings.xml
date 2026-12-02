@@ -218,4 +218,5 @@
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
     <string name="lyrics_fading_edges">Şarkı sözü kenarlarını soldur</string>
     <string name="lyrics_fading_edges_desc">Tam ekran şarkı sözü sayfasının üst ve alt kenarlarındaki sözleri soldur.</string>
+    <string name="equalizer_unavailable">Cihazın ses efekti kullanılamıyor. Ekolayzır kullanılamaz.</string>
 </resources>

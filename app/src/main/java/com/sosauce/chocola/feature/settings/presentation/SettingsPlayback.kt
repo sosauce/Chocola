@@ -84,13 +84,17 @@ fun ColumnScope.SettingsPlayback(
         SettingsSwitch(
             title = stringResource(R.string.enable_equalizer),
             icon = R.drawable.headphones,
-            checked = enableEqualizer,
+            description = if (state.equalizerAvailable == false) {
+                stringResource(R.string.equalizer_unavailable)
+            } else null,
+            enabled = state.equalizerAvailable != false,
+            checked = enableEqualizer && state.equalizerAvailable != false,
             onCheckedChange = {
                 onHandlePlaybackSettingsActions(PlaybackSettingsActions.ToggleEqualizer(!enableEqualizer))
                 enableEqualizer = !enableEqualizer
             }
         )
-        AnimatedVisibility(visible = enableEqualizer) {
+        AnimatedVisibility(visible = enableEqualizer && state.equalizerAvailable != false) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 SettingsPicker(title = stringResource(R.string.settings_eq_presets)) {
                     items(state.eqPresets) { preset ->

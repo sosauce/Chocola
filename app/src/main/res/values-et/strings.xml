@@ -248,4 +248,5 @@
     <string name="sleep_timer">Unetaimer</string>
     <string name="lyrics_fading_edges">Laulusõnade servade hajutamine</string>
     <string name="lyrics_fading_edges_desc">Hajuta laulusõnad täisekraanivaate üla- ja alaservas.</string>
+    <string name="equalizer_unavailable">Seadme heliefekt pole saadaval. Ekvalaiserit ei saa kasutada.</string>
 </resources>

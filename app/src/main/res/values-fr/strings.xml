@@ -231,4 +231,5 @@
     <string name="sleep_timer">Minuteur de sommeil</string>
     <string name="lyrics_fading_edges">Fondre les bords des paroles</string>
     <string name="lyrics_fading_edges_desc">Estompe les paroles en haut et en bas de la page en plein écran.</string>
+    <string name="equalizer_unavailable">L\'effet audio de l\'appareil est indisponible. L\'égaliseur ne peut pas être utilisé.</string>
 </resources>

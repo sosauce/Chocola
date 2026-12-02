@@ -181,4 +181,5 @@
     <string name="sleep_timer">Timer di spegnimento</string>
     <string name="lyrics_fading_edges">Dissolvenza ai bordi del testo</string>
     <string name="lyrics_fading_edges_desc">Sfuma il testo nella parte superiore e inferiore della pagina a schermo intero.</string>
+    <string name="equalizer_unavailable">L\'effetto audio del dispositivo non è disponibile. Impossibile usare l\'equalizzatore.</string>
 </resources>

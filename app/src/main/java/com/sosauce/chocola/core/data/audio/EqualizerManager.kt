@@ -1,6 +1,7 @@
 package com.sosauce.chocola.core.data.audio
 
 import android.media.audiofx.DynamicsProcessing
+import android.util.Log
 import androidx.collection.FloatList
 import androidx.collection.floatListOf
 import com.sosauce.chocola.core.data.datastore.UserPreferences
@@ -16,6 +17,8 @@ class EqualizerManager(
     private val userPreferences: UserPreferences
 ) {
     private var dynamicsProcessing: DynamicsProcessing? = null
+    private val _availability = MutableStateFlow<Boolean?>(null)
+    val availability = _availability.asStateFlow()
 
     private val _eqBands = MutableStateFlow(
         value = getDefaultBandList()
@@ -42,29 +45,47 @@ class EqualizerManager(
             EqualizerBand(frequency = freq, gain = gain)
         }
 
-        val builder = DynamicsProcessing.Config.Builder(
-            DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
-            2, false, 0, false, 0, true, 10, false
-        ).apply {
-            val eq = DynamicsProcessing.Eq(true, true, 10)
-
-            initialBands.forEachIndexed { i, band ->
-                eq.setBand(i, DynamicsProcessing.EqBand(true, band.frequency, band.gain))
-            }
-
-            setPostEqAllChannelsTo(eq)
-        }.build()
-
+        releaseDynamicsProcessing()
         _eqBands.update { initialBands }
 
-        dynamicsProcessing = DynamicsProcessing(0, audioSessionId, builder).apply {
-            enabled = isEnabled
+        var effect: DynamicsProcessing? = null
+        try {
+            val config = DynamicsProcessing.Config.Builder(
+                DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
+                2, false, 0, false, 0, true, 10, false
+            ).apply {
+                val eq = DynamicsProcessing.Eq(true, true, 10)
+
+                initialBands.forEachIndexed { i, band ->
+                    eq.setBand(i, DynamicsProcessing.EqBand(true, band.frequency, band.gain))
+                }
+
+                setPostEqAllChannelsTo(eq)
+            }.build()
+
+            effect = DynamicsProcessing(0, audioSessionId, config)
+            effect.enabled = isEnabled
+            dynamicsProcessing = effect
+            _availability.value = true
+        } catch (e: RuntimeException) {
+            try {
+                effect?.release()
+            } catch (releaseError: RuntimeException) {
+                Log.w("EqualizerManager", "Unable to release audio effect", releaseError)
+            }
+            Log.w("EqualizerManager", "Audio effect unavailable; continuing without equalizer", e)
+            _availability.value = false
         }
     }
 
     fun releaseDynamicsProcessing() {
-        dynamicsProcessing?.release()
+        val effect = dynamicsProcessing
         dynamicsProcessing = null
+        try {
+            effect?.release()
+        } catch (e: RuntimeException) {
+            Log.w("EqualizerManager", "Unable to release audio effect", e)
+        }
     }
 
 //    fun getPresets(): List<EqualizerPreset> {
@@ -88,26 +109,33 @@ class EqualizerManager(
 
     suspend fun setBandGain(targetFrequency: Float, gain: Float) {
         dynamicsProcessing?.let { dp ->
-            val postEq = dp.getPostEqByChannelIndex(0)
-            var targetIndex = -1
+            try {
+                val postEq = dp.getPostEqByChannelIndex(0)
+                var targetIndex = -1
 
-            for (i in 0 until 10) {
-                val band = postEq.getBand(i)
-                if (abs(band.cutoffFrequency - targetFrequency) < 1.0f) {
-                    targetIndex = i
-                    break
-                }
-            }
-
-
-            if (targetIndex != -1) {
-                val updatedBand = DynamicsProcessing.EqBand(true, targetFrequency, gain)
-                dp.setPostEqBandAllChannelsTo(targetIndex, updatedBand)
-                _eqBands.update {
-                    it.copyMutate {
-                        this[targetIndex] = EqualizerBand(targetFrequency, gain)
+                for (i in 0 until 10) {
+                    val band = postEq.getBand(i)
+                    if (abs(band.cutoffFrequency - targetFrequency) < 1.0f) {
+                        targetIndex = i
+                        break
                     }
                 }
+
+
+                if (targetIndex != -1) {
+                    val updatedBand = DynamicsProcessing.EqBand(true, targetFrequency, gain)
+                    dp.setPostEqBandAllChannelsTo(targetIndex, updatedBand)
+                    _eqBands.update {
+                        it.copyMutate {
+                            this[targetIndex] = EqualizerBand(targetFrequency, gain)
+                        }
+                    }
+                }
+            } catch (e: RuntimeException) {
+                Log.w("EqualizerManager", "Audio effect stopped working", e)
+                releaseDynamicsProcessing()
+                _availability.value = false
+                return
             }
             userPreferences.saveBandGains(eqBands.value.map { it.gain })
         }
@@ -116,7 +144,13 @@ class EqualizerManager(
 
 
     fun toggleEqualizer(enable: Boolean) {
-        dynamicsProcessing?.enabled = enable
+        try {
+            dynamicsProcessing?.enabled = enable
+        } catch (e: RuntimeException) {
+            Log.w("EqualizerManager", "Audio effect stopped working", e)
+            releaseDynamicsProcessing()
+            _availability.value = false
+        }
     }
 
 

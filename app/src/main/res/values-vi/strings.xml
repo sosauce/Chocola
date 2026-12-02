@@ -161,4 +161,5 @@
     <string name="sleep_timer">Hẹn giờ ngủ</string>
     <string name="lyrics_fading_edges">Làm mờ viền lời bài hát</string>
     <string name="lyrics_fading_edges_desc">Làm mờ lời bài hát ở mép trên và dưới của trang lời bài hát toàn màn hình.</string>
+    <string name="equalizer_unavailable">Hiệu ứng âm thanh của thiết bị không khả dụng. Không thể sử dụng bộ chỉnh âm.</string>
 </resources>
