@@ -307,4 +307,5 @@
     <string name="eq_preset_new">New preset</string>
     <string name="rename">Rename</string>
     <string name="equalizer_unavailable">The device audio effect is unavailable. The equalizer cannot be used.</string>
+    <string name="save_current">Save current</string>
 </resources>

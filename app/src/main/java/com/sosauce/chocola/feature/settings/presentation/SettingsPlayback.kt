@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -76,10 +77,13 @@ import com.sosauce.chocola.core.presentation.preferences.rememberPauseOnMute
 import com.sosauce.chocola.core.presentation.preferences.rememberReplayGain
 import com.sosauce.chocola.core.presentation.preferences.rememberSeekButtonsDuration
 import com.sosauce.nekobites.animations.bouncySpec
+import com.sosauce.nekobites.components.SelectOverlayAction
+import com.sosauce.nekobites.components.SelectOverlayItem
+import com.sosauce.nekobites.components.Spacer
 import com.sosauce.nekobites.components.settings.SelectableTile
 import com.sosauce.nekobites.components.settings.SettingsGroup
 import com.sosauce.nekobites.components.settings.SettingsItem
-import com.sosauce.nekobites.components.settings.SettingsPicker
+import com.sosauce.nekobites.components.settings.SettingsRow
 import com.sosauce.nekobites.components.settings.SettingsSlider
 import com.sosauce.nekobites.components.settings.SettingsSwitch
 
@@ -138,7 +142,7 @@ fun ColumnScope.SettingsPlayback(
     SettingsGroup(title = stringResource(R.string.equalizer)) {
         SettingsSwitch(
             title = stringResource(R.string.enable_equalizer),
-            icon = R.drawable.headphones,
+            icon = R.drawable.eq,
             description = if (state.equalizerAvailable == false) {
                 stringResource(R.string.equalizer_unavailable)
             } else null,
@@ -149,59 +153,74 @@ fun ColumnScope.SettingsPlayback(
                 enableEqualizer = !enableEqualizer
             }
         )
-        AnimatedVisibility(visible = enableEqualizer && state.equalizerAvailable != false) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                SettingsPicker(title = stringResource(R.string.settings_eq_presets)) {
-                    items(state.eqPresets) { preset ->
-                        SelectableTile(
-                            selected = preset.gains == currentGains,
-                            onClick = {
-                                onHandlePlaybackSettingsActions(
-                                    PlaybackSettingsActions.UsePreset(
-                                        preset.gains
+        AnimatedVisibility(
+            visible = enableEqualizer && state.equalizerAvailable != false
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                SettingsItem {
+                    SettingsRow(title = stringResource(R.string.settings_eq_presets))
+                    LazyRow(
+                        contentPadding = PaddingValues(start = 8.dp, end = 8.dp, bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(state.eqPresets) { preset ->
+                            SelectableTile(
+                                selected = preset.gains == currentGains,
+                                onClick = {
+                                    onHandlePlaybackSettingsActions(
+                                        PlaybackSettingsActions.UsePreset(
+                                            preset.gains
+                                        )
                                     )
-                                )
-                            },
-                            label = preset.name
-                        ) {
-                            Text(
-                                text = preset.emoji,
-                                style = MaterialTheme.typography.headlineSmall
-                            )
-                        }
-                    }
-                    itemsIndexed(state.customEqPresets) { index, preset ->
-                        CustomPresetTile(
-                            preset = preset,
-                            selected = preset.gains == currentGains,
-                            onClick = {
-                                onHandlePlaybackSettingsActions(
-                                    PlaybackSettingsActions.UsePreset(preset.gains)
-                                )
-                            },
-                            onRename = { name, emoji ->
-                                onHandlePlaybackSettingsActions(
-                                    PlaybackSettingsActions.RenamePreset(index, name, emoji)
-                                )
-                            },
-                            onDelete = {
-                                onHandlePlaybackSettingsActions(
-                                    PlaybackSettingsActions.DeletePreset(index)
+                                },
+                                label = preset.name
+                            ) {
+                                Text(
+                                    text = preset.emoji,
+                                    style = MaterialTheme.typography.headlineSmall
                                 )
                             }
-                        )
-                    }
-                    item {
-                        SelectableTile(
-                            selected = false,
-                            onClick = { showNewPresetDialog = true },
-                            label = stringResource(R.string.eq_preset_new)
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.add),
-                                contentDescription = null
+                        }
+                        itemsIndexed(state.customEqPresets) { index, preset ->
+                            CustomPresetTile(
+                                modifier = Modifier.animateItem(),
+                                preset = preset,
+                                selected = preset.gains == currentGains,
+                                onClick = {
+                                    onHandlePlaybackSettingsActions(
+                                        PlaybackSettingsActions.UsePreset(preset.gains)
+                                    )
+                                },
+                                onRename = { name, emoji ->
+                                    onHandlePlaybackSettingsActions(
+                                        PlaybackSettingsActions.RenamePreset(index, name, emoji)
+                                    )
+                                },
+                                onDelete = {
+                                    onHandlePlaybackSettingsActions(
+                                        PlaybackSettingsActions.DeletePreset(index)
+                                    )
+                                }
                             )
                         }
+                    }
+                    Button(
+                        onClick = { showNewPresetDialog = true },
+                        shapes = ButtonDefaults.shapes(),
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .padding(bottom = 12.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.save),
+                            contentDescription = null
+                        )
+                        Spacer(5.dp)
+                        Text(
+                            text = stringResource(R.string.save_current)
+                        )
                     }
                 }
                 SettingsItem {
@@ -268,7 +287,7 @@ private fun EqualizerBand(
                 .height(260.dp),
             thumb = { state ->
                 val rotation by animateFloatAsState(
-                    targetValue = state.value * 360,
+                    targetValue = state.value * 10,
                     animationSpec = bouncySpec()
                 )
 
@@ -287,10 +306,10 @@ private fun EqualizerBand(
 
                     Box(
                         modifier = Modifier
-                            .size(30.dp)
+                            .size(25.dp)
                             .background(
                                 color = MaterialTheme.colorScheme.onPrimary,
-                                shape = MaterialShapes.Cookie12Sided.toShape()
+                                shape = MaterialShapes.VerySunny.toShape()
                             )
                     )
                 }
@@ -316,6 +335,7 @@ private fun EqualizerBand(
 
 @Composable
 private fun CustomPresetTile(
+    modifier: Modifier = Modifier,
     preset: EqualizerPreset,
     selected: Boolean,
     onClick: () -> Unit,
@@ -336,65 +356,53 @@ private fun CustomPresetTile(
         )
     }
 
-    Box {
-        SelectableTile(
-            selected = selected,
-            onClick = onClick,
-            label = preset.name,
-            modifier = Modifier.clearAndSetSemantics {}
-        ) {
-            Text(
-                text = preset.emoji,
-                style = MaterialTheme.typography.headlineSmall
-            )
-        }
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .clip(RoundedCornerShape(20.dp))
-                .semantics {
-                    contentDescription = preset.name
-                    this.selected = selected
+    SelectOverlayItem(
+        modifier = modifier,
+        actions = listOf(
+            SelectOverlayAction(
+                label = stringResource(R.string.edit),
+                icon = R.drawable.edit_rounded,
+                onClick = {
+                    showMenu = false
+                    showRenameDialog = true
                 }
-                .combinedClickable(
-                    onClick = onClick,
-                    onLongClick = { showMenu = true }
-                )
-        )
-        DropdownMenuPopup(
-            expanded = showMenu,
-            onDismissRequest = { showMenu = false }
-        ) {
-            DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
-                DropdownMenuItem(
-                    onClick = {
-                        showMenu = false
-                        showRenameDialog = true
-                    },
-                    shape = MenuDefaults.leadingItemShape,
-                    text = { Text(stringResource(R.string.rename)) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.edit_rounded),
-                            contentDescription = null
-                        )
-                    }
-                )
-                DropdownMenuItem(
-                    onClick = {
-                        showMenu = false
-                        onDelete()
-                    },
-                    shape = MenuDefaults.trailingItemShape,
-                    text = { Text(stringResource(R.string.delete)) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.trash_rounded),
-                            contentDescription = null
-                        )
-                    }
+            ),
+            SelectOverlayAction(
+                label = stringResource(R.string.delete),
+                icon = R.drawable.trash_rounded,
+                isDestructive = true,
+                onClick = {
+                    showMenu = false
+                    onDelete()
+                }
+            )
+        ),
+        onSelect = {}
+    ) { toggle ->
+        Box {
+            SelectableTile(
+                selected = selected,
+                onClick = onClick,
+                label = preset.name
+            ) {
+                Text(
+                    text = preset.emoji,
+                    style = MaterialTheme.typography.headlineSmall
                 )
             }
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .clip(RoundedCornerShape(20.dp))
+                    .semantics {
+                        contentDescription = preset.name
+                        this.selected = selected
+                    }
+                    .combinedClickable(
+                        onClick = onClick,
+                        onLongClick = toggle
+                    )
+            )
         }
     }
 }
