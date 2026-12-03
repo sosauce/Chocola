@@ -188,7 +188,7 @@ fun rememberLyricsAlignment() =
 
 @Composable
 fun rememberLyricsFontSize() =
-    rememberPreference(key = LYRICS_FONT_SIZE, defaultValue = 22)
+    rememberPreference(key = LYRICS_FONT_SIZE, defaultValue = 32)
 
 @Composable
 fun rememberLyricsFadingEdges() =
