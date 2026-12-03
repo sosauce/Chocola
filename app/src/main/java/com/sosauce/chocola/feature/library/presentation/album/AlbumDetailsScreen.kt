@@ -43,6 +43,7 @@ fun SharedTransitionScope.AlbumDetailsScreen(
     textFieldState: TextFieldState,
     onNavigateUp: () -> Unit,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit
 ) {
@@ -69,6 +70,7 @@ fun SharedTransitionScope.AlbumDetailsScreen(
                     CuteSearchbar(
                         modifier = Modifier.selfAlignHorizontally(),
                         musicState = musicState,
+                        position = position,
                         textFieldState = textFieldState,
                         onHandlePlayerActions = onHandlePlayerActions,
                         onNavigate = onNavigate,

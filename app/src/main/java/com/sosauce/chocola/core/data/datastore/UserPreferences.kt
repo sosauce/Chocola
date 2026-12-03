@@ -28,6 +28,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.HIDDEN_FOLDERS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.HIDDEN_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.HIDE_SINGLE_ALBUM
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_MUSIC_STATE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_POSITION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.MATCH_CASE_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.MIN_TRACK_DURATION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NEW_FOLDER_POLICY
@@ -153,6 +154,10 @@ class UserPreferences(
         }
     }.first()
 
+    suspend fun getSavedPosition() = context.dataStore.data.map {
+        it[LAST_POSITION] ?: 0L
+    }.first()
+
     fun getMinTrackDuration() = context.dataStore.data.map {
         it[MIN_TRACK_DURATION] ?: 0
     }
@@ -201,9 +206,10 @@ class UserPreferences(
             it[GROUP_BY_FOLDERS] = enabled
         }
 
-    suspend fun saveSavedMusicState(musicState: MusicState) =
+    suspend fun saveSavedMusicState(musicState: MusicState, position: Long) =
         context.dataStore.edit {
             it[LAST_MUSIC_STATE] = Json.encodeToString(musicState)
+            it[LAST_POSITION] = position
         }
 
 

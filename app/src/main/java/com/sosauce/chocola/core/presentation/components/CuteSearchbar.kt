@@ -129,6 +129,7 @@ import kotlin.math.absoluteValue
 fun SharedTransitionScope.CuteSearchbar(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -189,6 +190,7 @@ fun SharedTransitionScope.CuteSearchbar(
                         translationY = yTranslationPlaying.value
                     },
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions,
                 onNavigate = onNavigate,
                 onShrinkToSearchbar = { showFullPlayer = false }
@@ -197,6 +199,7 @@ fun SharedTransitionScope.CuteSearchbar(
             CuteSearchbarContent(
                 modifier = modifier,
                 musicState = musicState,
+                position = position,
                 textFieldState = textFieldState,
                 onHandlePlayerActions = onHandlePlayerActions,
                 onOpenFullPlayer = { showFullPlayer = true },
@@ -213,6 +216,7 @@ fun SharedTransitionScope.CuteSearchbar(
 private fun SharedTransitionScope.CuteSearchbarContent(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -332,7 +336,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
                         interactionSource = null
                     )
                     .drawMusicPosition(
-                        position = { musicState.position.toFloat() },
+                        position = { position().toFloat() },
                         trackDuration = { musicState.duration },
                         color = MaterialTheme.colorScheme.surfaceContainerHigh
                     ),
@@ -405,7 +409,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
                     color = MaterialTheme.colorScheme.surfaceContainer
                 )
                 .drawMusicPosition(
-                    position = { musicState.position.toFloat() },
+                    position = { position().toFloat() },
                     trackDuration = { musicState.duration },
                     color = MaterialTheme.colorScheme.surfaceContainerHigh
                 )

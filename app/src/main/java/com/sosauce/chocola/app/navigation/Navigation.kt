@@ -76,6 +76,7 @@ fun Nav(
         derivedStateOf { backStack.lastOrNull() ?: Screen.Main }
     }
     val musicState by musicViewModel.musicState.collectAsStateWithLifecycle()
+    val position by musicViewModel.position.collectAsStateWithLifecycle()
 
     SharedTransitionLayout {
         CompositionLocalProvider(
@@ -117,6 +118,7 @@ fun Nav(
                         MainScreen(
                             state = state,
                             musicState = musicState,
+                            position = { position },
                             textFieldState = viewModel.textFieldState,
                             onNavigate = backStack::navigate,
                             onHandlePlayerAction = musicViewModel::handlePlayerActions,
@@ -132,6 +134,7 @@ fun Nav(
                         AlbumsScreen(
                             state = state,
                             musicState = musicState,
+                            position = { position },
                             textFieldState = viewModel.textFieldState,
                             onHandlePlayerActions = musicViewModel::handlePlayerActions,
                             onNavigate = backStack::navigate
@@ -167,6 +170,7 @@ fun Nav(
                             textFieldState = viewModel.textFieldState,
                             onNavigateUp = backStack::navigateBack,
                             musicState = musicState,
+                            position = { position },
                             onNavigate = backStack::navigate,
                             onHandlePlayerActions = musicViewModel::handlePlayerActions
                         )
@@ -180,6 +184,7 @@ fun Nav(
                         ArtistsScreen(
                             state = state,
                             musicState = musicState,
+                            position = { position },
                             textFieldState = viewModel.textFieldState,
                             onNavigate = backStack::navigate,
                             onHandlePlayerActions = musicViewModel::handlePlayerActions,
@@ -199,7 +204,8 @@ fun Nav(
                             onNavigate = backStack::navigate,
                             onNavigateBack = backStack::navigateBack,
                             onHandlePlayerAction = musicViewModel::handlePlayerActions,
-                            musicState = musicState
+                            musicState = musicState,
+                            position = { position }
                         )
                     }
 
@@ -267,6 +273,7 @@ fun Nav(
                             textFieldState = playlistViewModel.textFieldState,
                             onHandlePlaylistAction = playlistViewModel::handlePlaylistActions,
                             musicState = musicState,
+                            position = { position },
                             onNavigate = backStack::navigate,
                             onHandlePlayerAction = musicViewModel::handlePlayerActions
                         )
@@ -281,6 +288,7 @@ fun Nav(
                         PlaylistDetailsScreen(
                             state = state,
                             musicState = musicState,
+                            position = { position },
                             onNavigate = backStack::navigate,
                             onNavigateBack = backStack::navigateBack,
                             textFieldState = viewModel.textFieldState,
@@ -302,6 +310,7 @@ fun Nav(
                             onNavigateBack = backStack::navigateBack,
                             onNavigate = backStack::navigate,
                             musicState = musicState,
+                            position = { position },
                             onHandlePlayerActions = musicViewModel::handlePlayerActions
                         )
                     }

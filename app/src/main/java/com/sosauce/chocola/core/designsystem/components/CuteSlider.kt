@@ -4,6 +4,7 @@ package com.sosauce.chocola.core.designsystem.components
 
 import android.text.format.DateUtils
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -42,6 +43,7 @@ import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.ThumbStyle
 import com.sosauce.chocola.core.designsystem.TrackStyle
 import com.sosauce.chocola.core.domain.player.MusicState
+import com.sosauce.chocola.core.domain.player.POSITION_UPDATE_INTERVAL_MS
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.preferences.rememberDynamicDuration
 import com.sosauce.chocola.core.presentation.preferences.rememberThumbStyle
@@ -50,6 +52,7 @@ import com.sosauce.chocola.core.presentation.preferences.rememberTrackStyle
 @Composable
 fun CuteSlider(
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -61,14 +64,15 @@ fun CuteSlider(
     var tempSliderValue by remember { mutableStateOf<Float?>(null) }
     var lastHapticSecond by remember { mutableLongStateOf(-1L) }
 
-    val currentPosition = musicState.position.toFloat()
+    val currentPosition = position()
     val animatedPosition by animateFloatAsState(
-        targetValue = tempSliderValue ?: currentPosition
+        targetValue = tempSliderValue ?: currentPosition.toFloat(),
+        animationSpec = tween(POSITION_UPDATE_INTERVAL_MS.toInt(), easing = LinearEasing)
     )
     // key needed cuz else track range doesn't update when changing tracks
     val sliderState = key(musicState.duration) {
         rememberSliderState(
-            value = currentPosition,
+            value = currentPosition.toFloat(),
             trackRange = 0f..musicState.duration.toFloat()
         )
     }
@@ -88,7 +92,7 @@ fun CuteSlider(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = DateUtils.formatElapsedTime(((musicState.position / multiplier) / 1000).toLong()),
+                text = DateUtils.formatElapsedTime(((currentPosition / multiplier) / 1000).toLong()),
                 color = MaterialTheme.colorScheme.primary
             )
 
@@ -98,7 +102,7 @@ fun CuteSlider(
                 visible = tempSliderValue != null
             ) {
                 val draggingPos = tempSliderValue?.toLong() ?: 0L
-                val isForward = draggingPos > musicState.position
+                val isForward = draggingPos > currentPosition
                 val iconRes = if (isForward) R.drawable.fast_forward else R.drawable.fast_rewind
 
                 val infiniteTransition = rememberInfiniteTransition(label = "SeekIconFlash")

@@ -52,6 +52,7 @@ fun SharedTransitionScope.ArtistDetailsScreen(
     onNavigateBack: () -> Unit,
     textFieldState: TextFieldState,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerAction: (PlayerActions) -> Unit
 ) {
     val lazyState = rememberLazyListState()
@@ -78,6 +79,7 @@ fun SharedTransitionScope.ArtistDetailsScreen(
                     CuteSearchbar(
                         modifier = Modifier.selfAlignHorizontally(),
                         musicState = musicState,
+                        position = position,
                         textFieldState = textFieldState,
                         onHandlePlayerActions = onHandlePlayerAction,
                         onNavigate = onNavigate,

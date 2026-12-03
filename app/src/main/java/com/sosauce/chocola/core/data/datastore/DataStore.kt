@@ -6,17 +6,25 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sosauce.chocola.core.data.datastore.LegacyPreferencesKeys.EQUALIZER_BANDS
 import com.sosauce.chocola.core.data.datastore.LegacyPreferencesKeys.EQUALIZER_PRESETS
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_MUSIC_STATE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_POSITION
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 
 private const val PREFERENCES_NAME = "settings"
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = PREFERENCES_NAME,
-    produceMigrations = { listOf(CleanupEqualizerSettingsMigration) }
+    produceMigrations = { listOf(CleanupEqualizerSettingsMigration, ExtractPositionFromMusicStateMigration) }
 )
 
 // keys that are no longer in use
@@ -58,6 +66,7 @@ data object PreferencesKeys {
     val HAS_BEEN_THROUGH_SETUP = booleanPreferencesKey("HAS_BEEN_THROUGH_SETUP")
     val SORT_TRACKS_ASCENDING = booleanPreferencesKey("SORT_TRACKS_ASCENDING")
     val LAST_MUSIC_STATE = stringPreferencesKey("LAST_MUSIC_STATE")
+    val LAST_POSITION = longPreferencesKey("LAST_POSITION")
     val HIDDEN_TRACKS = stringSetPreferencesKey("HIDDEN_TRACKS")
     val SHOW_ALBUM_NAME = booleanPreferencesKey("SHOW_ALBUM_NAME")
     val LYRICS_ALIGNMENT = stringPreferencesKey("LYRICS_ALIGNMENT")
@@ -109,4 +118,22 @@ private object CleanupEqualizerSettingsMigration : DataMigration<Preferences> {
 
     override suspend fun shouldMigrate(currentData: Preferences): Boolean =
         currentData.contains(EQUALIZER_PRESETS) && currentData.contains(EQUALIZER_BANDS)
+}
+
+private object ExtractPositionFromMusicStateMigration : DataMigration<Preferences> {
+    override suspend fun cleanUp() = Unit
+
+    override suspend fun migrate(currentData: Preferences): Preferences {
+        val musicState = currentData.lastMusicStateJson() ?: return currentData
+        return currentData.toMutablePreferences().apply {
+            this[LAST_POSITION] = musicState["position"]?.jsonPrimitive?.longOrNull ?: 0L
+            this[LAST_MUSIC_STATE] = JsonObject(musicState - "position").toString()
+        }
+    }
+
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean =
+        currentData.lastMusicStateJson()?.containsKey("position") == true
+
+    private fun Preferences.lastMusicStateJson(): JsonObject? =
+        this[LAST_MUSIC_STATE]?.let { runCatching { Json.parseToJsonElement(it).jsonObject }.getOrNull() }
 }

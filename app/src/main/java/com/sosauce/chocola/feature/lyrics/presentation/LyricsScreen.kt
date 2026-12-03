@@ -41,6 +41,7 @@ fun LyricsScreen(
     onNavigateBack: () -> Unit,
     onNavigate: (Screen) -> Unit,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit
 ) {
     val fadingEdges by rememberLyricsFadingEdges()
@@ -96,6 +97,7 @@ fun LyricsScreen(
             LyricsList(
                 contentPadding = paddingValues,
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions,
                 emptyLyrics = emptyLyrics
             )
@@ -127,6 +129,7 @@ fun LyricsScreen(
                         },
                     contentPadding = PaddingValues(vertical = maxHeight / 2),
                     musicState = musicState,
+                    position = position,
                     onHandlePlayerActions = onHandlePlayerActions,
                     emptyLyrics = emptyLyrics
                 )

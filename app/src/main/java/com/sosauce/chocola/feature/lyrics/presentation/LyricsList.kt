@@ -63,6 +63,7 @@ import kotlinx.coroutines.launch
 fun LyricsList(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     textShadow: Boolean = false,
@@ -73,9 +74,10 @@ fun LyricsList(
     val scope = rememberCoroutineScope()
     val lyricsAlignment by rememberLyricsAlignment()
     val lyricsFontSize by rememberLyricsFontSize()
-    val currentLyricIndex by remember(musicState.position) {
+    val lyrics = musicState.lyrics
+    val currentLyricIndex by remember(lyrics) {
         derivedStateOf {
-            musicState.lyrics.indexOfLast { musicState.position >= it.timestamp }
+            lyrics.indexOfLast { position() >= it.timestamp }
         }
     }
     val lazyListState = rememberLazyListState(

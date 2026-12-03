@@ -8,6 +8,7 @@ import com.sosauce.chocola.core.data.backup.SettingType
 import com.sosauce.chocola.core.data.backup.SettingsWithType
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.HIDDEN_FOLDERS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_MUSIC_STATE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_POSITION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.WHITELISTED_FOLDERS
 import com.sosauce.chocola.core.domain.model.CuteTrack
@@ -40,7 +41,8 @@ fun Preferences.toJsonMap(): Map<String, SettingsWithType> {
         SAF_TRACKS,
         HIDDEN_FOLDERS,
         WHITELISTED_FOLDERS,
-        LAST_MUSIC_STATE
+        LAST_MUSIC_STATE,
+        LAST_POSITION
     )
 
     return asMap()

@@ -61,6 +61,7 @@ import com.sosauce.chocola.feature.playing.presentation.components.hasVisibleQui
 fun NowPlaying(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
     onShrinkToSearchbar: () -> Unit = {}
@@ -68,6 +69,7 @@ fun NowPlaying(
     NowPlayingLayout(
         modifier = modifier,
         musicState = musicState,
+        position = position,
         hiddenButtons = rememberHiddenNowPlayingButtons(),
         onHandlePlayerActions = onHandlePlayerActions,
         onNavigate = onNavigate,
@@ -83,6 +85,7 @@ fun NowPlaying(
 fun NowPlayingLayout(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     hiddenButtons: Set<NowPlayingButton>,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -92,6 +95,7 @@ fun NowPlayingLayout(
     if (isLandscape) {
         NowPlayingLandscape(
             musicState = musicState,
+            position = position,
             hiddenButtons = hiddenButtons,
             onHandlePlayerActions = onHandlePlayerActions,
             onNavigate = onNavigate,
@@ -101,6 +105,7 @@ fun NowPlayingLayout(
         NowPlayingContent(
             modifier = modifier,
             musicState = musicState,
+            position = position,
             hiddenButtons = hiddenButtons,
             onHandlePlayerActions = onHandlePlayerActions,
             onNavigate = onNavigate,
@@ -114,6 +119,7 @@ fun NowPlayingLayout(
 private fun NowPlayingContent(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     hiddenButtons: Set<NowPlayingButton>,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -248,6 +254,7 @@ private fun NowPlayingContent(
                 // (e.g. split-screen), instead of overflowing.
                 modifier = Modifier.weight(1f, fill = false),
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions
             )
             TitleAndArtist(
@@ -263,6 +270,7 @@ private fun NowPlayingContent(
             )
             CuteSlider(
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions
             )
             ActionButtonsRow(

@@ -51,6 +51,7 @@ import com.sosauce.sweetselect.rememberSweetSelectState
 fun SharedTransitionScope.AlbumsScreen(
     state: AlbumsState,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onNavigate: (Screen) -> Unit,
     onHandlePlayerActions: (PlayerActions) -> Unit,
@@ -86,6 +87,7 @@ fun SharedTransitionScope.AlbumsScreen(
                     CuteSearchbar(
                         modifier = Modifier.selfAlignHorizontally(),
                         musicState = musicState,
+                        position = position,
                         textFieldState = textFieldState,
                         onHandlePlayerActions = onHandlePlayerActions,
                         onNavigate = onNavigate,
