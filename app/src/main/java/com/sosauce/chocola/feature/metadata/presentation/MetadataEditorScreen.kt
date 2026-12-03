@@ -213,6 +213,25 @@ fun MetadataEditorScreen(
             }
 
             FieldGroup {
+                Row(horizontalArrangement = Arrangement.spacedBy(Gap)) {
+                    FieldTile(
+                        value = fields["REPLAYGAIN_TRACK_GAIN"],
+                        onValueChange = { fields["REPLAYGAIN_TRACK_GAIN"] = it },
+                        label = stringResource(R.string.replay_gain_track_gain),
+                        keyboardType = KeyboardType.Decimal,
+                        modifier = Modifier.weight(1f)
+                    )
+                    FieldTile(
+                        value = fields["REPLAYGAIN_TRACK_PEAK"],
+                        onValueChange = { fields["REPLAYGAIN_TRACK_PEAK"] = it },
+                        label = stringResource(R.string.replay_gain_track_peak),
+                        keyboardType = KeyboardType.Decimal,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            FieldGroup {
                 FieldTile(
                     value = fields["LYRICS"],
                     onValueChange = { fields["LYRICS"] = it },

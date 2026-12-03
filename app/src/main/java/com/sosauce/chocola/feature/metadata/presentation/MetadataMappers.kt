@@ -13,6 +13,8 @@ fun PropertyMap.toModifiableMap(separator: String = ", "): MutableMap<String, St
         "GENRE" to this["GENRE"]?.joinToString(separator),
         "LYRICS" to this["LYRICS"]?.getOrNull(0),
         "DATE" to this["DATE"]?.getOrNull(0),
+        "REPLAYGAIN_TRACK_GAIN" to this["REPLAYGAIN_TRACK_GAIN"]?.getOrNull(0),
+        "REPLAYGAIN_TRACK_PEAK" to this["REPLAYGAIN_TRACK_PEAK"]?.getOrNull(0),
     )
 }
 
@@ -28,7 +30,9 @@ data class AudioFileMetadata(
     val discNumber: String?,
     val date: String?,
     val genre: String?,
-    val lyrics: String?
+    val lyrics: String?,
+    val replayGainTrackGain: String?,
+    val replayGainTrackPeak: String?
 )
 
 fun Map<String, String?>.toAudioFileMetadata(): AudioFileMetadata {
@@ -40,7 +44,9 @@ fun Map<String, String?>.toAudioFileMetadata(): AudioFileMetadata {
         discNumber = this["DISCNUMBER"],
         date = this["DATE"],
         genre = this["GENRE"],
-        lyrics = this["LYRICS"]
+        lyrics = this["LYRICS"],
+        replayGainTrackGain = this["REPLAYGAIN_TRACK_GAIN"],
+        replayGainTrackPeak = this["REPLAYGAIN_TRACK_PEAK"]
     )
 }
 
@@ -53,6 +59,15 @@ fun AudioFileMetadata.toPropertyMap(): PropertyMap {
         "DISCNUMBER" to arrayOf(discNumber ?: ""),
         "DATE" to arrayOf(date ?: ""),
         "GENRE" to genre.formatForField(),
-        "LYRICS" to arrayOf(lyrics ?: "")
+        "LYRICS" to arrayOf(lyrics ?: ""),
+        "REPLAYGAIN_TRACK_GAIN" to arrayOf(replayGainTrackGain ?: ""),
+        "REPLAYGAIN_TRACK_PEAK" to arrayOf(replayGainTrackPeak ?: "")
     )
 }
+
+fun PropertyMap?.mergedWith(edited: PropertyMap): PropertyMap =
+    HashMap(this.orEmpty()).apply {
+        edited.forEach { (key, values) ->
+            if (values.all { it.isBlank() }) remove(key) else put(key, values)
+        }
+    }

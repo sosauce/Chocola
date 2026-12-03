@@ -73,6 +73,7 @@ import com.sosauce.chocola.core.domain.model.EqualizerPreset
 import com.sosauce.chocola.core.presentation.preferences.rememberEnableEqualizer
 import com.sosauce.chocola.core.presentation.preferences.rememberKeepAlive
 import com.sosauce.chocola.core.presentation.preferences.rememberPauseOnMute
+import com.sosauce.chocola.core.presentation.preferences.rememberReplayGain
 import com.sosauce.chocola.core.presentation.preferences.rememberSeekButtonsDuration
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.settings.SelectableTile
@@ -89,6 +90,7 @@ fun ColumnScope.SettingsPlayback(
 ) {
     var pauseOnMute by rememberPauseOnMute()
     var keepAlive by rememberKeepAlive()
+    var replayGain by rememberReplayGain()
     var seekButtonsDuration by rememberSeekButtonsDuration()
     var enableEqualizer by rememberEnableEqualizer()
     var showNewPresetDialog by remember { mutableStateOf(false) }
@@ -124,6 +126,12 @@ fun ColumnScope.SettingsPlayback(
             description = stringResource(R.string.keep_alive_desc),
             checked = keepAlive,
             onCheckedChange = { keepAlive = !keepAlive }
+        )
+        SettingsSwitch(
+            title = stringResource(R.string.replay_gain),
+            description = stringResource(R.string.replay_gain_desc),
+            checked = replayGain,
+            onCheckedChange = { replayGain = !replayGain }
         )
     }
 

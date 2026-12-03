@@ -38,6 +38,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NUMBER_OF_ALBUM_G
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PALETTE_STYLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PAUSE_ON_MUTE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REPLAY_GAIN
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REGEX_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SEEK_BUTTONS_DURATION
@@ -245,6 +246,10 @@ fun rememberNowPlayingShapeMorph() =
 @Composable
 fun rememberKeepAlive() =
     rememberPreference(key = KEEP_ALIVE, defaultValue = false)
+
+@Composable
+fun rememberReplayGain() =
+    rememberPreference(key = REPLAY_GAIN, defaultValue = false)
 
 
 @Composable

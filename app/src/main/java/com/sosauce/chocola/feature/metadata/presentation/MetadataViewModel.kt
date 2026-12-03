@@ -113,7 +113,7 @@ class MetadataViewModel(
             ?: throw Exception("No file descriptor found!")).use { fd ->
             val metadataSaved = TagLib.savePropertyMap(
                 fd.dup().detachFd(),
-                metadataState.value.mutablePropertiesMap.toAudioFileMetadata().toPropertyMap()
+                propertyMapToSave()
             )
             if (!metadataSaved) throw Exception("Failed to save metadata!")
 
@@ -133,8 +133,7 @@ class MetadataViewModel(
                 fd.dup().detachFd().let {
                     TagLib.savePropertyMap(
                         it,
-                        metadataState.value.mutablePropertiesMap.toAudioFileMetadata()
-                            .toPropertyMap()
+                        propertyMapToSave()
                     )
                 }
                 fd.dup().detachFd().let {
@@ -161,6 +160,10 @@ class MetadataViewModel(
             }
         }
     }
+
+    private fun propertyMapToSave() = metadataState.value.metadata?.propertyMap.mergedWith(
+        metadataState.value.mutablePropertiesMap.toAudioFileMetadata().toPropertyMap()
+    )
 
     private fun scanTrack() {
         MediaScannerConnection.scanFile(
