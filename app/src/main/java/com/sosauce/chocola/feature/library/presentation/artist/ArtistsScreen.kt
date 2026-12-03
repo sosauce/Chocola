@@ -128,7 +128,7 @@ fun SharedTransitionScope.ArtistsScreen(
                         ) {
                             items(
                                 items = state.favoriteArtists,
-                                key = { it.id }
+                                key = { it.name }
                             ) { artist ->
                                 val isSelected by multiSelectState.isSelectedAsState(artist)
 
@@ -200,7 +200,7 @@ fun SharedTransitionScope.ArtistsScreen(
                 }
                 items(
                     items = state.nonFavoriteArtists,
-                    key = { it.id }
+                    key = { it.name }
                 ) { artist ->
                     val isSelected by multiSelectState.isSelectedAsState(artist)
 
