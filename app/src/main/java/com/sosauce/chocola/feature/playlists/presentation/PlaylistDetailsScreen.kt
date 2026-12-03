@@ -106,7 +106,7 @@ fun SharedTransitionScope.PlaylistDetailsScreen(
                             modifier = Modifier.selfAlignHorizontally(),
                             backButton = { CuteSearchbarDefaults.BackButton(onNavigateBack) },
                             sortMenu = {
-                                CuteSearchbarDefaults.TrackSortPopupContent()
+                                CuteSearchbarDefaults.PlaylistTrackSortPopupContent()
                             }
                         )
                     }

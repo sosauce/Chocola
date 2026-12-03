@@ -91,7 +91,7 @@ private fun FunFactRow(
                     when (index % 3) {
                         0 -> R.drawable.cookie
                         1 -> R.drawable.favorite_filled
-                        else -> R.drawable.info_rounded
+                        else -> R.drawable.info
                     }
                 ),
                 contentDescription = null,

@@ -108,7 +108,7 @@ fun <T> CollectionSelectedBar(
                 }
             )
             selectedBarButton(
-                icon = R.drawable.trash_rounded_filled,
+                icon = R.drawable.trash_filled,
                 interactionSource = interactionSources[3],
                 shape = RoundedCornerShape(
                     topStart = 4.dp,

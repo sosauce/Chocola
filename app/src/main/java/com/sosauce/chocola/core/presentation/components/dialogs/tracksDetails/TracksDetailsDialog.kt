@@ -100,7 +100,6 @@ fun TracksDetailsDialog(
                                             .padding(15.dp)
                                             .clip(SquircleShape(smoothing = CornerSmoothing.Full))
                                     ) {
-                                        // This will only display if the below art doesn't load
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxSize()

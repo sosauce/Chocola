@@ -39,7 +39,9 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REGEX_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ALBUMS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ARTISTS_ASCENDING
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLISTS_ASCENDING
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLIST_TRACKS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_TRACKS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.WHITELISTED_FOLDERS
@@ -314,6 +316,13 @@ class UserPreferences(
         TracksSettings(
             sort = sort,
             ascending = asc
+        )
+    }
+
+    fun playlistTracksSettings() = context.dataStore.data.map {
+        TracksSettings(
+            sort = TrackSort.entries.getOrNull(it[PLAYLIST_TRACK_SORT] ?: -1) ?: TrackSort.AS_ADDED,
+            ascending = it[SORT_PLAYLIST_TRACKS_ASCENDING] ?: true
         )
     }
 

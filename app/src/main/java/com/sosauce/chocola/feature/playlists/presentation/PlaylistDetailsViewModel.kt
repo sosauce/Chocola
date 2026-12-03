@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.sosauce.chocola.core.data.datastore.UserPreferences
 import com.sosauce.chocola.core.data.library.AbstractTracksScanner
 import com.sosauce.chocola.core.data.local.PlaylistDao
+import com.sosauce.chocola.core.domain.library.ordered
 import com.sosauce.chocola.core.domain.library.search
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.feature.playlists.presentation.model.PlaylistUi
@@ -42,14 +43,16 @@ class PlaylistDetailsViewModel(
         dao.getPlaylistDetails(id),
         abstractTracksScanner.latestTracks(),
         userPreferences.searchSettings(),
+        userPreferences.playlistTracksSettings(),
         searchQuery
-    ) { playlist, tracks, settings, query ->
+    ) { playlist, tracks, settings, tracksSettings, query ->
         val playlistUi = playlist.toUi(tracks)
+        val orderedTracks = playlistUi.tracks.ordered(tracksSettings)
 
         PlaylistDetailsState(
             isLoading = false,
-            tracks = playlistUi.tracks.search(query.toString(), settings),
-            playlistTracks = playlistUi.tracks,
+            tracks = orderedTracks.search(query.toString(), settings),
+            playlistTracks = orderedTracks,
             playlist = playlistUi
         )
     }.flowOn(Dispatchers.Default).stateIn(

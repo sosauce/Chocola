@@ -6,6 +6,8 @@ import com.sosauce.chocola.core.domain.model.Artist
 import com.sosauce.chocola.core.domain.model.ArtistSort
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.model.SearchSettings
+import com.sosauce.chocola.core.domain.model.TrackSort
+import com.sosauce.chocola.core.domain.model.TracksSettings
 import com.sosauce.chocola.core.domain.util.regex
 import com.sosauce.chocola.core.domain.util.thenIf
 import java.util.regex.PatternSyntaxException
@@ -113,4 +115,13 @@ fun List<CuteTrack>.orderAlbumTrackNumber(): List<CuteTrack> {
 
 fun List<CuteTrack>.sortByAlbum(): List<CuteTrack> {
     return sortedWith(compareBy({ it.album }, { it.trackNumber }))
+}
+
+fun List<CuteTrack>.ordered(settings: TracksSettings): List<CuteTrack> {
+    return when (settings.sort) {
+        TrackSort.TITLE -> sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
+        TrackSort.ARTIST -> sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.artist })
+        TrackSort.ALBUM -> sortByAlbum()
+        TrackSort.YEAR, TrackSort.DATE_MODIFIED, TrackSort.AS_ADDED -> this
+    }.thenIf(!settings.ascending) { asReversed() }
 }

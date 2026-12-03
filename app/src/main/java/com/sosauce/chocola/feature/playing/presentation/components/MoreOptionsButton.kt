@@ -300,8 +300,8 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainer)
+                    containerColor = MenuDefaults.groupStandardContainerColor,
+                    contentColor = contentColorFor(MenuDefaults.groupStandardContainerColor)
                 )
             ) {
                 Icon(
@@ -323,8 +323,8 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainer)
+                    containerColor = MenuDefaults.groupStandardContainerColor,
+                    contentColor = contentColorFor(MenuDefaults.groupStandardContainerColor)
                 )
             ) {
                 Icon(
@@ -340,12 +340,12 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MenuDefaults.groupStandardContainerColor,
                     contentColor = MaterialTheme.colorScheme.error
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.trash_rounded_filled),
+                    painter = painterResource(R.drawable.trash_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )

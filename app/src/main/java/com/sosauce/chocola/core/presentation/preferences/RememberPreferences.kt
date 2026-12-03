@@ -11,6 +11,9 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_ENABLE_GESTUR
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_SHOW_CONTROLS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ANIMATED_ART_BACKGROUND
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTIST_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_TRACK_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLIST_TRACKS_ASCENDING
+import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTWORK_SHAPE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ART_AS_BACKGROUND
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ART_LYRICS
@@ -165,6 +168,14 @@ fun rememberHasSeenTip() =
 @Composable
 fun rememberSortTracksAscending() =
     rememberPreference(key = SORT_TRACKS_ASCENDING, defaultValue = true)
+
+@Composable
+fun rememberPlaylistTrackSort() =
+    rememberPreference(key = PLAYLIST_TRACK_SORT, defaultValue = TrackSort.AS_ADDED.ordinal)
+
+@Composable
+fun rememberSortPlaylistTracksAscending() =
+    rememberPreference(key = SORT_PLAYLIST_TRACKS_ASCENDING, defaultValue = true)
 
 @Composable
 fun rememberRegexFilter() =

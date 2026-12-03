@@ -106,7 +106,10 @@ import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumGrids
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumSort
 import com.sosauce.chocola.core.presentation.preferences.rememberArtistSort
+import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.presentation.preferences.rememberGroupByFolders
+import com.sosauce.chocola.core.presentation.preferences.rememberPlaylistTrackSort
+import com.sosauce.chocola.core.presentation.preferences.rememberSortPlaylistTracksAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberHasSeenTip
 import com.sosauce.chocola.core.presentation.preferences.rememberMatchCaseFilter
 import com.sosauce.chocola.core.presentation.preferences.rememberRegexFilter
@@ -847,6 +850,39 @@ object CuteSearchbarDefaults {
                         selected = trackSort == i,
                         onClick = { trackSort = i },
                         shapes = MenuDefaults.itemShape(i, 5),
+                        colors = MenuDefaults.selectableItemColors(),
+                        text = { Text(stringResource(text)) }
+                    )
+                }
+            }
+        )
+        Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+        SortingButtons(
+            ascending = sortTracksAsc,
+            onChangeSort = { sortTracksAsc = it }
+        )
+    }
+
+    @Composable
+    fun PlaylistTrackSortPopupContent() {
+
+        var trackSort by rememberPlaylistTrackSort()
+        var sortTracksAsc by rememberSortPlaylistTracksAscending()
+        val sorts = listOf(
+            TrackSort.AS_ADDED to R.string.default_text,
+            TrackSort.TITLE to R.string.title,
+            TrackSort.ARTIST to R.string.artist,
+            TrackSort.ALBUM to R.string.album
+        )
+
+        DropdownMenuGroup(
+            shapes = MenuDefaults.groupShapes(),
+            content = {
+                sorts.forEachIndexed { i, (sort, text) ->
+                    SelectableDropdownMenuItem(
+                        selected = trackSort == sort.ordinal,
+                        onClick = { trackSort = sort.ordinal },
+                        shapes = MenuDefaults.itemShape(i, sorts.size),
                         colors = MenuDefaults.selectableItemColors(),
                         text = { Text(stringResource(text)) }
                     )

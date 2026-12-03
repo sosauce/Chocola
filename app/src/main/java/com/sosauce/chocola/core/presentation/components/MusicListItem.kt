@@ -322,7 +322,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.info_rounded),
+                    painter = painterResource(R.drawable.info_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )
@@ -365,7 +365,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(androidx.media3.session.R.drawable.media3_icon_share),
+                    painter = painterResource(R.drawable.share_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )
@@ -382,7 +382,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.trash_rounded),
+                    painter = painterResource(R.drawable.trash_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )
