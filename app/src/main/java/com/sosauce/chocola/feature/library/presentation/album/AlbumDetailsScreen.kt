@@ -116,7 +116,7 @@ fun SharedTransitionScope.AlbumDetailsScreen(
                     activeTrackId = activeTrackId,
                     source = PlaySource.Album(state.album.name),
                     onNavigate = onNavigate,
-                    groupContainTracks = true,
+                    showTrackNumber = true,
                     onHandlePlayerAction = onHandlePlayerActions
                 )
             }

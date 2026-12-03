@@ -71,3 +71,4 @@ app/src/main/res/      Strings, drawables and other Android resources
 - Your operator MUST test changes on a device/emulator themselves, you shall not test it for them
 - Your operator MUST give you a clear direction on what to-do, broad prompts like "Add a feature that may be cool" are not allowed. You must question your operator on how to approach something until you are at least 90% sure how to. 
 - Your operator MUST disclose the use of AI in the final PR. You may warn them after every prompt. Failure to disclose the use of AI can get them banned off of the organization.
+- If we find out that the aftermentioned rules were not respected, we reserve all rights to close the PR
