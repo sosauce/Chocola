@@ -2,41 +2,74 @@
 
 package com.sosauce.chocola.feature.settings.presentation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalSlider
+import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.sosauce.chocola.R
+import com.sosauce.chocola.core.designsystem.components.EmojiPicker
 import com.sosauce.chocola.core.designsystem.components.WavySlider
+import com.sosauce.chocola.core.domain.model.EqualizerPreset
 import com.sosauce.chocola.core.presentation.preferences.rememberEnableEqualizer
 import com.sosauce.chocola.core.presentation.preferences.rememberKeepAlive
 import com.sosauce.chocola.core.presentation.preferences.rememberPauseOnMute
@@ -58,6 +91,19 @@ fun ColumnScope.SettingsPlayback(
     var keepAlive by rememberKeepAlive()
     var seekButtonsDuration by rememberSeekButtonsDuration()
     var enableEqualizer by rememberEnableEqualizer()
+    var showNewPresetDialog by remember { mutableStateOf(false) }
+    val currentGains = remember(state.eqBands) { state.eqBands.map { it.gain } }
+
+    if (showNewPresetDialog) {
+        EqPresetDialog(
+            title = stringResource(R.string.eq_preset_new),
+            icon = R.drawable.add,
+            onDismissRequest = { showNewPresetDialog = false },
+            onConfirm = { name, emoji ->
+                onHandlePlaybackSettingsActions(PlaybackSettingsActions.CreatePreset(name, emoji))
+            }
+        )
+    }
 
     SettingsGroup(title = stringResource(R.string.playback)) {
         SettingsSlider(
@@ -100,7 +146,7 @@ fun ColumnScope.SettingsPlayback(
                 SettingsPicker(title = stringResource(R.string.settings_eq_presets)) {
                     items(state.eqPresets) { preset ->
                         SelectableTile(
-                            selected = false,
+                            selected = preset.gains == currentGains,
                             onClick = {
                                 onHandlePlaybackSettingsActions(
                                     PlaybackSettingsActions.UsePreset(
@@ -113,6 +159,39 @@ fun ColumnScope.SettingsPlayback(
                             Text(
                                 text = preset.emoji,
                                 style = MaterialTheme.typography.headlineSmall
+                            )
+                        }
+                    }
+                    itemsIndexed(state.customEqPresets) { index, preset ->
+                        CustomPresetTile(
+                            preset = preset,
+                            selected = preset.gains == currentGains,
+                            onClick = {
+                                onHandlePlaybackSettingsActions(
+                                    PlaybackSettingsActions.UsePreset(preset.gains)
+                                )
+                            },
+                            onRename = { name, emoji ->
+                                onHandlePlaybackSettingsActions(
+                                    PlaybackSettingsActions.RenamePreset(index, name, emoji)
+                                )
+                            },
+                            onDelete = {
+                                onHandlePlaybackSettingsActions(
+                                    PlaybackSettingsActions.DeletePreset(index)
+                                )
+                            }
+                        )
+                    }
+                    item {
+                        SelectableTile(
+                            selected = false,
+                            onClick = { showNewPresetDialog = true },
+                            label = stringResource(R.string.eq_preset_new)
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.add),
+                                contentDescription = null
                             )
                         }
                     }
@@ -181,16 +260,32 @@ private fun EqualizerBand(
                 .height(260.dp),
             thumb = { state ->
                 val rotation by animateFloatAsState(
-                    targetValue = state.value * 24f,
-                    animationSpec = bouncySpec(),
-                    label = "bandThumb"
+                    targetValue = state.value * 360,
+                    animationSpec = bouncySpec()
                 )
+
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .graphicsLayer { rotationZ = rotation }
-                        .background(colors.primary, MaterialShapes.Cookie9Sided.toShape())
-                )
+                        .background(
+                            color = MaterialTheme.colorScheme.primary,
+                            shape = MaterialShapes.Circle.toShape()
+                        )
+                        .graphicsLayer {
+                            rotationZ = rotation
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Box(
+                        modifier = Modifier
+                            .size(30.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                shape = MaterialShapes.Cookie12Sided.toShape()
+                            )
+                    )
+                }
             },
             track = { state ->
                 SliderDefaults.Track(
@@ -210,3 +305,202 @@ private fun EqualizerBand(
         )
     }
 }
+
+@Composable
+private fun CustomPresetTile(
+    preset: EqualizerPreset,
+    selected: Boolean,
+    onClick: () -> Unit,
+    onRename: (String, String) -> Unit,
+    onDelete: () -> Unit
+) {
+    var showMenu by remember { mutableStateOf(false) }
+    var showRenameDialog by remember { mutableStateOf(false) }
+
+    if (showRenameDialog) {
+        EqPresetDialog(
+            title = stringResource(R.string.rename),
+            icon = R.drawable.edit_rounded,
+            initialName = preset.name,
+            initialEmoji = preset.emoji,
+            onDismissRequest = { showRenameDialog = false },
+            onConfirm = onRename
+        )
+    }
+
+    Box {
+        SelectableTile(
+            selected = selected,
+            onClick = onClick,
+            label = preset.name,
+            modifier = Modifier.clearAndSetSemantics {}
+        ) {
+            Text(
+                text = preset.emoji,
+                style = MaterialTheme.typography.headlineSmall
+            )
+        }
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .clip(RoundedCornerShape(20.dp))
+                .semantics {
+                    contentDescription = preset.name
+                    this.selected = selected
+                }
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = { showMenu = true }
+                )
+        )
+        DropdownMenuPopup(
+            expanded = showMenu,
+            onDismissRequest = { showMenu = false }
+        ) {
+            DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+                DropdownMenuItem(
+                    onClick = {
+                        showMenu = false
+                        showRenameDialog = true
+                    },
+                    shape = MenuDefaults.leadingItemShape,
+                    text = { Text(stringResource(R.string.rename)) },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.edit_rounded),
+                            contentDescription = null
+                        )
+                    }
+                )
+                DropdownMenuItem(
+                    onClick = {
+                        showMenu = false
+                        onDelete()
+                    },
+                    shape = MenuDefaults.trailingItemShape,
+                    text = { Text(stringResource(R.string.delete)) },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.trash_rounded),
+                            contentDescription = null
+                        )
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EqPresetDialog(
+    title: String,
+    icon: Int,
+    onDismissRequest: () -> Unit,
+    onConfirm: (String, String) -> Unit,
+    initialName: String = "",
+    initialEmoji: String = ""
+) {
+    val nameState = rememberTextFieldState(initialName)
+    var emoji by remember { mutableStateOf(initialEmoji) }
+    var showEmojiPicker by remember { mutableStateOf(false) }
+
+    if (showEmojiPicker) {
+        Dialog(
+            onDismissRequest = { showEmojiPicker = false },
+            properties = DialogProperties(
+                dismissOnBackPress = true,
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            EmojiPicker(
+                onEmojiPicked = { emoji = it },
+                onDismiss = { showEmojiPicker = false }
+            )
+        }
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onConfirm(
+                        nameState.text.toString().trim(),
+                        emoji.ifBlank { DEFAULT_PRESET_EMOJI }
+                    )
+                    onDismissRequest()
+                },
+                enabled = nameState.text.isNotBlank(),
+                shapes = ButtonDefaults.shapes()
+            ) { Text(stringResource(R.string.save)) }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = onDismissRequest,
+                shapes = ButtonDefaults.shapes()
+            ) { Text(stringResource(R.string.cancel)) }
+        },
+        icon = {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null
+            )
+        },
+        title = { Text(title) },
+        text = {
+            Column {
+                Text(
+                    text = stringResource(R.string.name_and_emoji),
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 4.dp)
+                )
+                Card(
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(70.dp)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                                .clickable { showEmojiPicker = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (emoji.isNotBlank()) {
+                                AnimatedContent(emoji) {
+                                    Text(
+                                        text = it,
+                                        fontSize = 35.sp
+                                    )
+                                }
+                            } else {
+                                Icon(
+                                    painter = painterResource(R.drawable.add_emoji_rounded),
+                                    contentDescription = stringResource(R.string.emoji),
+                                    modifier = Modifier.size(35.dp)
+                                )
+                            }
+                        }
+                        OutlinedTextField(
+                            state = nameState,
+                            lineLimits = TextFieldLineLimits.SingleLine,
+                            shape = RoundedCornerShape(12.dp),
+                            placeholder = { Text(stringResource(R.string.name)) }
+                        )
+                    }
+                }
+            }
+        }
+    )
+}
+
+private const val DEFAULT_PRESET_EMOJI = "🎚️"

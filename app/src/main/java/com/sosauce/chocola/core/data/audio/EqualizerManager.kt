@@ -2,8 +2,6 @@ package com.sosauce.chocola.core.data.audio
 
 import android.media.audiofx.DynamicsProcessing
 import android.util.Log
-import androidx.collection.FloatList
-import androidx.collection.floatListOf
 import com.sosauce.chocola.core.data.datastore.UserPreferences
 import com.sosauce.chocola.core.domain.model.EqualizerBand
 import com.sosauce.chocola.core.domain.model.EqualizerPreset
@@ -154,7 +152,7 @@ class EqualizerManager(
     }
 
 
-    suspend fun usePreset(preset: FloatList) {
+    suspend fun usePreset(preset: List<Float>) {
         preset.forEachIndexed { index, gain ->
             val freq = FREQUENCIES[index]
             setBandGain(freq, gain)
@@ -180,12 +178,12 @@ class EqualizerManager(
             1000f, 2000f, 4000f, 8000f, 16000f
         )
 
-        val BASS_BOOST = floatListOf(6f, 5f, 4f, 2f, 0f, 0f, 0f, 0f, 0f, 0f)
-        val FLAT = floatListOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f)
-        val VOCAL_BOOSTER = floatListOf(-2f, -1f, 0f, 1f, 3f, 4f, 3f, 1f, 0f, -1f)
-        val POP = floatListOf(-1f, 1f, 2f, 3f, 2f, -1f, -2f, -1f, 1f, 2f)
-        val ROCK = floatListOf(5f, 4f, 2f, 0f, -1f, 0f, 2f, 3f, 4f, 4f)
-        val EDM = floatListOf(6f, 5f, 2f, 0f, -2f, 2f, 1f, 3f, 5f, 4f)
+        val BASS_BOOST = listOf(6f, 5f, 4f, 2f, 0f, 0f, 0f, 0f, 0f, 0f)
+        val FLAT = listOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f)
+        val VOCAL_BOOSTER = listOf(-2f, -1f, 0f, 1f, 3f, 4f, 3f, 1f, 0f, -1f)
+        val POP = listOf(-1f, 1f, 2f, 3f, 2f, -1f, -2f, -1f, 1f, 2f)
+        val ROCK = listOf(5f, 4f, 2f, 0f, -1f, 0f, 2f, 3f, 4f, 4f)
+        val EDM = listOf(6f, 5f, 2f, 0f, -2f, 2f, 1f, 3f, 5f, 4f)
 
     }
 

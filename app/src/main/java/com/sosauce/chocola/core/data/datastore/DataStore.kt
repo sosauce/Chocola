@@ -77,6 +77,7 @@ data object PreferencesKeys {
     val ART_LYRICS = booleanPreferencesKey("ART_LYRICS")
     val INITIAL_SCREEN = stringPreferencesKey("INITIAL_SCREEN")
     val EQUALIZER_GAINS = stringPreferencesKey("EQUALIZER_GAINS")
+    val EQUALIZER_CUSTOM_PRESETS = stringPreferencesKey("EQUALIZER_CUSTOM_PRESETS")
 
     val DYNAMIC_DURATION = booleanPreferencesKey("DYNAMIC_DURATION")
 

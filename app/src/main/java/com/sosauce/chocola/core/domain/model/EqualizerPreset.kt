@@ -1,9 +1,10 @@
 package com.sosauce.chocola.core.domain.model
 
-import androidx.collection.FloatList
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class EqualizerPreset(
     val name: String,
     val emoji: String,
-    val gains: FloatList
+    val gains: List<Float>
 )
