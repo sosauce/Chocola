@@ -121,7 +121,7 @@ fun SharedTransitionScope.AlbumsScreen(
                         ) {
                             items(
                                 items = state.favoriteAlbums,
-                                key = { it.id }
+                                key = { it.name }
                             ) { album ->
                                 val isSelected by multiSelectState.isSelectedAsState(album)
 
@@ -197,7 +197,7 @@ fun SharedTransitionScope.AlbumsScreen(
 
                 items(
                     items = state.nonFavoriteAlbums,
-                    key = { it.id }
+                    key = { it.name }
                 ) { album ->
                     val isSelected by multiSelectState.isSelectedAsState(album)
 
