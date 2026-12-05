@@ -271,32 +271,33 @@ private fun SharedTransitionScope.CuteSearchbarContent(
     )
 
 
+    val searchbarDragModifier = Modifier.draggable(
+        state = searchbarDragState,
+        orientation = Orientation.Vertical,
+        enabled = musicState.isPlayerReady && !isInScreenSelectionMode,
+        onDragStopped = {
+            val targetValue = yTranslationSearchbar.value
+
+            if (targetValue <= -oneFourthOfHeight / 2) {
+                onOpenFullPlayer()
+            } else if (targetValue > 0) {
+                onHandlePlayerActions(PlayerActions.StopPlayback)
+                scope.launch {
+                    yTranslationSearchbar.animateTo(0f, bouncySpec())
+                }
+            } else {
+                scope.launch {
+                    yTranslationSearchbar.animateTo(0f, bouncySpec())
+                }
+            }
+        }
+    )
+
     Column(
         modifier = modifier
             .fillMaxWidth(searchbarWidth)
             .navigationBarsPadding()
             .imePadding()
-            .draggable(
-                state = searchbarDragState,
-                orientation = Orientation.Vertical,
-                enabled = musicState.isPlayerReady && !isInScreenSelectionMode,
-                onDragStopped = {
-                    val targetValue = yTranslationSearchbar.value
-
-                    if (targetValue <= -oneFourthOfHeight / 2) {
-                        onOpenFullPlayer()
-                    } else if (targetValue > 0) {
-                        onHandlePlayerActions(PlayerActions.StopPlayback)
-                        scope.launch {
-                            yTranslationSearchbar.animateTo(0f, bouncySpec())
-                        }
-                    } else {
-                        scope.launch {
-                            yTranslationSearchbar.animateTo(0f, bouncySpec())
-                        }
-                    }
-                }
-            )
             .graphicsLayer {
                 translationY = yTranslationSearchbar.value
             }
@@ -316,7 +317,8 @@ private fun SharedTransitionScope.CuteSearchbarContent(
         // Controls
         AnimatedVisibility(
             visible = musicState.isPlayerReady,
-            enter = fadeIn() + slideInVertically { it }
+            enter = fadeIn() + slideInVertically { it },
+            modifier = searchbarDragModifier
         ) {
             Row(
                 modifier = Modifier
@@ -394,7 +396,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
             Spacer(spacerHeight)
         }
         Box(
-            modifier = Modifier
+            modifier = searchbarDragModifier
                 .sharedElement(
                     sharedContentState = rememberSharedContentState(SharedTransitionKeys.SEARCHBAR),
                     animatedVisibilityScope = LocalNavAnimatedContentScope.current
