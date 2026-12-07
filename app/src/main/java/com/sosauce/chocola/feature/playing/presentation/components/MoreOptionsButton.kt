@@ -101,7 +101,6 @@ fun MoreOptionsButton(
     )
 
     val items = rememberAnimatedGroupItems(keys = moreOptionsGroup, hidden = hiddenButtons)
-    // Hoisted out of the group so they survive items being added/removed around them
     val shapes = items.associate { it.key to animatedGroupItemShape(it.position) }
 
     AnimatedButtonGroup(
@@ -136,7 +135,6 @@ fun MoreOptionsButton(
 
             NowPlayingButton.QUEUE -> IconButton(
                 onClick = {
-                    onShrinkToSearchbar()
                     onNavigate(Screen.Queue)
                 },
                 shape = shape,
