@@ -15,7 +15,6 @@
     <string name="artwork">Kaanepildid</string>
     <string name="artists">Esitajad</string>
     <string name="albums">Album</string>
-    <string name="app_icon">Rakenduse ikoon</string>
     <string name="close">Sulge</string>
     <string name="title">Pealkiri</string>
     <string name="year">Aasta</string>
@@ -190,7 +189,6 @@
     <string name="navigation">Liikumine rakenduses</string>
     <string name="aod">Ekraan on alati sisselülitatud</string>
     <string name="aod_desc">Selle pisut pikema aku kestvuse pärast, eksole ju?</string>
-    <string name="enter_new_value">Sisesta uus väärtus</string>
     <string name="library_setup">Muusikakogu seadistused</string>
     <string name="allow_perform_changes">Palun luba rakendused teha muudatusi!</string>
     <string name="library_setup_desc"><![CDATA[Vali kaustad, kust muusikat otsida ja määra loo miinimumkestus]]></string>
@@ -201,7 +199,6 @@
     <string name="shape_morph">Kaanepildi muutumine</string>
     <string name="dynamic_duration">Dünaamiline kestus</string>
     <string name="dynamic_duration_desc">Kohandab loo kestust vastavalt taasesituskiirusele, et näidata tegelikku kuulamisaega</string>
-    <string name="enter_value_between_range">Sisesta väärtus vahemikust %1$d kuni %2$d</string>
     <string name="widget_2_1_description">Vaid juhtnupud</string>
     <string name="widget_4_1_description">Täislaiuses klassikaline vidin</string>
     <string name="tracks">Lood</string>
@@ -229,7 +226,6 @@
     <string name="new_folder_policy">Uute kaustade reegel</string>
     <string name="blacklist">Keela</string>
     <string name="whitelist">Luba</string>
-    <string name="select_new_value">Vali uus väärtus</string>
     <string name="whitelist_folder_tree">Lisa kaust ja alamkaustad lubatud kaustade loendisse</string>
     <string name="whitelist_folder_tree_desc">Vali kaust. See kaust ja kõik tema alamkaustad, sealhulgas hiljem lisatud kaustad saavad olema lubatud</string>
     <string name="no_folder_picker">Selles seadmes ei leidunud ühtegi rakendust, mis oskaks kaustu valida</string>

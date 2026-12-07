@@ -15,7 +15,6 @@
     <string name="artwork">Portada</string>
     <string name="artists">Artistas</string>
     <string name="albums">Álbumes</string>
-    <string name="app_icon">Icono de la app</string>
     <string name="close">Cerrar</string>
     <string name="request_permission">Otorgar permiso</string>
     <string name="next_step">Siguiente paso</string>

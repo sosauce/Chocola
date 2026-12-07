@@ -13,7 +13,6 @@
     <string name="no_artists_found">Tidak ada artis ditemukan!</string>
     <string name="artists">Artis</string>
     <string name="albums">Album</string>
-    <string name="app_icon">Ikon Aplikasi</string>
     <string name="close">Tutup</string>
     <string name="request_permission">Berikan Izin</string>
     <string name="next_step">Langkah berikutnya</string>
@@ -174,7 +173,6 @@
     <string name="navigation_desc">Anda tidak akan memerlukan peta untuk ini!</string>
     <string name="aod">Tampilan selalu aktif</string>
     <string name="aod_desc">Untuk sedikit tambahan daya tahan baterai, bukan?</string>
-    <string name="enter_new_value">Masukkan nilai baru</string>
     <string name="library_setup">Pengaturan pustaka</string>
     <string name="allow_perform_changes">Harap izinkan aplikasi untuk melakukan perubahan!</string>
     <string name="library_setup_desc"><![CDATA[Pilih folder untuk dipindai dan atur durasi lagu minimum]]></string>
@@ -185,7 +183,6 @@
     <string name="shape_morph_desc">Bentuk sampul album akan berubah secara dinamis berdasarkan apakah pemutar sedang memutar musik atau tidak</string>
     <string name="dynamic_duration">Durasi dinamis</string>
     <string name="dynamic_duration_desc">Menyesuaikan durasi lagu berdasarkan kecepatan pemutaran untuk menampilkan waktu dengar sebenarnya</string>
-    <string name="enter_value_between_range">Masukkan nilai antara %1$d dan %2$d</string>
     <string name="widget_2_1_description">Hanya kontrol</string>
     <string name="widget_4_1_description">Widget klasik lebar penuh</string>
     <plurals name="delete_playlists">

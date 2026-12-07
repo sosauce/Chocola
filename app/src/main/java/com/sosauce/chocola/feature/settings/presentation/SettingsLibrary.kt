@@ -151,7 +151,6 @@ fun SettingsLibrary(
                 )
                 SettingsSwitch(
                     title = stringResource(R.string.hide_single_album),
-                    description = stringResource(R.string.hide_single_album_desc),
                     checked = hideSingleAlbums,
                     onCheckedChange = { hideSingleAlbums = !hideSingleAlbums }
                 )

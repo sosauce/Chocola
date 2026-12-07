@@ -14,7 +14,6 @@
     <string name="no_artists_found">Nenhum artista encontrado!</string>
     <string name="artists">Artistas</string>
     <string name="albums">Álbuns</string>
-    <string name="app_icon">Ícone da App</string>
     <string name="close">Fechar</string>
     <string name="request_permission">Conceder permissão</string>
     <string name="next_step">Próximo passo</string>

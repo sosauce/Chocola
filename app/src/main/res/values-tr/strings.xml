@@ -14,7 +14,6 @@
     <string name="artwork">Albüm kapağı</string>
     <string name="artists">Sanatçılar</string>
     <string name="albums">Albüm</string>
-    <string name="app_icon">Uygulama Simgesi</string>
     <string name="close">Kapat</string>
     <string name="request_permission">İzin iste</string>
     <string name="no_music_title">Parça bulunamadı!</string>
@@ -190,7 +189,6 @@
     <string name="navigation_desc">Bunun için bir haritaya ihtiyacın yok!</string>
     <string name="aod">Her zaman açık ekran</string>
     <string name="aod_desc">Pil ömrünü biraz daha uzatmak için, haksız mıyım ?</string>
-    <string name="enter_new_value">Yeni bir değer gir</string>
     <string name="library_setup">Kütüphane kurulumu</string>
     <string name="allow_perform_changes">Uygulamanın değişiklikleri yapabilmesi için uygulamaya izin vermelisin!</string>
     <string name="library_setup_desc"><![CDATA[Taranacak klasörleri seç ve minimum parça süresini ayarla]]></string>
@@ -201,7 +199,6 @@
     <string name="shape_morph_desc">Resmin şekli şarkının oynayıp oynamadığına göre otomatik olarak değişir</string>
     <string name="dynamic_duration">Dinamik süre</string>
     <string name="dynamic_duration_desc">Parça süresini, çalma hızını hesaba katarak gerçek zamanda geçecek süreye göre belirler</string>
-    <string name="enter_value_between_range">%1$d ila %2$d arasında bir değer gir</string>
     <string name="widget_2_1_description">Sadece kontroller</string>
     <string name="widget_4_1_description">Tam geniş klasik widget</string>
     <string name="now_playing_buttons">Oynatma ekranı düğmeleri</string>

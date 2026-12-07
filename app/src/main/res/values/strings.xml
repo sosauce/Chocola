@@ -2,8 +2,6 @@
 <resources>
     <string name="add_favorite">Add to favorites</string>
     <string name="remove_favorite">Remove from favorites</string>
-    <string name="favorite_playlists">Favorites</string>
-    <string name="other_playlists">Playlists</string>
     <string name="app_name" translatable="false">Chocola</string>
     <string name="theme">Theme</string>
     <string name="settings">Settings</string>
@@ -20,7 +18,6 @@
     <string name="artwork">Artwork</string>
     <string name="artists">Artists</string>
     <string name="albums">Albums</string>
-    <string name="app_icon">App Icon</string>
     <string name="close">Close</string>
     <string name="request_permission">Grant permission</string>
     <string name="next_step">Next step</string>
@@ -188,7 +185,6 @@
     <string name="navigation_desc">You won\'t need a map for this!</string>
     <string name="aod">Always-on display</string>
     <string name="aod_desc">For that little bit extra battery am I right ?</string>
-    <string name="enter_new_value">Enter a new value</string>
     <string name="library_setup">Library setup</string>
     <string name="allow_perform_changes">Please allow the app to perform changes!</string>
     <string name="library_setup_desc"><![CDATA[Choose folders to scan & set minimum track duration]]></string>
@@ -200,7 +196,6 @@
     <string name="shape_morph_desc">Artwork will dynamically change shape based on if the player is playing or not</string>
     <string name="dynamic_duration">Dynamic duration</string>
     <string name="dynamic_duration_desc">Adjusts track duration based on playback speed to show real listening time</string>
-    <string name="enter_value_between_range">Enter a value between %1$d and %2$d</string>
     <string name="widget_2_1_description">Controls only</string>
     <string name="widget_4_1_description">Full width classic widget</string>
     <string name="appearance">Appearance</string>
@@ -229,7 +224,6 @@
     <string name="folder_tree_unsupported">Only folders on device storage can be picked</string>
     <string name="blacklist">Blacklist</string>
     <string name="whitelist">Whitelist</string>
-    <string name="select_new_value">Select a new value</string>
 
 
     <plurals name="tracks_plural">
@@ -266,11 +260,8 @@
     <string name="top_track">Top track</string>
     <string name="top_artist">Top artist</string>
     <string name="streak">Streak</string>
-    <string name="streak_value">%1$d current · %2$d best</string>
     <string name="current_streak">Current streak</string>
     <string name="best_streak">Best streak</string>
-    <string name="months">Months</string>
-    <string name="years">Years</string>
     <string name="bakery_empty_title">Nothing baked yet</string>
     <string name="bakery_empty_desc">Play some music and your stats will appear here.</string>
     <string name="bakery_top_tracks">Top tracks</string>
@@ -303,9 +294,6 @@
     <string name="favorite">Favorite</string>
     <string name="sleep_timer">Sleep timer</string>
     <string name="hide_single_album">Hide single album</string>
-    <string name="hide_single_album_desc">Only show albums with more than 1 song in album lists</string>
-    <string name="support">Support</string>
-    <string name="github" translatable="false">GitHub</string>
     <string name="settings_alignment">Alignment</string>
     <string name="settings_eq_presets">Presets</string>
     <string name="eq_preset_new">New preset</string>
