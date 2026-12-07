@@ -4,8 +4,13 @@
 package com.sosauce.chocola.feature.playlists.presentation.components
 
 import android.annotation.SuppressLint
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -28,10 +33,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -48,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -71,6 +80,8 @@ import com.sosauce.nekobites.components.Spacer
 import com.sosauce.nekobites.helpers.rememberInteractionSource
 import com.sosauce.nekobites.utils.ColorUtils
 import kotlinx.coroutines.delay
+import sv.lib.squircleshape.CornerSmoothing
+import sv.lib.squircleshape.SquircleShape
 import org.koin.androidx.compose.koinViewModel
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -93,6 +104,13 @@ fun EditPlaylist(
     var showEmojiPicker by remember { mutableStateOf(false) }
     var showNewTagDialog by remember { mutableStateOf(false) }
     var showColorPicker by remember { mutableStateOf(false) }
+    val bannerPicker =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            uri?.let { newPlaylist = newPlaylist.copy(banner = it) }
+        }
+    val pickBanner: () -> Unit = {
+        bannerPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
 
     /**
      *  Handles a name change:
@@ -311,6 +329,20 @@ fun EditPlaylist(
                     }
                 }
                 Text(
+                    text = stringResource(R.string.banner),
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 15.dp, vertical = 4.dp)
+                )
+                BannerPreview(
+                    playlist = newPlaylist,
+                    onClick = pickBanner
+                )
+                BannerActions(
+                    hasBanner = newPlaylist.banner != null,
+                    onPick = pickBanner,
+                    onRemove = { newPlaylist = newPlaylist.copy(banner = null) }
+                )
+                Text(
                     text = stringResource(R.string.tags),
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 15.dp, vertical = 4.dp)
@@ -405,6 +437,128 @@ fun EditPlaylist(
             }
         }
     )
+}
+
+@Composable
+private fun BannerPreview(
+    playlist: PlaylistUi,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainerHighest)
+        )
+    ) {
+        Box {
+            playlist.banner?.let {
+                PlaylistBanner(banner = it, modifier = Modifier.matchParentSize())
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(50.dp)
+                        .clip(SquircleShape(smoothing = CornerSmoothing.Full))
+                        .background(MaterialTheme.colorScheme.surfaceContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (!playlist.emoji.isNullOrBlank()) {
+                        Text(
+                            text = playlist.emoji,
+                            fontSize = 25.sp
+                        )
+                    } else {
+                        Icon(
+                            painter = painterResource(R.drawable.queue_music_rounded),
+                            contentDescription = null,
+                            modifier = Modifier.size(25.dp)
+                        )
+                    }
+                }
+                Spacer(12.dp)
+                Text(
+                    text = playlist.name,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                    maxLines = 1,
+                    modifier = Modifier.basicMarquee()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BannerActions(
+    hasBanner: Boolean,
+    onPick: () -> Unit,
+    onRemove: () -> Unit
+) {
+    val removeProgress by animateFloatAsState(
+        targetValue = if (hasBanner) 1f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+    )
+
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 5.dp)
+    ) {
+        Button(
+            onClick = onPick,
+            shapes = if (hasBanner) {
+                ButtonShapes(
+                    shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape
+                )
+            } else ButtonDefaults.shapes(),
+            modifier = Modifier.weight(2f)
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.gallery),
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
+            Spacer(ButtonDefaults.IconSpacing)
+            Text(
+                text = stringResource(if (hasBanner) R.string.change_banner else R.string.pick_banner),
+                maxLines = 1,
+                modifier = Modifier.basicMarquee()
+            )
+        }
+        if (removeProgress > 0.01f) {
+            FilledTonalButton(
+                onClick = onRemove,
+                shapes = ButtonShapes(
+                    shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape
+                ),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                ),
+                modifier = Modifier
+                    .weight(removeProgress.coerceAtLeast(0.01f))
+                    .graphicsLayer {
+                        alpha = removeProgress.coerceIn(0f, 1f)
+                        clip = true
+                    }
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.trash_filled),
+                    contentDescription = stringResource(R.string.remove_banner),
+                    modifier = Modifier.size(ButtonDefaults.IconSize)
+                )
+            }
+        }
+    }
 }
 
 @Composable

@@ -53,7 +53,11 @@ fun PlaylistHeader(
         },
         artworkShape = MaterialShapes.Cookie9Sided.toShape(),
         artworkContainerColor = if (emoji != null) colors.surfaceContainerHigh else colors.primary,
-        backdrop = { DetailsHeaderDefaults.GradientBackdrop() },
+        backdrop = {
+            val banner = playlist.banner
+            if (banner != null) DetailsHeaderDefaults.Backdrop(model = banner)
+            else DetailsHeaderDefaults.GradientBackdrop()
+        },
         info = {
             DetailsHeaderDefaults.InfoChip(
                 text = pluralStringResource(R.plurals.tracks_plural, tracks.size, tracks.size),

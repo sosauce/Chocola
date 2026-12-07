@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +51,8 @@ fun FavoriteItem(
     onLongClick: () -> Unit,
     onUnfavorite: () -> Unit = {},
     bottomContent: @Composable (RowScope.() -> Unit)? = null,
+    backdrop: (@Composable BoxScope.() -> Unit)? = null,
+    textShadow: Shadow? = null,
     visual: @Composable BoxScope.(isPressed: Boolean) -> Unit
 ) {
     val interactionSource = rememberInteractionSource()
@@ -68,7 +71,7 @@ fun FavoriteItem(
                 scaleY = cardScale
             }
     ) {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
@@ -78,43 +81,50 @@ fun FavoriteItem(
                     onClick = onClick,
                     onLongClick = onLongClick
                 )
-                .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier.size(90.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                visual(isPressed)
-            }
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmallEmphasized,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                modifier = Modifier.basicMarquee()
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.labelMediumEmphasized.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                ),
-                modifier = Modifier.basicMarquee(),
-                maxLines = 1
-            )
-            Spacer(2.dp)
-            Row(
+            backdrop?.let { Box(Modifier.matchParentSize(), content = it) }
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .align(Alignment.End),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                bottomContent?.invoke(this)
-            }
+                Box(
+                    modifier = Modifier.size(90.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    visual(isPressed)
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmallEmphasized.copy(shadow = textShadow),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    modifier = Modifier.basicMarquee()
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelMediumEmphasized.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        shadow = textShadow
+                    ),
+                    modifier = Modifier.basicMarquee(),
+                    maxLines = 1
+                )
+                Spacer(2.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.End),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    bottomContent?.invoke(this)
+                }
 
+            }
         }
         Row(
             modifier = Modifier

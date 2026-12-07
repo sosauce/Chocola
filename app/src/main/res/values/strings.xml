@@ -127,6 +127,10 @@
     <string name="min_track_duration_desc">Tracks shorter than the specified duration will be not fetched.</string>
     <string name="tags">Tags</string>
     <string name="color">Color</string>
+    <string name="banner">Banner</string>
+    <string name="pick_banner">Pick banner</string>
+    <string name="change_banner">Change banner</string>
+    <string name="remove_banner">Remove banner</string>
     <string name="playlist_tag_add">Add new tag</string>
     <string name="playlist_tag_exists">Tag already exists for this playlist.</string>
     <string name="playlist_tag_no_edit">You can\'t edit tags once they\'re created, but you can delete them</string>

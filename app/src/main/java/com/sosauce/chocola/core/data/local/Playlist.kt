@@ -12,5 +12,6 @@ data class Playlist(
     val musics: Set<String> = emptySet(), // List of songs ID aka mediaId
     val color: Int = -1,
     val tags: Set<String> = emptySet(),
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val banner: String = ""
 )

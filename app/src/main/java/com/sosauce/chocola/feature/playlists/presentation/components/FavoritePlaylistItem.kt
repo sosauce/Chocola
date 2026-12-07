@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -48,7 +49,13 @@ fun FavoritePlaylistItem(
         isSelected = isSelected,
         isInSelectionMode = isInSelectionMode,
         onClick = onClick,
-        onLongClick = onLongClick
+        onLongClick = onLongClick,
+        textShadow = bannerTextShadow(playlist.banner),
+        backdrop = {
+            playlist.banner?.let {
+                PlaylistBanner(banner = it, modifier = Modifier.fillMaxSize(), vertical = true)
+            }
+        }
     ) { isPressed ->
         PlaylistVisual(playlist = playlist, isPressed = isPressed)
     }
