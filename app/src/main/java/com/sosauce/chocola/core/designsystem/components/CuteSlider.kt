@@ -48,6 +48,7 @@ import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.preferences.rememberDynamicDuration
 import com.sosauce.chocola.core.presentation.preferences.rememberThumbStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberTrackStyle
+import com.sosauce.chocola.core.presentation.preferences.rememberUseWaveform
 
 @Composable
 fun CuteSlider(
@@ -60,6 +61,7 @@ fun CuteSlider(
     val thumbStyle by rememberThumbStyle()
     val trackStyle by rememberTrackStyle()
     val dynamicDuration by rememberDynamicDuration()
+    val useWaveform by rememberUseWaveform()
 
     var tempSliderValue by remember { mutableStateOf<Float?>(null) }
     var lastHapticSecond by remember { mutableLongStateOf(-1L) }
@@ -83,6 +85,24 @@ fun CuteSlider(
     }
 
     val multiplier = if (dynamicDuration) musicState.speed else 1f
+
+    val onSeek: (Float) -> Unit = { newValue ->
+        tempSliderValue = newValue
+        val currentSecond = (newValue / 1000).toLong()
+        if (currentSecond != lastHapticSecond) {
+            lastHapticSecond = currentSecond
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+        }
+    }
+    val onSeekFinished = {
+        tempSliderValue?.let { finalValue ->
+            val seekPos = finalValue.toLong()
+            onHandlePlayerActions(PlayerActions.UpdateCurrentPosition(seekPos))
+            onHandlePlayerActions(PlayerActions.SeekToSlider(seekPos))
+        }
+        tempSliderValue = null
+        lastHapticSecond = -1L
+    }
 
     Column(modifier = modifier) {
         Row(
@@ -141,25 +161,21 @@ fun CuteSlider(
             )
         }
 
-        Slider(
+        if (useWaveform) {
+            WaveformSeekBar(
+                track = musicState.track,
+                progress = {
+                    if (musicState.duration > 0) {
+                        (tempSliderValue ?: animatedPosition) / musicState.duration
+                    } else 0f
+                },
+                onSeek = { fraction -> onSeek(fraction * musicState.duration) },
+                onSeekFinished = onSeekFinished
+            )
+        } else Slider(
             state = sliderState,
-            onValueChange = { newValue ->
-                tempSliderValue = newValue
-                val currentSecond = (newValue / 1000).toLong()
-                if (currentSecond != lastHapticSecond) {
-                    lastHapticSecond = currentSecond
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                }
-            },
-            onValueChangeFinished = {
-                tempSliderValue?.let { finalValue ->
-                    val seekPos = finalValue.toLong()
-                    onHandlePlayerActions(PlayerActions.UpdateCurrentPosition(seekPos))
-                    onHandlePlayerActions(PlayerActions.SeekToSlider(seekPos))
-                }
-                tempSliderValue = null
-                lastHapticSecond = -1L
-            },
+            onValueChange = onSeek,
+            onValueChangeFinished = onSeekFinished,
             thumb = {
                 when (thumbStyle) {
                     ThumbStyle.STRAIGHT -> StraightThumb(it.isDragging)

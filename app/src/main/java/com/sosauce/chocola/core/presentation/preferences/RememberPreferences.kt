@@ -56,6 +56,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.THEME
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.THUMB_STYLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.TRACK_STYLE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_WAVEFORM
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_ART_THEME
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_TURNTABLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_SYSTEM_FONT
@@ -237,6 +238,10 @@ fun rememberThumbStyle() =
 @Composable
 fun rememberTrackStyle() =
     rememberPreference(key = TRACK_STYLE, defaultValue = TrackStyle.WAVY)
+
+@Composable
+fun rememberUseWaveform() =
+    rememberPreference(key = USE_WAVEFORM, defaultValue = false)
 
 @Composable
 fun rememberEnableEqualizer() =

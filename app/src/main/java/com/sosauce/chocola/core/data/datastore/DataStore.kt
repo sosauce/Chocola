@@ -84,6 +84,7 @@ data object PreferencesKeys {
     val EQUALIZER_ENABLED = booleanPreferencesKey("EQUALIZER_ENABLED")
     val THUMB_STYLE = stringPreferencesKey("THUMB_STYLE")
     val TRACK_STYLE = stringPreferencesKey("TRACK_STYLE")
+    val USE_WAVEFORM = booleanPreferencesKey("USE_WAVEFORM")
 
     val ART_LYRICS = booleanPreferencesKey("ART_LYRICS")
     val INITIAL_SCREEN = stringPreferencesKey("INITIAL_SCREEN")

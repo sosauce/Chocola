@@ -30,6 +30,7 @@ import com.sosauce.chocola.feature.playlists.presentation.PlaylistDetailsViewMod
 import com.sosauce.chocola.feature.playlists.presentation.PlaylistViewModel
 import com.sosauce.chocola.feature.quickplay.presentation.QuickPlayViewModel
 import com.sosauce.chocola.feature.settings.presentation.BackupViewModel
+import com.sosauce.chocola.feature.settings.presentation.StorageViewModel
 import com.sosauce.chocola.feature.settings.presentation.PlaybackSettingsViewModel
 import com.sosauce.chocola.feature.settings.presentation.SettingsLibraryViewModel
 import com.sosauce.chocola.feature.settings.presentation.nowplayingbuttons.NowPlayingButtonsViewModel
@@ -97,4 +98,5 @@ val appModule = module {
     viewModelOf(::SetupViewModel)
     viewModelOf(::TracksDetailsDialogViewModel)
     viewModelOf(::BackupViewModel)
+    viewModelOf(::StorageViewModel)
 }
