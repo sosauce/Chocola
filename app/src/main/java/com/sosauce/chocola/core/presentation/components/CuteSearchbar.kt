@@ -6,6 +6,7 @@
 package com.sosauce.chocola.core.presentation.components
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -125,7 +126,10 @@ import com.sosauce.nekobites.animations.AnimatedFab
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.Spacer
 import com.sosauce.nekobites.helpers.rememberInteractionSource
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.absoluteValue
 
 @Composable
@@ -146,14 +150,26 @@ fun SharedTransitionScope.CuteSearchbar(
     val windowInfo = LocalWindowInfo.current
 
 
+
     AnimatedContent(
         targetState = showFullPlayer,
         transitionSpec = { fadeIn() togetherWith fadeOut() }
     ) { fullPlayer ->
         if (fullPlayer) {
 
+
             val halfScreen = windowInfo.containerSize.height / 2f
             val yTranslationPlaying = remember { Animatable(halfScreen) }
+
+            PredictiveBackHandler { progress ->
+                try {
+                    progress.collect { yTranslationPlaying.snapTo(it.progress * halfScreen) }
+                    showFullPlayer = false
+                } catch (e: CancellationException) {
+                    yTranslationPlaying.animateTo(0f, bouncySpec())
+                    throw e
+                }
+            }
 
             // enter in bounce
             LaunchedEffect(Unit) {
@@ -170,7 +186,6 @@ fun SharedTransitionScope.CuteSearchbar(
                 }
             }
 
-            BackHandler { showFullPlayer = false }
             NowPlaying(
                 modifier = Modifier
                     .draggable(
@@ -191,6 +206,7 @@ fun SharedTransitionScope.CuteSearchbar(
                     )
                     .graphicsLayer {
                         translationY = yTranslationPlaying.value
+                        alpha = lerp(1f, 0.5f, (yTranslationPlaying.value / halfScreen).coerceIn(0f, 1f))
                     },
                 musicState = musicState,
                 position = position,
