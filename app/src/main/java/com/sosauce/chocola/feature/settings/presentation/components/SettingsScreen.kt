@@ -37,8 +37,5 @@ sealed class SettingsScreen : NavKey {
     data object Backup : SettingsScreen()
 
     @Serializable
-    data object Storage : SettingsScreen()
-
-    @Serializable
     data object Bakery : SettingsScreen()
 }

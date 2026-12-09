@@ -211,17 +211,6 @@
     <string name="backup_and_restore"><![CDATA[Backup & restore]]></string>
     <string name="export_settings">Export settings</string>
     <string name="backup_and_restore_desc">Backup and restore, what do you expect?</string>
-    <string name="storage">Storage</string>
-    <string name="storage_desc">See and clear what Chocola keeps cached</string>
-    <string name="cache_usage">Cache usage</string>
-    <string name="cached_on_device">Cached on this device</string>
-    <string name="waveforms">Waveforms</string>
-    <string name="manage">Manage</string>
-    <string name="clear_waveforms">Clear waveform cache</string>
-    <string name="clear_artwork">Clear artwork cache</string>
-    <string name="clear_all_caches">Clear all caches</string>
-    <string name="clear_cache_desc">Cached files will be generated again when needed.</string>
-    <string name="clear">Clear</string>
     <string name="import_settings">Import settings</string>
     <string name="import_settings_desc">Import app settings from a JSON file.</string>
     <string name="export_settings_desc">Export app settings to a JSON file.</string>
