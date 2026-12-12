@@ -16,6 +16,8 @@
     <string name="next_button">Next Song</string>
     <string name="no_artists_found">No artists found!</string>
     <string name="artwork">Artwork</string>
+    <string name="show_album_track_artwork">Show track artwork in albums</string>
+    <string name="show_album_track_artwork_desc">Show each track\'s artwork instead of its track number.</string>
     <string name="artists">Artists</string>
     <string name="albums">Albums</string>
     <string name="close">Close</string>
