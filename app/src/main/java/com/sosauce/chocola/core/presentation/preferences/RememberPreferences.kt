@@ -46,6 +46,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REGEX_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SEEK_BUTTONS_DURATION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_ALBUM_NAME
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_ALBUM_TRACK_ARTWORK
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_SHUFFLE_BUTTON
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SNAP_SPEED_N_PITCH
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ALBUMS_ASCENDING
@@ -96,6 +97,10 @@ fun rememberUseArtTheme() =
 @Composable
 fun rememberShowShuffleButton() =
     rememberPreference(key = SHOW_SHUFFLE_BUTTON, defaultValue = true)
+
+@Composable
+fun rememberShowAlbumTrackArtwork() =
+    rememberPreference(key = SHOW_ALBUM_TRACK_ARTWORK, defaultValue = false)
 
 @Composable
 fun rememberAllSafTracks() =

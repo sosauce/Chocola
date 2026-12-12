@@ -18,6 +18,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,7 @@ import com.sosauce.chocola.core.presentation.components.CuteSearchbarDefaults
 import com.sosauce.chocola.core.presentation.components.TracksSelectedBar
 import com.sosauce.chocola.core.presentation.components.trackItems
 import com.sosauce.chocola.core.presentation.navigation.Screen
+import com.sosauce.chocola.core.presentation.preferences.rememberShowAlbumTrackArtwork
 import com.sosauce.chocola.core.presentation.util.barsContentTransform
 import com.sosauce.chocola.core.presentation.util.selfAlignHorizontally
 import com.sosauce.chocola.feature.library.presentation.album.components.AlbumHeader
@@ -50,6 +52,7 @@ fun SharedTransitionScope.AlbumDetailsScreen(
     val lazyState = rememberLazyListState()
     val multiSelectState = rememberSweetSelectState<CuteTrack>()
     val activeTrackId = remember(musicState.track) { musicState.track.mediaId }
+    val showTrackArtwork by rememberShowAlbumTrackArtwork()
 
 
 
@@ -116,7 +119,7 @@ fun SharedTransitionScope.AlbumDetailsScreen(
                     activeTrackId = activeTrackId,
                     source = PlaySource.Album(state.album.name),
                     onNavigate = onNavigate,
-                    showTrackNumber = true,
+                    showTrackNumber = !showTrackArtwork,
                     onHandlePlayerAction = onHandlePlayerActions
                 )
             }

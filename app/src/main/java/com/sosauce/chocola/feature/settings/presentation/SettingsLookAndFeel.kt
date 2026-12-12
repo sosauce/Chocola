@@ -27,6 +27,7 @@ import com.sosauce.chocola.core.designsystem.theme.anyLightColorScheme
 import com.sosauce.chocola.core.presentation.preferences.rememberAppTheme
 import com.sosauce.chocola.core.presentation.preferences.rememberPaletteStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberShowShuffleButton
+import com.sosauce.chocola.core.presentation.preferences.rememberShowAlbumTrackArtwork
 import com.sosauce.chocola.core.presentation.preferences.rememberUseArtTheme
 import com.sosauce.chocola.core.presentation.preferences.rememberUseSystemFont
 import com.sosauce.chocola.feature.settings.presentation.components.PaletteTile
@@ -44,6 +45,7 @@ fun ColumnScope.SettingsLookAndFeel(
     var theme by rememberAppTheme()
     var useSystemFont by rememberUseSystemFont()
     var showShuffleButton by rememberShowShuffleButton()
+    var showAlbumTrackArtwork by rememberShowAlbumTrackArtwork()
     var useMaterialArt by rememberUseArtTheme()
     var paletteStyle by rememberPaletteStyle()
     val anyDark = anyDarkColorScheme()
@@ -144,6 +146,12 @@ fun ColumnScope.SettingsLookAndFeel(
             title = stringResource(R.string.show_shuffle_btn),
             checked = showShuffleButton,
             onCheckedChange = { showShuffleButton = !showShuffleButton }
+        )
+        SettingsSwitch(
+            title = stringResource(R.string.show_album_track_artwork),
+            description = stringResource(R.string.show_album_track_artwork_desc),
+            checked = showAlbumTrackArtwork,
+            onCheckedChange = { showAlbumTrackArtwork = it }
         )
     }
 
