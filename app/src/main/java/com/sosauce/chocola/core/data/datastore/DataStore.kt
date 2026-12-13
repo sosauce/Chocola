@@ -43,6 +43,7 @@ data object PreferencesKeys {
     val USE_ART_THEME = booleanPreferencesKey("use_art_theme")
     val SHOW_X_BUTTON = booleanPreferencesKey("show_x_button")
     val SHOW_SHUFFLE_BUTTON = booleanPreferencesKey("show_shuffle_button")
+    val SHOW_ALBUM_TRACK_ARTWORK = booleanPreferencesKey("show_album_track_artwork")
     val SAF_TRACKS = stringSetPreferencesKey("saf_tracks")
     val GROUP_BY_FOLDERS = booleanPreferencesKey("GROUP_BY_FOLDERS")
     val CAROUSEL = booleanPreferencesKey("CAROUSEL")
