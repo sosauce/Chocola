@@ -21,4 +21,5 @@
     <string name="sleep_timer">Elalvási időzítő</string>
     <string name="lyrics_fading_edges">Dalszöveg széleinek elhalványítása</string>
     <string name="lyrics_fading_edges_desc">A dalszöveg fokozatosan elhalványul a teljes képernyős oldal tetején és alján.</string>
+    <string name="equalizer_unavailable">Az eszköz hangeffektje nem érhető el. A hangszínszabályzó nem használható.</string>
 </resources>

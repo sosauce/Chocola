@@ -82,6 +82,7 @@ import kotlinx.coroutines.flow.mapLatest
 @Composable
 private fun TurntableArtwork(
     musicState: MusicState,
+    position: () -> Long,
     blur: Int,
     showLyrics: Boolean,
     onHandlePlayerActions: (PlayerActions) -> Unit
@@ -169,6 +170,7 @@ private fun TurntableArtwork(
             LyricsList(
                 textShadow = true,
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions,
                 emptyLyrics = {
                     Text(
@@ -191,6 +193,7 @@ private fun TurntableArtwork(
 fun Artwork(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
 ) {
     val useCarousel by rememberCarousel()
@@ -248,6 +251,7 @@ fun Artwork(
         if (useTurntable) {
             TurntableArtwork(
                 musicState = musicState,
+                position = position,
                 blur = blur,
                 showLyrics = showLyrics,
                 onHandlePlayerActions = onHandlePlayerActions
@@ -323,6 +327,7 @@ fun Artwork(
                         LyricsList(
                             textShadow = true,
                             musicState = musicState,
+                            position = position,
                             onHandlePlayerActions = onHandlePlayerActions,
                             emptyLyrics = {
                                 Text(
@@ -381,6 +386,7 @@ fun Artwork(
                     LyricsList(
                         textShadow = true,
                         musicState = musicState,
+                        position = position,
                         onHandlePlayerActions = onHandlePlayerActions,
                         emptyLyrics = {
                             Text(

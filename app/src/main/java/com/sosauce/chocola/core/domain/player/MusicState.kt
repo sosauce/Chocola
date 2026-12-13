@@ -6,13 +6,14 @@ import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.model.Lyrics
 import kotlinx.serialization.Serializable
 
+const val POSITION_UPDATE_INTERVAL_MS = 100L
+
 @Stable
 @Serializable
 data class MusicState(
     val track: CuteTrack = CuteTrack(),
     val isPlaying: Boolean = false,
     val duration: Long = 0L,
-    val position: Long = 0L,
     val speed: Float = 1.0f,
     val pitch: Float = 1.0f,
     val isPlayerReady: Boolean = false,

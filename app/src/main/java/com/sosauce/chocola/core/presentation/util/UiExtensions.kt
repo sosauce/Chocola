@@ -30,6 +30,13 @@ import java.util.Locale
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
+
+fun Modifier.thenIf(condition: Boolean, block: Modifier.() -> Modifier): Modifier {
+    return this.then(
+        if (condition) block() else Modifier
+    )
+}
+
 val Context.appVersion
     get() = packageManager.getPackageInfo(packageName, 0).versionName
 

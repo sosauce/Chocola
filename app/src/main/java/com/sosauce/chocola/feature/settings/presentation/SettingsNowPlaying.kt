@@ -2,8 +2,11 @@
 
 package com.sosauce.chocola.feature.settings.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +35,7 @@ import com.sosauce.chocola.core.presentation.preferences.rememberThumbStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberTrackStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberUseArtAsBackground
 import com.sosauce.chocola.core.presentation.preferences.rememberUseTurntable
+import com.sosauce.chocola.core.presentation.preferences.rememberUseWaveform
 import com.sosauce.nekobites.components.settings.SelectableTile
 import com.sosauce.nekobites.components.settings.SettingsGroup
 import com.sosauce.nekobites.components.settings.SettingsPicker
@@ -46,6 +50,7 @@ fun ColumnScope.SettingsNowPlaying() {
     var centerTitle by rememberCenterTitle()
     var thumbStyle by rememberThumbStyle()
     var trackStyle by rememberTrackStyle()
+    var useWaveform by rememberUseWaveform()
     var useArtBackground by rememberUseArtAsBackground()
     var animatedArtBackground by rememberAnimatedArtBackground()
     var useTurntable by rememberUseTurntable()
@@ -86,25 +91,35 @@ fun ColumnScope.SettingsNowPlaying() {
                 }
             }
         }
-        SettingsPicker(title = stringResource(R.string.slider_thumb)) {
-            items(thumbs) { thumb ->
-                SelectableTile(
-                    selected = thumbStyle == thumb,
-                    onClick = { thumbStyle = thumb }
-                ) {
-                    ThumbStyle.toThumb(thumb, false)
+        SettingsSwitch(
+            title = stringResource(R.string.use_waveform),
+            description = stringResource(R.string.use_waveform_desc),
+            checked = useWaveform,
+            onCheckedChange = { useWaveform = !useWaveform }
+        )
+        AnimatedVisibility(visible = !useWaveform) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SettingsPicker(title = stringResource(R.string.slider_thumb)) {
+                    items(thumbs) { thumb ->
+                        SelectableTile(
+                            selected = thumbStyle == thumb,
+                            onClick = { thumbStyle = thumb }
+                        ) {
+                            ThumbStyle.toThumb(thumb, false)
+                        }
+                    }
                 }
-            }
-        }
-        SettingsPicker(title = stringResource(R.string.slider_track)) {
-            items(tracks) { track ->
-                SelectableTile(
-                    selected = trackStyle == track,
-                    onClick = { trackStyle = track },
-                    width = 120.dp
-                ) {
-                    Box(Modifier.padding(horizontal = 12.dp)) {
-                        TrackStyle.toTrack(track, true, rememberSliderState(value = 0.5f))
+                SettingsPicker(title = stringResource(R.string.slider_track)) {
+                    items(tracks) { track ->
+                        SelectableTile(
+                            selected = trackStyle == track,
+                            onClick = { trackStyle = track },
+                            width = 120.dp
+                        ) {
+                            Box(Modifier.padding(horizontal = 12.dp)) {
+                                TrackStyle.toTrack(track, true, rememberSliderState(value = 0.5f))
+                            }
+                        }
                     }
                 }
             }

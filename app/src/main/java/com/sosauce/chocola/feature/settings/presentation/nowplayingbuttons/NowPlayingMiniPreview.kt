@@ -54,6 +54,7 @@ fun NowPlayingMiniPreview(
             Box(Modifier.background(MaterialTheme.colorScheme.background)) {
                 NowPlayingLayout(
                     musicState = fakeMusicState,
+                    position = { 80_000L },
                     hiddenButtons = hiddenButtons,
                     onHandlePlayerActions = {},
                     onNavigate = {}
@@ -129,7 +130,6 @@ private fun rememberFakeMusicState(): MusicState {
             track = track,
             isPlaying = true,
             duration = 200_000L,
-            position = 80_000L,
             isPlayerReady = true,
             loadedMedias = listOf(track)
         )

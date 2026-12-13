@@ -15,7 +15,6 @@
     <string name="artwork">Постер</string>
     <string name="artists">Композитори</string>
     <string name="albums">Альбоми</string>
-    <string name="app_icon">Значок програми</string>
     <string name="close">Закрити</string>
     <string name="request_permission">Надати доступ</string>
     <string name="next_step">Наступний крок</string>
@@ -166,4 +165,5 @@
     <string name="sleep_timer">Таймер сну</string>
     <string name="lyrics_fading_edges">Плавне зникання тексту на краях</string>
     <string name="lyrics_fading_edges_desc">Поступово приховувати рядки біля верхнього й нижнього країв повноекранної сторінки тексту.</string>
+    <string name="equalizer_unavailable">Аудіоефект пристрою недоступний. Еквалайзер використовувати неможливо.</string>
 </resources>

@@ -63,6 +63,7 @@ import sv.lib.squircleshape.SquircleShape
 fun SharedTransitionScope.ArtistsScreen(
     state: ArtistsState,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onNavigate: (Screen) -> Unit,
     onHandlePlayerActions: (PlayerActions) -> Unit,
@@ -98,6 +99,7 @@ fun SharedTransitionScope.ArtistsScreen(
                     CuteSearchbar(
                         modifier = Modifier.selfAlignHorizontally(),
                         musicState = musicState,
+                        position = position,
                         textFieldState = textFieldState,
                         onHandlePlayerActions = onHandlePlayerActions,
                         onNavigate = onNavigate,
@@ -128,7 +130,7 @@ fun SharedTransitionScope.ArtistsScreen(
                         ) {
                             items(
                                 items = state.favoriteArtists,
-                                key = { it.id }
+                                key = { it.name }
                             ) { artist ->
                                 val isSelected by multiSelectState.isSelectedAsState(artist)
 
@@ -200,7 +202,7 @@ fun SharedTransitionScope.ArtistsScreen(
                 }
                 items(
                     items = state.nonFavoriteArtists,
-                    key = { it.id }
+                    key = { it.name }
                 ) { artist ->
                     val isSelected by multiSelectState.isSelectedAsState(artist)
 

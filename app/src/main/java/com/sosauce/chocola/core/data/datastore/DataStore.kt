@@ -6,17 +6,25 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.sosauce.chocola.core.data.datastore.LegacyPreferencesKeys.EQUALIZER_BANDS
 import com.sosauce.chocola.core.data.datastore.LegacyPreferencesKeys.EQUALIZER_PRESETS
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_MUSIC_STATE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.LAST_POSITION
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
 
 private const val PREFERENCES_NAME = "settings"
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = PREFERENCES_NAME,
-    produceMigrations = { listOf(CleanupEqualizerSettingsMigration) }
+    produceMigrations = { listOf(CleanupEqualizerSettingsMigration, ExtractPositionFromMusicStateMigration) }
 )
 
 // keys that are no longer in use
@@ -35,6 +43,7 @@ data object PreferencesKeys {
     val USE_ART_THEME = booleanPreferencesKey("use_art_theme")
     val SHOW_X_BUTTON = booleanPreferencesKey("show_x_button")
     val SHOW_SHUFFLE_BUTTON = booleanPreferencesKey("show_shuffle_button")
+    val SHOW_ALBUM_TRACK_ARTWORK = booleanPreferencesKey("show_album_track_artwork")
     val SAF_TRACKS = stringSetPreferencesKey("saf_tracks")
     val GROUP_BY_FOLDERS = booleanPreferencesKey("GROUP_BY_FOLDERS")
     val CAROUSEL = booleanPreferencesKey("CAROUSEL")
@@ -57,7 +66,10 @@ data object PreferencesKeys {
     val ARTWORK_SHAPE = stringPreferencesKey("ARTWORK_SHAPE")
     val HAS_BEEN_THROUGH_SETUP = booleanPreferencesKey("HAS_BEEN_THROUGH_SETUP")
     val SORT_TRACKS_ASCENDING = booleanPreferencesKey("SORT_TRACKS_ASCENDING")
+    val PLAYLIST_TRACK_SORT = intPreferencesKey("PLAYLIST_TRACK_SORT")
+    val SORT_PLAYLIST_TRACKS_ASCENDING = booleanPreferencesKey("SORT_PLAYLIST_TRACKS_ASCENDING")
     val LAST_MUSIC_STATE = stringPreferencesKey("LAST_MUSIC_STATE")
+    val LAST_POSITION = longPreferencesKey("LAST_POSITION")
     val HIDDEN_TRACKS = stringSetPreferencesKey("HIDDEN_TRACKS")
     val SHOW_ALBUM_NAME = booleanPreferencesKey("SHOW_ALBUM_NAME")
     val LYRICS_ALIGNMENT = stringPreferencesKey("LYRICS_ALIGNMENT")
@@ -73,15 +85,18 @@ data object PreferencesKeys {
     val EQUALIZER_ENABLED = booleanPreferencesKey("EQUALIZER_ENABLED")
     val THUMB_STYLE = stringPreferencesKey("THUMB_STYLE")
     val TRACK_STYLE = stringPreferencesKey("TRACK_STYLE")
+    val USE_WAVEFORM = booleanPreferencesKey("USE_WAVEFORM")
 
     val ART_LYRICS = booleanPreferencesKey("ART_LYRICS")
     val INITIAL_SCREEN = stringPreferencesKey("INITIAL_SCREEN")
     val EQUALIZER_GAINS = stringPreferencesKey("EQUALIZER_GAINS")
+    val EQUALIZER_CUSTOM_PRESETS = stringPreferencesKey("EQUALIZER_CUSTOM_PRESETS")
 
     val DYNAMIC_DURATION = booleanPreferencesKey("DYNAMIC_DURATION")
 
     val NOW_PLAYING_SHAPE_MORPH = booleanPreferencesKey("NOW_PLAYING_SHAPE_MORPH")
     val KEEP_ALIVE = booleanPreferencesKey("KEEP_ALIVE")
+    val REPLAY_GAIN = booleanPreferencesKey("REPLAY_GAIN")
     val AOD_ENABLE_GESTURES = booleanPreferencesKey("AOD_ENABLE_GESTURES")
     val AOD_SHOW_CONTROLS = booleanPreferencesKey("AOD_SHOW_CONTROLS")
     val AUTO_ADD_SUBFOLDERS = booleanPreferencesKey("AUTO_ADD_SUBFOLDERS")
@@ -107,4 +122,22 @@ private object CleanupEqualizerSettingsMigration : DataMigration<Preferences> {
 
     override suspend fun shouldMigrate(currentData: Preferences): Boolean =
         currentData.contains(EQUALIZER_PRESETS) && currentData.contains(EQUALIZER_BANDS)
+}
+
+private object ExtractPositionFromMusicStateMigration : DataMigration<Preferences> {
+    override suspend fun cleanUp() = Unit
+
+    override suspend fun migrate(currentData: Preferences): Preferences {
+        val musicState = currentData.lastMusicStateJson() ?: return currentData
+        return currentData.toMutablePreferences().apply {
+            this[LAST_POSITION] = musicState["position"]?.jsonPrimitive?.longOrNull ?: 0L
+            this[LAST_MUSIC_STATE] = JsonObject(musicState - "position").toString()
+        }
+    }
+
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean =
+        currentData.lastMusicStateJson()?.containsKey("position") == true
+
+    private fun Preferences.lastMusicStateJson(): JsonObject? =
+        this[LAST_MUSIC_STATE]?.let { runCatching { Json.parseToJsonElement(it).jsonObject }.getOrNull() }
 }

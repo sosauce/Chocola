@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Badge
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -55,7 +53,6 @@ import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.domain.util.copyMutate
 import com.sosauce.chocola.core.presentation.components.dialogs.DeletionDialog
 import com.sosauce.chocola.core.presentation.components.dialogs.tracksDetails.TracksDetailsDialog
-import com.sosauce.chocola.core.presentation.navigation.LocalScreen
 import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberHiddenTracks
 import com.sosauce.nekobites.animations.AnimatedDrawable
@@ -74,6 +71,7 @@ fun MusicListItem(
     onLongClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
     isActive: Boolean,
+    showTrackNumber: Boolean = false,
     trailingContent: @Composable () -> Unit
 ) {
 
@@ -100,22 +98,35 @@ fun MusicListItem(
             AnimatedSelectedIcon(
                 isSelected = isSelected
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(SquircleShape(smoothing = CornerSmoothing.Full))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.music_note),
-                        contentDescription = null
-                    )
-                    AsyncImage(
-                        model = track.artUri,
-                        contentDescription = stringResource(R.string.artwork),
-                        contentScale = ContentScale.Crop
-                    )
+                if (showTrackNumber) {
+                    Box(
+                        modifier = Modifier.size(50.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (track.trackNumber != 0) track.trackNumber.toString() else "-",
+                            style = MaterialTheme.typography.titleMediumEmphasized,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .clip(SquircleShape(smoothing = CornerSmoothing.Full))
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.music_note),
+                            contentDescription = null
+                        )
+                        AsyncImage(
+                            model = track.artUri,
+                            contentDescription = stringResource(R.string.artwork),
+                            contentScale = ContentScale.Crop
+                        )
+                    }
                 }
             }
         },
@@ -146,22 +157,7 @@ fun DefaultMusicListItemTrailingContent(
     extraOptions: List<MoreOptions> = emptyList()
 ) {
 
-    val currentScreen = LocalScreen.current
     var isDropDownExpanded by remember { mutableStateOf(false) }
-
-
-    if (currentScreen is Screen.AlbumsDetails && track.trackNumber != 0) {
-        Badge(
-            containerColor = MaterialTheme.colorScheme.tertiary
-        ) {
-            Text(
-                text = track.trackNumber.toString(),
-                color = MaterialTheme.colorScheme.onTertiary,
-                modifier = Modifier.padding(3.dp)
-            )
-        }
-    }
-
 
     IconButton(
         onClick = { isDropDownExpanded = true },
@@ -322,7 +318,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.info_rounded),
+                    painter = painterResource(R.drawable.info_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )
@@ -365,7 +361,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(androidx.media3.session.R.drawable.media3_icon_share),
+                    painter = painterResource(R.drawable.share_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )
@@ -382,7 +378,7 @@ fun TrackDropdownMenu(
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.trash_rounded),
+                    painter = painterResource(R.drawable.trash_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )

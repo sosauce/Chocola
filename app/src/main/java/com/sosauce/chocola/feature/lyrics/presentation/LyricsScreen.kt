@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.plus
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.FloatingToolbarDefaults.vibrantFloatingToolbarColors
@@ -15,6 +17,7 @@ import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +30,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.components.PlayPauseButton
 import com.sosauce.chocola.core.domain.player.MusicState
@@ -34,6 +38,7 @@ import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFadingEdges
 import com.sosauce.chocola.core.presentation.util.selfAlignHorizontally
+import com.sosauce.chocola.core.presentation.util.thenIf
 import com.sosauce.nekobites.animations.AnimatedFab
 
 @Composable
@@ -41,9 +46,11 @@ fun LyricsScreen(
     onNavigateBack: () -> Unit,
     onNavigate: (Screen) -> Unit,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit
 ) {
     val fadingEdges by rememberLyricsFadingEdges()
+    val surface = MaterialTheme.colorScheme.surface
     val emptyLyrics: @Composable () -> Unit = {
         DefaultEmptyLyricsScreen(
             onNavigate = onNavigate,
@@ -92,46 +99,42 @@ fun LyricsScreen(
             }
         }
     ) { paddingValues ->
-        if (!fadingEdges || musicState.lyrics.isEmpty()) {
-            LyricsList(
-                contentPadding = paddingValues,
-                musicState = musicState,
-                onHandlePlayerActions = onHandlePlayerActions,
-                emptyLyrics = emptyLyrics
-            )
-        } else {
-            BoxWithConstraints(Modifier.padding(paddingValues).fillMaxSize()) {
-                LyricsList(
-                    modifier = Modifier
-                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                        .drawWithContent {
-                            drawContent()
-                            val fadeHeight = size.height * 0.14f
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0f to Color.Transparent,
-                                    1f to Color.Black,
-                                    endY = fadeHeight
-                                ),
-                                blendMode = BlendMode.DstIn
-                            )
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0f to Color.Black,
-                                    1f to Color.Transparent,
-                                    startY = size.height - fadeHeight,
-                                    endY = size.height
-                                ),
-                                blendMode = BlendMode.DstIn
-                            )
-                        },
-                    contentPadding = PaddingValues(vertical = maxHeight / 2),
-                    musicState = musicState,
-                    onHandlePlayerActions = onHandlePlayerActions,
-                    emptyLyrics = emptyLyrics
-                )
-            }
-        }
+
+        val applyFadingEdges = fadingEdges && musicState.lyrics.isNotEmpty()
+        val padding = if (applyFadingEdges) paddingValues + PaddingValues(vertical = 50.dp) else paddingValues
+
+        LyricsList(
+            contentPadding = padding,
+            musicState = musicState,
+            position = position,
+            onHandlePlayerActions = onHandlePlayerActions,
+            emptyLyrics = emptyLyrics,
+            modifier = Modifier
+                .thenIf(applyFadingEdges) {
+                    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    drawWithContent {
+                        drawContent()
+                        val fadeHeight = size.height * 0.14f
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0f to Color.Transparent,
+                                1f to surface,
+                                endY = fadeHeight
+                            ),
+                            blendMode = BlendMode.DstIn
+                        )
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                0f to surface,
+                                1f to Color.Transparent,
+                                startY = size.height - fadeHeight,
+                                endY = size.height
+                            ),
+                            blendMode = BlendMode.DstIn
+                        )
+                    }
+                }
+        )
     }
 
 }

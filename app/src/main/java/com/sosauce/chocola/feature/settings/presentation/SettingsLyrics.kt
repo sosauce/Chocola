@@ -58,7 +58,7 @@ fun ColumnScope.SettingsLyrics() {
         SettingsStepper(
             title = stringResource(R.string.font_size),
             value = lyricsFontSize,
-            range = 20..30,
+            range = 24..44,
             onValueChange = { lyricsFontSize = it }
         )
         SettingsSwitch(

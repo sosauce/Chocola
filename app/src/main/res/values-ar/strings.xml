@@ -140,7 +140,6 @@
     <string name="artwork">الغلاف</string>
     <string name="artists">فنانين</string>
     <string name="albums">البومات</string>
-    <string name="app_icon">ايقونة التطبيق</string>
     <string name="close">اغلاق</string>
     <string name="use_art">الوان الأغنية</string>
     <string name="success">نجاح</string>
@@ -225,4 +224,5 @@
     <string name="sleep_timer">مؤقت النوم</string>
     <string name="lyrics_fading_edges">تلاشي حواف كلمات الأغنية</string>
     <string name="lyrics_fading_edges_desc">تتلاشى كلمات الأغنية تدريجيًا عند أعلى صفحة الكلمات بملء الشاشة وأسفلها.</string>
+    <string name="equalizer_unavailable">مؤثر الصوت في الجهاز غير متاح. لا يمكن استخدام معادل الصوت.</string>
 </resources>

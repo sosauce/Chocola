@@ -3,6 +3,8 @@
 package com.sosauce.chocola.feature.playlists.presentation
 
 import android.app.Application
+import android.content.ContentResolver
+import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.MediaStore
@@ -10,6 +12,7 @@ import android.widget.Toast
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.snapshotFlow
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.sosauce.chocola.R
@@ -87,18 +90,19 @@ class PlaylistViewModel(
             is PlaylistActions.DeletePlaylists -> {
                 viewModelScope.launch(Dispatchers.IO) {
                     dao.deletePlaylist(action.playlists.map { it.toEntity() })
+                    action.playlists.forEach { it.banner?.deleteBannerFile() }
                 }
             }
 
             is PlaylistActions.CreatePlaylist -> {
                 viewModelScope.launch(Dispatchers.IO) {
-                    dao.upsertPlaylist(action.playlist.toEntity())
+                    dao.upsertPlaylist(action.playlist.withStoredBanner().toEntity())
                 }
             }
 
             is PlaylistActions.UpsertPlaylist -> {
                 viewModelScope.launch(Dispatchers.IO) {
-                    dao.upsertPlaylist(action.playlist.toEntity())
+                    dao.upsertPlaylist(action.playlist.withStoredBanner().toEntity())
                 }
             }
 
@@ -159,6 +163,26 @@ class PlaylistViewModel(
                 }
             }
         }
+    }
+
+    private fun PlaylistUi.withStoredBanner(): PlaylistUi {
+        val previous = _state.value.playlists.find { it.id == id }?.banner
+        val picked = banner?.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
+        val stored = if (picked == null) banner else {
+            val file = File(application.filesDir, "playlist_banner_${System.currentTimeMillis()}.jpg")
+            runCatching {
+                application.contentResolver.openInputStream(picked)?.use { input ->
+                    file.outputStream().use { input.copyTo(it) }
+                }
+            }
+            file.takeIf { it.exists() }?.toUri()
+        }
+        if (previous != stored) previous?.deleteBannerFile()
+        return copy(banner = stored)
+    }
+
+    private fun Uri.deleteBannerFile() {
+        if (scheme == ContentResolver.SCHEME_FILE) path?.let { File(it).delete() }
     }
 
     private fun getMediaIdFromFilePath(filePath: String): String {

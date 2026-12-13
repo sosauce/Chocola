@@ -224,7 +224,7 @@ fun TracksSelectedBar(
                             .weight(1f)
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.trash_rounded_filled),
+                            painter = painterResource(R.drawable.trash_filled),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error
                         )

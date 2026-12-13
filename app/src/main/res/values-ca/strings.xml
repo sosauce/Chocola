@@ -15,7 +15,6 @@
     <string name="artwork">Obra d\'art</string>
     <string name="artists">Artistes</string>
     <string name="albums">Àlbums</string>
-    <string name="app_icon">Icona de l\'aplicació</string>
     <string name="close">Tanca</string>
     <string name="request_permission">Sol·licita permís</string>
     <string name="no_music_title">No s\'han trobat pistes!</string>
@@ -98,4 +97,5 @@
     <string name="sleep_timer">Temporitzador de son</string>
     <string name="lyrics_fading_edges">Esvaeix les vores de la lletra</string>
     <string name="lyrics_fading_edges_desc">Esvaeix la lletra a la part superior i inferior de la pantalla completa.</string>
+    <string name="equalizer_unavailable">L\'efecte d\'àudio del dispositiu no està disponible. No es pot utilitzar l\'equalitzador.</string>
 </resources>

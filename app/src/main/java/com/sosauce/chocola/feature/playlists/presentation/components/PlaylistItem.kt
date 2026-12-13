@@ -13,6 +13,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
@@ -23,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -154,6 +156,11 @@ fun PlaylistItem(
                 },
             onClick = onClickPlaylist,
             onLongClick = onLongClick,
+            backdrop = {
+                playlist.banner?.let {
+                    PlaylistBanner(banner = it, modifier = Modifier.fillMaxSize())
+                }
+            },
             leadingContent = {
                 AnimatedSelectedIcon(
                     isSelected = isSelected
@@ -245,8 +252,11 @@ fun PlaylistItem(
                 }
             }
         ) {
+            val textStyle = LocalTextStyle.current.copy(shadow = bannerTextShadow(playlist.banner))
+
             Text(
                 text = playlist.name,
+                style = textStyle,
                 maxLines = 1,
                 modifier = Modifier.basicMarquee()
             )
@@ -263,6 +273,7 @@ fun PlaylistItem(
 
             Text(
                 text = bottomText,
+                style = textStyle,
                 maxLines = 1,
                 color = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface.copy(
                     0.38f

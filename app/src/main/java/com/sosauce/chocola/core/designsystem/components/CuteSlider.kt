@@ -4,6 +4,7 @@ package com.sosauce.chocola.core.designsystem.components
 
 import android.text.format.DateUtils
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -42,14 +43,17 @@ import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.ThumbStyle
 import com.sosauce.chocola.core.designsystem.TrackStyle
 import com.sosauce.chocola.core.domain.player.MusicState
+import com.sosauce.chocola.core.domain.player.POSITION_UPDATE_INTERVAL_MS
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.preferences.rememberDynamicDuration
 import com.sosauce.chocola.core.presentation.preferences.rememberThumbStyle
 import com.sosauce.chocola.core.presentation.preferences.rememberTrackStyle
+import com.sosauce.chocola.core.presentation.preferences.rememberUseWaveform
 
 @Composable
 fun CuteSlider(
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -57,18 +61,20 @@ fun CuteSlider(
     val thumbStyle by rememberThumbStyle()
     val trackStyle by rememberTrackStyle()
     val dynamicDuration by rememberDynamicDuration()
+    val useWaveform by rememberUseWaveform()
 
     var tempSliderValue by remember { mutableStateOf<Float?>(null) }
     var lastHapticSecond by remember { mutableLongStateOf(-1L) }
 
-    val currentPosition = musicState.position.toFloat()
+    val currentPosition = position()
     val animatedPosition by animateFloatAsState(
-        targetValue = tempSliderValue ?: currentPosition
+        targetValue = tempSliderValue ?: currentPosition.toFloat(),
+        animationSpec = tween(POSITION_UPDATE_INTERVAL_MS.toInt(), easing = LinearEasing)
     )
     // key needed cuz else track range doesn't update when changing tracks
     val sliderState = key(musicState.duration) {
         rememberSliderState(
-            value = currentPosition,
+            value = currentPosition.toFloat(),
             trackRange = 0f..musicState.duration.toFloat()
         )
     }
@@ -80,6 +86,24 @@ fun CuteSlider(
 
     val multiplier = if (dynamicDuration) musicState.speed else 1f
 
+    val onSeek: (Float) -> Unit = { newValue ->
+        tempSliderValue = newValue
+        val currentSecond = (newValue / 1000).toLong()
+        if (currentSecond != lastHapticSecond) {
+            lastHapticSecond = currentSecond
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+        }
+    }
+    val onSeekFinished = {
+        tempSliderValue?.let { finalValue ->
+            val seekPos = finalValue.toLong()
+            onHandlePlayerActions(PlayerActions.UpdateCurrentPosition(seekPos))
+            onHandlePlayerActions(PlayerActions.SeekToSlider(seekPos))
+        }
+        tempSliderValue = null
+        lastHapticSecond = -1L
+    }
+
     Column(modifier = modifier) {
         Row(
             modifier = Modifier
@@ -88,7 +112,7 @@ fun CuteSlider(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = DateUtils.formatElapsedTime(((musicState.position / multiplier) / 1000).toLong()),
+                text = DateUtils.formatElapsedTime(((currentPosition / multiplier) / 1000).toLong()),
                 color = MaterialTheme.colorScheme.primary
             )
 
@@ -98,7 +122,7 @@ fun CuteSlider(
                 visible = tempSliderValue != null
             ) {
                 val draggingPos = tempSliderValue?.toLong() ?: 0L
-                val isForward = draggingPos > musicState.position
+                val isForward = draggingPos > currentPosition
                 val iconRes = if (isForward) R.drawable.fast_forward else R.drawable.fast_rewind
 
                 val infiniteTransition = rememberInfiniteTransition(label = "SeekIconFlash")
@@ -137,25 +161,21 @@ fun CuteSlider(
             )
         }
 
-        Slider(
+        if (useWaveform) {
+            WaveformSeekBar(
+                track = musicState.track,
+                progress = {
+                    if (musicState.duration > 0) {
+                        (tempSliderValue ?: animatedPosition) / musicState.duration
+                    } else 0f
+                },
+                onSeek = { fraction -> onSeek(fraction * musicState.duration) },
+                onSeekFinished = onSeekFinished
+            )
+        } else Slider(
             state = sliderState,
-            onValueChange = { newValue ->
-                tempSliderValue = newValue
-                val currentSecond = (newValue / 1000).toLong()
-                if (currentSecond != lastHapticSecond) {
-                    lastHapticSecond = currentSecond
-                    haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                }
-            },
-            onValueChangeFinished = {
-                tempSliderValue?.let { finalValue ->
-                    val seekPos = finalValue.toLong()
-                    onHandlePlayerActions(PlayerActions.UpdateCurrentPosition(seekPos))
-                    onHandlePlayerActions(PlayerActions.SeekToSlider(seekPos))
-                }
-                tempSliderValue = null
-                lastHapticSecond = -1L
-            },
+            onValueChange = onSeek,
+            onValueChangeFinished = onSeekFinished,
             thumb = {
                 when (thumbStyle) {
                     ThumbStyle.STRAIGHT -> StraightThumb(it.isDragging)

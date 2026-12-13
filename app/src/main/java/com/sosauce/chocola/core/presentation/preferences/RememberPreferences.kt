@@ -11,6 +11,9 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_ENABLE_GESTUR
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AOD_SHOW_CONTROLS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ANIMATED_ART_BACKGROUND
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTIST_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_TRACK_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLIST_TRACKS_ASCENDING
+import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTWORK_SHAPE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ART_AS_BACKGROUND
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ART_LYRICS
@@ -38,10 +41,12 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NUMBER_OF_ALBUM_G
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PALETTE_STYLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PAUSE_ON_MUTE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REPLAY_GAIN
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REGEX_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SEEK_BUTTONS_DURATION
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_ALBUM_NAME
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_ALBUM_TRACK_ARTWORK
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SHOW_SHUFFLE_BUTTON
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SNAP_SPEED_N_PITCH
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ALBUMS_ASCENDING
@@ -52,6 +57,7 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.THEME
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.THUMB_STYLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.TRACK_STYLE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_WAVEFORM
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_ART_THEME
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_TURNTABLE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.USE_SYSTEM_FONT
@@ -91,6 +97,10 @@ fun rememberUseArtTheme() =
 @Composable
 fun rememberShowShuffleButton() =
     rememberPreference(key = SHOW_SHUFFLE_BUTTON, defaultValue = true)
+
+@Composable
+fun rememberShowAlbumTrackArtwork() =
+    rememberPreference(key = SHOW_ALBUM_TRACK_ARTWORK, defaultValue = false)
 
 @Composable
 fun rememberAllSafTracks() =
@@ -166,6 +176,14 @@ fun rememberSortTracksAscending() =
     rememberPreference(key = SORT_TRACKS_ASCENDING, defaultValue = true)
 
 @Composable
+fun rememberPlaylistTrackSort() =
+    rememberPreference(key = PLAYLIST_TRACK_SORT, defaultValue = TrackSort.AS_ADDED.ordinal)
+
+@Composable
+fun rememberSortPlaylistTracksAscending() =
+    rememberPreference(key = SORT_PLAYLIST_TRACKS_ASCENDING, defaultValue = true)
+
+@Composable
 fun rememberRegexFilter() =
     rememberPreference(key = REGEX_FILTER, defaultValue = false)
 
@@ -187,7 +205,7 @@ fun rememberLyricsAlignment() =
 
 @Composable
 fun rememberLyricsFontSize() =
-    rememberPreference(key = LYRICS_FONT_SIZE, defaultValue = 22)
+    rememberPreference(key = LYRICS_FONT_SIZE, defaultValue = 32)
 
 @Composable
 fun rememberLyricsFadingEdges() =
@@ -227,6 +245,10 @@ fun rememberTrackStyle() =
     rememberPreference(key = TRACK_STYLE, defaultValue = TrackStyle.WAVY)
 
 @Composable
+fun rememberUseWaveform() =
+    rememberPreference(key = USE_WAVEFORM, defaultValue = false)
+
+@Composable
 fun rememberEnableEqualizer() =
     rememberPreference(key = EQUALIZER_ENABLED, defaultValue = false)
 
@@ -245,6 +267,10 @@ fun rememberNowPlayingShapeMorph() =
 @Composable
 fun rememberKeepAlive() =
     rememberPreference(key = KEEP_ALIVE, defaultValue = false)
+
+@Composable
+fun rememberReplayGain() =
+    rememberPreference(key = REPLAY_GAIN, defaultValue = false)
 
 
 @Composable

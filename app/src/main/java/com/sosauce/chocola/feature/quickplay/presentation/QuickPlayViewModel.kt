@@ -16,8 +16,10 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.sosauce.chocola.core.data.content.getUriFromByteArray
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.player.MusicState
+import com.sosauce.chocola.core.domain.player.POSITION_UPDATE_INTERVAL_MS
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.util.changeRepeatMode
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -32,6 +34,9 @@ class QuickPlayViewModel(
 
     private val _musicState = MutableStateFlow(MusicState())
     val musicState = _musicState.asStateFlow()
+    private val _position = MutableStateFlow(0L)
+    val position = _position.asStateFlow()
+    private var positionJob: Job? = null
     private val audioAttributes = AudioAttributes
         .Builder()
         .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
@@ -72,14 +77,11 @@ class QuickPlayViewModel(
                     else player.duration
                 it.copy(duration = duration)
             }
-            viewModelScope.launch {
+            positionJob?.cancel()
+            positionJob = viewModelScope.launch {
                 while (player.isPlaying) {
-                    _musicState.update {
-                        it.copy(
-                            position = player.currentPosition
-                        )
-                    }
-                    delay(500.milliseconds)
+                    _position.value = player.currentPosition
+                    delay(POSITION_UPDATE_INTERVAL_MS.milliseconds)
                 }
             }
         }
@@ -144,13 +146,7 @@ class QuickPlayViewModel(
     fun handlePlayerAction(action: PlayerActions) {
         when (action) {
             is PlayerActions.PlayOrPause -> if (player.isPlaying) player.pause() else player.play()
-            is PlayerActions.UpdateCurrentPosition -> {
-                _musicState.update {
-                    it.copy(
-                        position = action.position
-                    )
-                }
-            }
+            is PlayerActions.UpdateCurrentPosition -> _position.value = action.position
 
             is PlayerActions.SeekToSlider -> player.seekTo(action.position)
             is PlayerActions.SeekTo -> player.seekTo(player.currentPosition + action.position)

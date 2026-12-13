@@ -155,7 +155,7 @@ private fun rememberCollectionOptions(
             icon = if (isFavorite) R.drawable.favorite_filled else R.drawable.favorite,
             onClick = onToggleFavorite
         ),
-        CollectionOption(R.string.delete, R.drawable.trash_rounded_filled, isDestructive = true) {
+        CollectionOption(R.string.delete, R.drawable.trash_filled, isDestructive = true) {
             showDeletionDialog = true
         }
     )

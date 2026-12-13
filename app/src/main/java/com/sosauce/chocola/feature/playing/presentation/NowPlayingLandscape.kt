@@ -45,6 +45,7 @@ import com.sosauce.chocola.feature.playing.presentation.components.QuickActionsR
 fun NowPlayingLandscape(
     onHandlePlayerActions: (PlayerActions) -> Unit,
     musicState: MusicState,
+    position: () -> Long,
     hiddenButtons: Set<NowPlayingButton>,
     onNavigate: (Screen) -> Unit,
     onShrinkToSearchbar: () -> Unit
@@ -98,6 +99,7 @@ fun NowPlayingLandscape(
 //                    pagerModifier = Modifier
 //                        .fillMaxWidth(0.4f),
                     musicState = musicState,
+                    position = position,
                     onHandlePlayerActions = onHandlePlayerActions
                 )
             }
@@ -129,6 +131,7 @@ fun NowPlayingLandscape(
                 Spacer(Modifier.height(24.dp))
                 CuteSlider(
                     musicState = musicState,
+                    position = position,
                     onHandlePlayerActions = onHandlePlayerActions
                 )
                 ActionButtonsRow(

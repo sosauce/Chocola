@@ -101,7 +101,6 @@ fun MoreOptionsButton(
     )
 
     val items = rememberAnimatedGroupItems(keys = moreOptionsGroup, hidden = hiddenButtons)
-    // Hoisted out of the group so they survive items being added/removed around them
     val shapes = items.associate { it.key to animatedGroupItemShape(it.position) }
 
     AnimatedButtonGroup(
@@ -136,7 +135,6 @@ fun MoreOptionsButton(
 
             NowPlayingButton.QUEUE -> IconButton(
                 onClick = {
-                    onShrinkToSearchbar()
                     onNavigate(Screen.Queue)
                 },
                 shape = shape,
@@ -300,8 +298,8 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainer)
+                    containerColor = MenuDefaults.groupStandardContainerColor,
+                    contentColor = contentColorFor(MenuDefaults.groupStandardContainerColor)
                 )
             ) {
                 Icon(
@@ -323,8 +321,8 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                    contentColor = contentColorFor(MaterialTheme.colorScheme.surfaceContainer)
+                    containerColor = MenuDefaults.groupStandardContainerColor,
+                    contentColor = contentColorFor(MenuDefaults.groupStandardContainerColor)
                 )
             ) {
                 Icon(
@@ -340,12 +338,12 @@ private fun NowPlayingTrackDropdownMenu(
                     .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
                 shape = IconButtonDefaults.mediumSquareShape,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    containerColor = MenuDefaults.groupStandardContainerColor,
                     contentColor = MaterialTheme.colorScheme.error
                 )
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.trash_rounded_filled),
+                    painter = painterResource(R.drawable.trash_filled),
                     contentDescription = null,
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize)
                 )

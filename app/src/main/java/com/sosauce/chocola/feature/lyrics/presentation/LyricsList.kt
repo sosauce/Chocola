@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalFoundationApi::class)
+
 package com.sosauce.chocola.feature.lyrics.presentation
 
 import android.app.SearchManager
@@ -10,7 +12,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,10 +27,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ripple
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -40,12 +46,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sosauce.chocola.R
@@ -55,7 +63,9 @@ import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsAlignment
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFontSize
 import com.sosauce.chocola.core.presentation.util.toLyricsAlignment
+import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.NoXFound
+import com.sosauce.nekobites.helpers.rememberInteractionSource
 import com.sosauce.nekobites.components.Spacer
 import kotlinx.coroutines.launch
 
@@ -63,6 +73,7 @@ import kotlinx.coroutines.launch
 fun LyricsList(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     textShadow: Boolean = false,
@@ -73,17 +84,25 @@ fun LyricsList(
     val scope = rememberCoroutineScope()
     val lyricsAlignment by rememberLyricsAlignment()
     val lyricsFontSize by rememberLyricsFontSize()
-    val currentLyricIndex by remember(musicState.position) {
+    val lyrics = musicState.lyrics
+    val isSynced = remember(lyrics) { lyrics.any { it.timestamp > 0 } }
+    val currentLyricIndex by remember(lyrics) {
         derivedStateOf {
-            musicState.lyrics.indexOfLast { musicState.position >= it.timestamp }
+            lyrics.indexOfLast { position() >= it.timestamp }
         }
     }
     val lazyListState = rememberLazyListState(
-        initialFirstVisibleItemIndex = if (currentLyricIndex != -1) currentLyricIndex else 0
+        initialFirstVisibleItemIndex = if (isSynced && currentLyricIndex != -1) currentLyricIndex else 0
     )
+    val textAlign = lyricsAlignment.toLyricsAlignment()
+    val transformOrigin = when (textAlign) {
+        TextAlign.Center -> TransformOrigin.Center
+        TextAlign.End -> TransformOrigin(1f, 0.5f)
+        else -> TransformOrigin(0f, 0.5f)
+    }
 
-    LaunchedEffect(currentLyricIndex) {
-        if (currentLyricIndex != -1) {
+    LaunchedEffect(currentLyricIndex, isSynced) {
+        if (isSynced && currentLyricIndex != -1) {
             lazyListState.animateScrollToItem(currentLyricIndex)
         }
     }
@@ -104,34 +123,65 @@ fun LyricsList(
         state = lazyListState,
         contentPadding = contentPadding
     ) {
-        if (musicState.lyrics.isEmpty()) {
+        if (lyrics.isEmpty()) {
             item { emptyLyrics() }
         } else {
             itemsIndexed(
-                items = musicState.lyrics,
+                items = lyrics,
                 key = { _, lyric -> lyric.id }
             ) { index, lyric ->
 
-                val isCurrentLyric = index == currentLyricIndex
+                val isCurrentLyric = !isSynced || index == currentLyricIndex
+                val isPastLyric = isSynced && index < currentLyricIndex
+                val interactionSource = rememberInteractionSource()
+                val isPressed by interactionSource.collectIsPressedAsState()
 
                 val color by animateColorAsState(
-                    targetValue = if (isCurrentLyric || lyric.timestamp == 0) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                    if (isCurrentLyric) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                )
+                val alpha by animateFloatAsState(
+                    when {
+                        isCurrentLyric -> 1f
+                        isPastLyric -> 0.25f
+                        else -> 0.5f
                     }
                 )
-
-                val animatedScale by animateFloatAsState(
-                    if (isCurrentLyric) 1f else 0.85f
+                val scale by animateFloatAsState(
+                    targetValue = when {
+                        isPressed -> 0.95f
+                        isCurrentLyric -> 1f
+                        else -> 0.85f
+                    },
+                    animationSpec = bouncySpec()
                 )
-                Column(
+
+                Text(
+                    text = lyric.lineLyrics,
+                    style = MaterialTheme.typography.displaySmallEmphasized.copy(
+                        color = color,
+                        fontSize = lyricsFontSize.sp,
+                        lineHeight = (lyricsFontSize * 1.2f).sp,
+                        textAlign = textAlign,
+                        shadow = if (textShadow) Shadow(
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            offset = Offset(10f, 5f),
+                            blurRadius = 10f
+                        ) else null
+                    ),
                     modifier = Modifier
                         .animateItem()
                         .fillMaxWidth()
-                        .padding(2.dp)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                        .graphicsLayer {
+                            this.alpha = alpha
+                            scaleX = scale
+                            scaleY = scale
+                            this.transformOrigin = transformOrigin
+                        }
                         .clip(RoundedCornerShape(24.dp))
                         .combinedClickable(
+                            interactionSource = interactionSource,
+                            indication = ripple(),
                             onClick = {
                                 onHandlePlayerActions(
                                     PlayerActions.SeekToSlider(
@@ -152,29 +202,8 @@ fun LyricsList(
                                 }
                             }
                         )
-                ) {
-                    Text(
-                        text = lyric.lineLyrics,
-                        style = MaterialTheme.typography.titleLargeEmphasized.copy(
-                            color = color,
-                            fontSize = lyricsFontSize.sp,
-                            textAlign = lyricsAlignment.toLyricsAlignment(),
-                            shadow = if (textShadow) Shadow(
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                offset = Offset(10f, 5f),
-                                blurRadius = 10f
-                            ) else null
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(5.dp)
-                            .graphicsLayer {
-                                alpha = if (isCurrentLyric) 1f else 0.3f
-                                scaleX = animatedScale
-                                scaleY = animatedScale
-                            }
-                    )
-                }
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
+                )
             }
         }
     }
@@ -182,6 +211,7 @@ fun LyricsList(
 
 @Composable
 fun DefaultEmptyLyricsScreen(
+    modifier: Modifier = Modifier,
     musicState: MusicState,
     onNavigate: (Screen) -> Unit,
     onHandlePlayerActions: (PlayerActions) -> Unit
@@ -207,7 +237,7 @@ fun DefaultEmptyLyricsScreen(
 
 
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

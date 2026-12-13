@@ -72,6 +72,7 @@ fun SharedTransitionScope.PlaylistsScreen(
     textFieldState: TextFieldState,
     onHandlePlaylistAction: (PlaylistActions) -> Unit,
     musicState: MusicState,
+    position: () -> Long,
     onNavigate: (Screen) -> Unit,
     onHandlePlayerAction: (PlayerActions) -> Unit,
 ) {
@@ -134,7 +135,7 @@ fun SharedTransitionScope.PlaylistsScreen(
                             modifier = Modifier.weight(1f)
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.trash_rounded_filled),
+                                painter = painterResource(R.drawable.trash_filled),
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error
                             )
@@ -144,6 +145,7 @@ fun SharedTransitionScope.PlaylistsScreen(
                     CuteSearchbar(
                         modifier = Modifier.selfAlignHorizontally(),
                         musicState = musicState,
+                        position = position,
                         textFieldState = textFieldState,
                         onHandlePlayerActions = onHandlePlayerAction,
                         onNavigate = onNavigate,

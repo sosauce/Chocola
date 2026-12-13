@@ -6,6 +6,7 @@
 package com.sosauce.chocola.core.presentation.components
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -106,7 +107,10 @@ import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumGrids
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumSort
 import com.sosauce.chocola.core.presentation.preferences.rememberArtistSort
+import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.presentation.preferences.rememberGroupByFolders
+import com.sosauce.chocola.core.presentation.preferences.rememberPlaylistTrackSort
+import com.sosauce.chocola.core.presentation.preferences.rememberSortPlaylistTracksAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberHasSeenTip
 import com.sosauce.chocola.core.presentation.preferences.rememberMatchCaseFilter
 import com.sosauce.chocola.core.presentation.preferences.rememberRegexFilter
@@ -122,13 +126,17 @@ import com.sosauce.nekobites.animations.AnimatedFab
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.Spacer
 import com.sosauce.nekobites.helpers.rememberInteractionSource
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.absoluteValue
 
 @Composable
 fun SharedTransitionScope.CuteSearchbar(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -142,14 +150,26 @@ fun SharedTransitionScope.CuteSearchbar(
     val windowInfo = LocalWindowInfo.current
 
 
+
     AnimatedContent(
         targetState = showFullPlayer,
         transitionSpec = { fadeIn() togetherWith fadeOut() }
     ) { fullPlayer ->
         if (fullPlayer) {
 
+
             val halfScreen = windowInfo.containerSize.height / 2f
             val yTranslationPlaying = remember { Animatable(halfScreen) }
+
+            PredictiveBackHandler { progress ->
+                try {
+                    progress.collect { yTranslationPlaying.snapTo(it.progress * halfScreen) }
+                    showFullPlayer = false
+                } catch (e: CancellationException) {
+                    yTranslationPlaying.animateTo(0f, bouncySpec())
+                    throw e
+                }
+            }
 
             // enter in bounce
             LaunchedEffect(Unit) {
@@ -166,7 +186,6 @@ fun SharedTransitionScope.CuteSearchbar(
                 }
             }
 
-            BackHandler { showFullPlayer = false }
             NowPlaying(
                 modifier = Modifier
                     .draggable(
@@ -187,8 +206,10 @@ fun SharedTransitionScope.CuteSearchbar(
                     )
                     .graphicsLayer {
                         translationY = yTranslationPlaying.value
+                        alpha = lerp(1f, 0.5f, (yTranslationPlaying.value / halfScreen).coerceIn(0f, 1f))
                     },
                 musicState = musicState,
+                position = position,
                 onHandlePlayerActions = onHandlePlayerActions,
                 onNavigate = onNavigate,
                 onShrinkToSearchbar = { showFullPlayer = false }
@@ -197,6 +218,7 @@ fun SharedTransitionScope.CuteSearchbar(
             CuteSearchbarContent(
                 modifier = modifier,
                 musicState = musicState,
+                position = position,
                 textFieldState = textFieldState,
                 onHandlePlayerActions = onHandlePlayerActions,
                 onOpenFullPlayer = { showFullPlayer = true },
@@ -213,6 +235,7 @@ fun SharedTransitionScope.CuteSearchbar(
 private fun SharedTransitionScope.CuteSearchbarContent(
     modifier: Modifier = Modifier,
     musicState: MusicState,
+    position: () -> Long,
     textFieldState: TextFieldState,
     onHandlePlayerActions: (PlayerActions) -> Unit,
     onNavigate: (Screen) -> Unit,
@@ -264,32 +287,33 @@ private fun SharedTransitionScope.CuteSearchbarContent(
     )
 
 
+    val searchbarDragModifier = Modifier.draggable(
+        state = searchbarDragState,
+        orientation = Orientation.Vertical,
+        enabled = musicState.isPlayerReady && !isInScreenSelectionMode,
+        onDragStopped = {
+            val targetValue = yTranslationSearchbar.value
+
+            if (targetValue <= -oneFourthOfHeight / 2) {
+                onOpenFullPlayer()
+            } else if (targetValue > 0) {
+                onHandlePlayerActions(PlayerActions.StopPlayback)
+                scope.launch {
+                    yTranslationSearchbar.animateTo(0f, bouncySpec())
+                }
+            } else {
+                scope.launch {
+                    yTranslationSearchbar.animateTo(0f, bouncySpec())
+                }
+            }
+        }
+    )
+
     Column(
         modifier = modifier
             .fillMaxWidth(searchbarWidth)
             .navigationBarsPadding()
             .imePadding()
-            .draggable(
-                state = searchbarDragState,
-                orientation = Orientation.Vertical,
-                enabled = musicState.isPlayerReady && !isInScreenSelectionMode,
-                onDragStopped = {
-                    val targetValue = yTranslationSearchbar.value
-
-                    if (targetValue <= -oneFourthOfHeight / 2) {
-                        onOpenFullPlayer()
-                    } else if (targetValue > 0) {
-                        onHandlePlayerActions(PlayerActions.StopPlayback)
-                        scope.launch {
-                            yTranslationSearchbar.animateTo(0f, bouncySpec())
-                        }
-                    } else {
-                        scope.launch {
-                            yTranslationSearchbar.animateTo(0f, bouncySpec())
-                        }
-                    }
-                }
-            )
             .graphicsLayer {
                 translationY = yTranslationSearchbar.value
             }
@@ -309,7 +333,8 @@ private fun SharedTransitionScope.CuteSearchbarContent(
         // Controls
         AnimatedVisibility(
             visible = musicState.isPlayerReady,
-            enter = fadeIn() + slideInVertically { it }
+            enter = fadeIn() + slideInVertically { it },
+            modifier = searchbarDragModifier
         ) {
             Row(
                 modifier = Modifier
@@ -332,7 +357,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
                         interactionSource = null
                     )
                     .drawMusicPosition(
-                        position = { musicState.position.toFloat() },
+                        position = { position().toFloat() },
                         trackDuration = { musicState.duration },
                         color = MaterialTheme.colorScheme.surfaceContainerHigh
                     ),
@@ -387,7 +412,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
             Spacer(spacerHeight)
         }
         Box(
-            modifier = Modifier
+            modifier = searchbarDragModifier
                 .sharedElement(
                     sharedContentState = rememberSharedContentState(SharedTransitionKeys.SEARCHBAR),
                     animatedVisibilityScope = LocalNavAnimatedContentScope.current
@@ -405,7 +430,7 @@ private fun SharedTransitionScope.CuteSearchbarContent(
                     color = MaterialTheme.colorScheme.surfaceContainer
                 )
                 .drawMusicPosition(
-                    position = { musicState.position.toFloat() },
+                    position = { position().toFloat() },
                     trackDuration = { musicState.duration },
                     color = MaterialTheme.colorScheme.surfaceContainerHigh
                 )
@@ -843,6 +868,39 @@ object CuteSearchbarDefaults {
                         selected = trackSort == i,
                         onClick = { trackSort = i },
                         shapes = MenuDefaults.itemShape(i, 5),
+                        colors = MenuDefaults.selectableItemColors(),
+                        text = { Text(stringResource(text)) }
+                    )
+                }
+            }
+        )
+        Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+        SortingButtons(
+            ascending = sortTracksAsc,
+            onChangeSort = { sortTracksAsc = it }
+        )
+    }
+
+    @Composable
+    fun PlaylistTrackSortPopupContent() {
+
+        var trackSort by rememberPlaylistTrackSort()
+        var sortTracksAsc by rememberSortPlaylistTracksAscending()
+        val sorts = listOf(
+            TrackSort.AS_ADDED to R.string.default_text,
+            TrackSort.TITLE to R.string.title,
+            TrackSort.ARTIST to R.string.artist,
+            TrackSort.ALBUM to R.string.album
+        )
+
+        DropdownMenuGroup(
+            shapes = MenuDefaults.groupShapes(),
+            content = {
+                sorts.forEachIndexed { i, (sort, text) ->
+                    SelectableDropdownMenuItem(
+                        selected = trackSort == sort.ordinal,
+                        onClick = { trackSort = sort.ordinal },
+                        shapes = MenuDefaults.itemShape(i, sorts.size),
                         colors = MenuDefaults.selectableItemColors(),
                         text = { Text(stringResource(text)) }
                     )

@@ -65,6 +65,7 @@ class QuickPlayActivity : ComponentActivity() {
                 parameters = { parametersOf(uri) }
             )
             val state by viewModel.musicState.collectAsStateWithLifecycle()
+            val position by viewModel.position.collectAsStateWithLifecycle()
             ChocolaTheme {
 
                 // Overlay box
@@ -142,6 +143,7 @@ class QuickPlayActivity : ComponentActivity() {
                             Spacer(10.dp)
                             CuteSlider(
                                 musicState = state,
+                                position = { position },
                                 onHandlePlayerActions = viewModel::handlePlayerAction
                             )
                             Row(

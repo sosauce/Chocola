@@ -12,7 +12,6 @@
     <string name="no_artists_found">Nenhum artista encontrado!</string>
     <string name="artists">Artistas</string>
     <string name="albums">Álbuns</string>
-    <string name="app_icon">Ícone do App</string>
     <string name="close">Fechar</string>
     <string name="request_permission">Conceder permissão</string>
     <string name="next_step">Próximo passo</string>
@@ -159,4 +158,5 @@
     <string name="sleep_timer">Timer de desligamento</string>
     <string name="lyrics_fading_edges">Esmaecer as bordas da letra</string>
     <string name="lyrics_fading_edges_desc">Esmaece a letra na parte superior e inferior da tela cheia.</string>
+    <string name="equalizer_unavailable">O efeito de áudio do dispositivo está indisponível. Não é possível usar o equalizador.</string>
 </resources>

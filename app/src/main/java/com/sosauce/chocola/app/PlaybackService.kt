@@ -26,10 +26,13 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.data.audio.EqualizerManager
+import com.sosauce.chocola.core.data.audio.ReplayGainProcessor
+import com.sosauce.chocola.core.data.audio.ReplayGainRenderersFactory
 import com.sosauce.chocola.core.data.auto.AndroidAutoHelper
 import com.sosauce.chocola.core.data.bakery.PlaybackSnapshot
 import com.sosauce.chocola.core.data.bakery.StatsRecorder
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.KEEP_ALIVE
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REPLAY_GAIN
 import com.sosauce.chocola.core.data.datastore.dataStore
 import com.sosauce.chocola.core.data.widgets.WIDGET_ART
 import com.sosauce.chocola.core.data.widgets.WIDGET_ARTIST
@@ -61,6 +64,8 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
         .setUsage(C.USAGE_MEDIA)
         .build()
 
+    @UnstableApi
+    private val replayGainProcessor = ReplayGainProcessor()
     private var keepAliveEnabled = false
     private var keepAliveJob: Job? = null
 
@@ -245,7 +250,10 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
     @UnstableApi
     override fun onCreate() {
         super.onCreate()
-        val player: Player = ExoPlayer.Builder(applicationContext)
+        val player: Player = ExoPlayer.Builder(
+            applicationContext,
+            ReplayGainRenderersFactory(applicationContext, replayGainProcessor)
+        )
             .setDeviceVolumeControlEnabled(true)
             .setHandleAudioBecomingNoisy(true)
             .setAudioAttributes(audioAttributes, true)
@@ -276,6 +284,11 @@ class PlaybackService : MediaLibraryService(), KoinComponent {
             applicationContext.dataStore.data
                 .mapLatest { it[KEEP_ALIVE] ?: false }
                 .collectLatest { keepAliveEnabled = it }
+        }
+        lifecycleScope.launch {
+            applicationContext.dataStore.data
+                .mapLatest { it[REPLAY_GAIN] ?: false }
+                .collectLatest { replayGainProcessor.enabled = it }
         }
 
     }

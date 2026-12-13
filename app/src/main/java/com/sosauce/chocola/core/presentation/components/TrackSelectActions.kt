@@ -95,7 +95,7 @@ fun trackSelectActions(
         add(
             SelectOverlayAction(
                 label = stringResource(R.string.delete),
-                icon = R.drawable.trash_rounded_filled,
+                icon = R.drawable.trash_filled,
                 isDestructive = true,
                 onClick = { showDeletionDialog = true }
             )

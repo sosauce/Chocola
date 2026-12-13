@@ -40,6 +40,7 @@ import com.sosauce.chocola.core.data.lyrics.LyricsParser
 import com.sosauce.chocola.core.data.mapper.toMediaItem
 import com.sosauce.chocola.core.domain.library.orderAlbumTrackNumber
 import com.sosauce.chocola.core.domain.player.MusicState
+import com.sosauce.chocola.core.domain.player.POSITION_UPDATE_INTERVAL_MS
 import com.sosauce.chocola.core.domain.player.PlaySource
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.domain.util.copyMutate
@@ -49,6 +50,7 @@ import com.sosauce.chocola.core.presentation.util.playOrPause
 import com.sosauce.chocola.core.presentation.util.playRandom
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -57,7 +59,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import java.time.Duration
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.milliseconds
 
 class MusicViewModel(
     private val application: Application,
@@ -70,6 +72,9 @@ class MusicViewModel(
     private var mediaController: MediaController? = null
     private val _musicState = MutableStateFlow(MusicState())
     val musicState = _musicState.asStateFlow()
+    private val _position = MutableStateFlow(0L)
+    val position = _position.asStateFlow()
+    private var positionJob: Job? = null
 
     private val tracks = abstractTracksScanner.latestTracks()
     @Volatile
@@ -204,11 +209,7 @@ class MusicViewModel(
                 reason: Int
             ) {
                 super.onPositionDiscontinuity(oldPosition, newPosition, reason)
-                _musicState.update {
-                    it.copy(
-                        position = newPosition.positionMs
-                    )
-                }
+                _position.value = newPosition.positionMs
             }
 
 
@@ -221,14 +222,11 @@ class MusicViewModel(
                 }
 
 
-                viewModelScope.launch {
+                positionJob?.cancel()
+                positionJob = viewModelScope.launch {
                     while (player.isPlaying) {
-                        _musicState.update {
-                            it.copy(
-                                position = player.currentPosition
-                            )
-                        }
-                        delay(1.seconds)
+                        _position.value = player.currentPosition
+                        delay(POSITION_UPDATE_INTERVAL_MS.milliseconds)
                     }
                 }
             }
@@ -323,6 +321,7 @@ class MusicViewModel(
         viewModelScope.launch {
 
             val savedMusicState = userPreferences.getSavedMusicState()
+            val savedPosition = userPreferences.getSavedPosition()
 
             mediaController?.run {
                 if (mediaItemCount > 0 || currentMediaItem != null) {
@@ -344,15 +343,15 @@ class MusicViewModel(
                     setMediaItems(
                         mediaItems,
                         index,
-                        savedMusicState.position
+                        savedPosition
                     )
                     _musicState.update {
                         it.copy(
                             track = savedMusicState.track,
-                            loadedMedias = savedMusicState.loadedMedias,
-                            position = savedMusicState.position
+                            loadedMedias = savedMusicState.loadedMedias
                         )
                     }
+                    _position.value = savedPosition
                     prepare()
                 }
             }
@@ -377,10 +376,10 @@ class MusicViewModel(
         }
         updateLoadedMedias(controller.currentTimeline)
 
+        _position.value = controller.currentPosition.coerceAtLeast(0)
         _musicState.update {
             it.copy(
                 isPlaying = controller.isPlaying,
-                position = controller.currentPosition.coerceAtLeast(0),
                 duration = sanitizeDuration(controller.duration, it.duration),
                 shuffle = controller.shuffleModeEnabled,
                 repeatMode = controller.repeatMode,
@@ -398,7 +397,7 @@ class MusicViewModel(
 
 
     override fun onCleared() {
-        runBlocking { userPreferences.saveSavedMusicState(musicState.value) }
+        runBlocking { userPreferences.saveSavedMusicState(musicState.value, position.value) }
         mediaController!!.removeListener(playerListener)
         mediaController!!.release()
     }
@@ -513,13 +512,7 @@ class MusicViewModel(
 
             }
 
-            is PlayerActions.UpdateCurrentPosition -> {
-                _musicState.update {
-                    it.copy(
-                        position = action.position
-                    )
-                }
-            }
+            is PlayerActions.UpdateCurrentPosition -> _position.value = action.position
 
             is PlayerActions.SetSleepTimer -> {
                 val totalTimeMillis =

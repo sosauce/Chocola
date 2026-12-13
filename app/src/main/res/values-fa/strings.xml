@@ -15,7 +15,6 @@
     <string name="artwork">اثر هنری</string>
     <string name="artists">هنرمندان</string>
     <string name="albums">آلبوم ها</string>
-    <string name="app_icon">نماد برنامه</string>
     <string name="close">بستن</string>
     <string name="request_permission">اجازه دسترسی بدهید</string>
     <string name="next_step">مرحله بعدی</string>
@@ -163,4 +162,5 @@
     <string name="sleep_timer">زمان‌سنج خواب</string>
     <string name="lyrics_fading_edges">محو لبه‌های متن آهنگ</string>
     <string name="lyrics_fading_edges_desc">متن آهنگ را در بالا و پایین صفحهٔ تمام‌صفحه به‌تدریج محو کن.</string>
+    <string name="equalizer_unavailable">افکت صوتی دستگاه در دسترس نیست. اکولایزر قابل استفاده نیست.</string>
 </resources>

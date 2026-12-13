@@ -20,7 +20,6 @@
         <item quantity="many">%d альбомов</item>
         <item quantity="other">%d альбомов</item>
     </plurals>
-    <string name="app_icon">Значок приложения</string>
     <string name="close">Закрыть</string>
     <string name="request_permission">Запросить разрешение</string>
     <string name="no_music_title">Песен не найдено!</string>
@@ -214,4 +213,5 @@
     <string name="sleep_timer">Таймер сна</string>
     <string name="lyrics_fading_edges">Плавное исчезновение текста по краям</string>
     <string name="lyrics_fading_edges_desc">Плавно скрывать строки у верхнего и нижнего краёв полноэкранной страницы текста.</string>
+    <string name="equalizer_unavailable">Аудиоэффект устройства недоступен. Эквалайзер использовать нельзя.</string>
 </resources>

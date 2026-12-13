@@ -84,23 +84,26 @@ fun DeletionDialog(
     val legacyDeleteSongLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            deletionViewModel.deleteTrackBelowAndroid10(tracks.fastMap { it.uri })
-            onDismissRequest()
-        } else {
-            Toast.makeText(
-                context,
-                resources.getString(R.string.error_deleting_song),
-                Toast.LENGTH_SHORT
-            ).show()
-        }
+        deletionViewModel.onLegacyPermissionResult(result.resultCode == Activity.RESULT_OK)
     }
 
     LaunchedEffect(Unit) {
-        deletionViewModel.legacyAskPermission.collectLatest {
-            it?.let {
-                val request = IntentSenderRequest.Builder(it.intentSender).build()
-                legacyDeleteSongLauncher.launch(request)
+        deletionViewModel.legacyEvents.collectLatest { event ->
+            when (event) {
+                is LegacyDeletionEvent.RequestPermission -> {
+                    try {
+                        val request = IntentSenderRequest.Builder(event.intent.intentSender).build()
+                        legacyDeleteSongLauncher.launch(request)
+                    } catch (exception: Exception) {
+                        deletionViewModel.onLegacyPermissionResult(false)
+                    }
+                }
+                LegacyDeletionEvent.Completed -> onDismissRequest()
+                LegacyDeletionEvent.Failed -> Toast.makeText(
+                    context,
+                    resources.getString(R.string.error_deleting_song),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
