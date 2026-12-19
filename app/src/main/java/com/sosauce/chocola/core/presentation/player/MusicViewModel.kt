@@ -43,6 +43,7 @@ import com.sosauce.chocola.core.domain.player.MusicState
 import com.sosauce.chocola.core.domain.player.POSITION_UPDATE_INTERVAL_MS
 import com.sosauce.chocola.core.domain.player.PlaySource
 import com.sosauce.chocola.core.domain.player.PlayerActions
+import com.sosauce.chocola.core.domain.player.playNextSafely
 import com.sosauce.chocola.core.domain.util.copyMutate
 import com.sosauce.chocola.core.presentation.util.changeRepeatMode
 import com.sosauce.chocola.core.presentation.util.pauseWithFadeOut
@@ -594,23 +595,7 @@ class MusicViewModel(
             }
 
             is PlayerActions.PlayNext -> {
-                val mediaController = mediaController!!
-
-                mediaController.shuffleModeEnabled = false
-
-                val isCurrentlyPlayingMedia =
-                    mediaController.currentMediaItem?.mediaId == action.cuteTrack.mediaId
-                if (!isCurrentlyPlayingMedia) {
-                    // Removes the requested track from the playing list before adding it back to prevent duplicate
-                    tracks.value.indexOf(action.cuteTrack).takeIf { it != -1 }
-                        ?.let { oldTrackIndex ->
-                            mediaController.removeMediaItem(oldTrackIndex)
-                        }
-                    mediaController.addMediaItem(
-                        mediaController.nextMediaItemIndex,
-                        action.cuteTrack.toMediaItem()
-                    )
-                }
+                mediaController?.playNextSafely(action.cuteTrack.toMediaItem())
             }
 
             is PlayerActions.LoadLyrics -> {
