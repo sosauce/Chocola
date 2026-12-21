@@ -5,6 +5,7 @@ package com.sosauce.chocola.core.data.library
 import android.content.ContentUris
 import android.content.Context
 import android.database.Cursor
+import android.os.Bundle
 import android.provider.MediaStore
 import androidx.compose.ui.util.fastFilter
 import androidx.compose.ui.util.fastForEach
@@ -225,7 +226,7 @@ class AbstractTracksScanner(
             SCAN_CONTENT_URI,
             SCAN_VOLUME,
             SCAN_STORAGE,
-            null
+            Bundle.EMPTY
         )
     }
 
