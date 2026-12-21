@@ -111,8 +111,7 @@ fun LyricsScreen(
             emptyLyrics = emptyLyrics,
             modifier = Modifier
                 .thenIf(applyFadingEdges) {
-                    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                    drawWithContent {
+                    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
                         drawContent()
                         val fadeHeight = size.height * 0.14f
                         drawRect(
