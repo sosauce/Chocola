@@ -39,12 +39,12 @@ class AlbumDetailsViewModel(
 
     val state = combine(
         combine(
-            abstractTracksScanner.latestTracks(),
+            abstractTracksScanner.latestTracks,
             favoritesDao.observeAlbumIds()
         ) { tracks, ids -> tracks to ids },
         userPreferences.searchSettings(),
         searchQuery
-    ) { (tracks, favoriteIds), settings, query ->
+    ) { [tracks, favoriteIds], settings, query ->
         val filtered = tracks
             .fastFilter { it.album == albumName }
             .orderAlbumTrackNumber()

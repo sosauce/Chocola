@@ -1,5 +1,7 @@
 package com.sosauce.chocola.core.domain.library
 
+import android.icu.text.Collator
+import android.icu.text.RuleBasedCollator
 import com.sosauce.chocola.core.domain.model.Album
 import com.sosauce.chocola.core.domain.model.AlbumSort
 import com.sosauce.chocola.core.domain.model.Artist
@@ -10,6 +12,7 @@ import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.domain.model.TracksSettings
 import com.sosauce.chocola.core.domain.util.regex
 import com.sosauce.chocola.core.domain.util.thenIf
+import java.util.Locale
 import java.util.regex.PatternSyntaxException
 
 fun List<CuteTrack>.search(
@@ -119,9 +122,22 @@ fun List<CuteTrack>.sortByAlbum(): List<CuteTrack> {
 
 fun List<CuteTrack>.ordered(settings: TracksSettings): List<CuteTrack> {
     return when (settings.sort) {
-        TrackSort.TITLE -> sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })
-        TrackSort.ARTIST -> sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.artist })
+        TrackSort.TITLE -> sortedWith(compareBy(getLocaleNaturalComparator()) { it.title })
+        TrackSort.ARTIST -> sortedWith(compareBy(getLocaleNaturalComparator()) { it.artist })
         TrackSort.ALBUM -> sortByAlbum()
-        TrackSort.YEAR, TrackSort.DATE_MODIFIED, TrackSort.AS_ADDED -> this
+        TrackSort.YEAR -> sortedBy { it.year }
+        TrackSort.DATE_MODIFIED -> sortedBy { it.dateModifiedSeconds }
+        TrackSort.AS_ADDED -> this
     }.thenIf(!settings.ascending) { asReversed() }
+}
+
+/**
+ * Returns a natural sort comparator, taking into account language specific sorting, and numeric, too! (2 before 10)
+ */
+private fun getLocaleNaturalComparator(locale: Locale = Locale.getDefault()): Comparator<String> {
+    val collator = (Collator.getInstance(locale) as RuleBasedCollator).apply {
+        numericCollation = true
+        strength = Collator.SECONDARY
+    }
+    return Comparator { s1, s2 -> collator.compare(s1, s2) }
 }

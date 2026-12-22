@@ -33,7 +33,7 @@ class ArtistsViewModel(
 
     val state = combine(
         kotlinx.coroutines.flow.combine(
-            abstractTracksScanner.latestTracks(),
+            abstractTracksScanner.latestTracks,
             favoritesDao.observeArtistIds()
         ) { tracks, ids -> tracks to ids },
         userPreferences.getArtistsSort,
@@ -42,11 +42,11 @@ class ArtistsViewModel(
         userPreferences.sortArtistsAscending,
         userPreferences.getHideSingleAlbums(),
         searchQuery
-    ) { (tracks, favoriteIds), sort, regex, matchCase, ascending, hideSingleAlbums, query ->
+    ) { [tracks, favoriteIds], sort, regex, matchCase, ascending, hideSingleAlbums, query ->
 
 
         val artists = tracks.groupBy { it.artist }
-            .map { (artist, artistTracks) ->
+            .map { [artist, artistTracks] ->
                 val artistId = artistTracks.last().artistId
                 val albumCounts = artistTracks.groupingBy { it.album }.eachCount()
                 val numberAlbums =
@@ -62,7 +62,7 @@ class ArtistsViewModel(
             }
             .ordered(sort, regex, matchCase, ascending, query.toString())
             .sortedByDescending { it.isFavorite }
-        val (favoriteArtists, nonFavoriteArtists) = artists.partition { it.isFavorite }
+        val [favoriteArtists, nonFavoriteArtists] = artists.partition { it.isFavorite }
 
         ArtistsState(
             isLoading = false,

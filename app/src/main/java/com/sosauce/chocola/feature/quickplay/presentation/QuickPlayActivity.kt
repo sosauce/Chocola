@@ -43,6 +43,7 @@ import coil3.compose.AsyncImage
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.components.CuteSlider
 import com.sosauce.chocola.core.designsystem.theme.ChocolaTheme
+import com.sosauce.chocola.core.domain.player.MusicState
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.nekobites.animations.AnimatedDrawable
 import com.sosauce.nekobites.animations.AnimatedDrawableFile
@@ -242,4 +243,10 @@ class QuickPlayActivity : ComponentActivity() {
 //            }
         }
     }
+
+
+    private fun openInApp(musicState: MusicState) {
+
+    }
+
 }

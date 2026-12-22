@@ -96,7 +96,7 @@ fun SettingsLibrary(
                 return@rememberLauncherForActivityResult
             }
             // tree id looks like "primary:Music" (internal) or "1234-ABCD:Music" (SD card)
-            val (volume, rel) = DocumentsContract.getTreeDocumentId(uri).split(':', limit = 2) + ""
+            val [volume, rel] = DocumentsContract.getTreeDocumentId(uri).split(':', limit = 2) + ""
             val base =
                 if (volume == "primary") Environment.getExternalStorageDirectory().path else "/storage/$volume"
             autoAddSub = true
@@ -104,8 +104,7 @@ fun SettingsLibrary(
         }
 
     LazyColumn(
-        modifier = Modifier.statusBarsPadding(),
-        contentPadding = PaddingValues(bottom = contentPaddingValues.calculateBottomPadding() + 16.dp)
+        contentPadding = contentPaddingValues
     ) {
 
         item(key = "scan") {

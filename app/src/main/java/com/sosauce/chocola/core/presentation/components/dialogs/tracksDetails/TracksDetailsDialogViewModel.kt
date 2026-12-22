@@ -34,7 +34,6 @@ class TracksDetailsDialogViewModel(
     fun loadFileDetails() {
         viewModelScope.launch(Dispatchers.IO) {
 
-            val lastModified = getLastModified()
             val type = application.contentResolver.getType(track.uri)
             val fileExtension = MimeTypeMap.getSingleton().getExtensionFromMimeType(type)
 
@@ -141,7 +140,7 @@ class TracksDetailsDialogViewModel(
                             text = R.string.date_modified,
                             data = DateUtils.formatDateTime(
                                 application,
-                                lastModified,
+                                track.dateModifiedSeconds * 1000,
                                 DateUtils.FORMAT_ABBREV_MONTH
                             )
                         )
@@ -158,33 +157,6 @@ class TracksDetailsDialogViewModel(
         }
     }
 
-
-    private fun getLastModified(): Long {
-        val uri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-        val projection = arrayOf(
-            MediaStore.Audio.Media.DATE_MODIFIED
-        )
-        val selection = "${MediaStore.Audio.Media._ID} = ?"
-        val selectionArgs = arrayOf(track.mediaId)
-
-        application.contentResolver.query(
-            uri,
-            projection,
-            selection,
-            selectionArgs,
-            null
-        )?.use {
-            val lastModifiedColumn = it.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
-
-            if (it.moveToFirst()) {
-                val lastModified = it.getLong(lastModifiedColumn) * 1000
-
-                return lastModified
-            }
-        }
-
-        return 0
-    }
 }
 
 @Stable

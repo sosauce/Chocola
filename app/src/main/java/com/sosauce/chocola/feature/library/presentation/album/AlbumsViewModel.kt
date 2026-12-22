@@ -35,7 +35,7 @@ class AlbumsViewModel(
 
     val state = combine(
         combine(
-            abstractTracksScanner.latestTracks(),
+            abstractTracksScanner.latestTracks,
             favoritesDao.observeAlbumIds()
         ) { tracks, favAlbumIds -> tracks to favAlbumIds },
         userPreferences.getAlbumsSort,

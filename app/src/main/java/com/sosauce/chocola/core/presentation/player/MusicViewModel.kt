@@ -77,7 +77,7 @@ class MusicViewModel(
     val position = _position.asStateFlow()
     private var positionJob: Job? = null
 
-    private val tracks = abstractTracksScanner.latestTracks()
+    private val tracks = abstractTracksScanner.latestTracks
     @Volatile
     private var favoriteTrackIds: Set<Long> = emptySet()
 

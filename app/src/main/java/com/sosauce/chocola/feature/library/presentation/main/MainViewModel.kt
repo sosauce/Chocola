@@ -6,6 +6,7 @@ import android.app.Application
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.util.fastMap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.sosauce.chocola.core.data.datastore.UserPreferences
@@ -36,18 +37,20 @@ class MainViewModel(
     private val searchQuery = snapshotFlow { textFieldState.text }.debounce(250.milliseconds)
 
     val state: StateFlow<MainState> = combine(
-        abstractTracksScanner.latestTracks(),
+        abstractTracksScanner.latestTracks,
         userPreferences.searchSettings(),
         searchQuery,
         userPreferences.getHiddenFolders,
         userPreferences.getGroupByFolders,
         favoritesDao.observeTrackIds()
-    ) { tracks: List<CuteTrack>, searchSettings: SearchSettings, query: CharSequence, hiddenFolders: Set<String>, groupByFolders: Boolean, favoriteIds: List<Long> ->
+    ) { tracks, searchSettings, query, hiddenFolders, groupByFolders, favoriteIds ->
+
         val prioritizedTracks =
-            tracks.map { it.copy(isFavorite = it.mediaId.toLongOrNull() in favoriteIds) }
+            tracks.fastMap { it.copy(isFavorite = it.mediaId.toLongOrNull() in favoriteIds) }
                 .sortedByDescending { it.isFavorite }
+
         val filteredTracks = prioritizedTracks.search(query.toString(), searchSettings)
-        val (favoriteTracks, nonFavoriteTracks) = filteredTracks.partition { it.isFavorite }
+        val [favoriteTracks, nonFavoriteTracks] = filteredTracks.partition { it.isFavorite }
         MainState(
             isLoading = false,
             tracks = filteredTracks,
@@ -57,7 +60,7 @@ class MainViewModel(
                 nonFavoriteTracks
                     .groupBy { it.folder }
                     .toSortedMap()
-                    .map { (folder, folderTracks) ->
+                    .map { [folder, folderTracks] ->
                         Category(
                             path = folder,
                             name = folder.substringAfterLast('/'),

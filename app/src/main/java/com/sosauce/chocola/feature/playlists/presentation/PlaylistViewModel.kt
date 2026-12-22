@@ -55,7 +55,7 @@ class PlaylistViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             combine(
                 dao.getPlaylists(),
-                abstractTracksScanner.latestTracks(),
+                abstractTracksScanner.latestTracks,
                 userPreferences.getPlaylistsSort,
                 userPreferences.getRegexFilter,
                 userPreferences.getMatchCaseFilter,

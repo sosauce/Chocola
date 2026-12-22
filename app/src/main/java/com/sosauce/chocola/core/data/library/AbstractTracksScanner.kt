@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+@file:OptIn(ExperimentalCoroutinesApi::class)
 
 package com.sosauce.chocola.core.data.library
 
@@ -9,25 +9,28 @@ import android.os.Bundle
 import android.provider.MediaStore
 import androidx.compose.ui.util.fastFilter
 import androidx.compose.ui.util.fastForEach
+import androidx.compose.ui.util.fastMap
 import androidx.core.net.toUri
 import com.sosauce.chocola.core.data.content.observe
 import com.sosauce.chocola.core.data.datastore.UserPreferences
+import com.sosauce.chocola.core.domain.library.ordered
 import com.sosauce.chocola.core.domain.library.sortByAlbum
 import com.sosauce.chocola.core.domain.model.CuteTrack
 import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.domain.model.TracksSettings
-import com.sosauce.chocola.core.domain.util.combine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.withContext
+import kotlin.math.min
 
 /**
  * An abstract way of containing function related to scanning tracks, so any part of the app that needs to fetch tracks can use the same scanning rules
@@ -39,54 +42,67 @@ class AbstractTracksScanner(
     private val safManager: SafManager
 ) {
 
-    // Single scan pipeline shared by every consumer: all whitelisted tracks, hidden ones included.
-    private val whitelistedTracks = fetchWhitelistedTracks().stateIn(
-        ioCoroutineScope,
-        SharingStarted.WhileSubscribed(5000),
-        emptyList()
-    )
 
-    private val defaultTracks = combine(
-        whitelistedTracks,
-        userPreferences.getHiddenTracks()
-    ) { tracks, hidden ->
-        tracks.fastFilter { !hidden.contains(it.mediaId) }
-    }.flowOn(Dispatchers.IO).stateIn(
-        ioCoroutineScope,
-        SharingStarted.WhileSubscribed(5000),
-        emptyList()
-    )
+    val latestTracks: StateFlow<List<CuteTrack>> by lazy {
 
-    fun latestTracks() = defaultTracks
-
-    private fun fetchWhitelistedTracks(): Flow<List<CuteTrack>> {
         val mediaStoreFlow =
             context.contentResolver.observe(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI)
         val minTrackDurationFlow = userPreferences.getMinTrackDuration()
         val whitelistedFoldersFlow = userPreferences.getWhitelistedFolders()
         val tracksSettingsFlow = userPreferences.tracksSettings()
-            .debounce(250.milliseconds) // Debounce settings if user changes them quickly (prolly unnecessary)
+        val hiddenTracksFlow = userPreferences.getHiddenTracks()
 
-        return combine(
+        combine(
             mediaStoreFlow,
+            safManager.fetchLatestSafTracks(),
             minTrackDurationFlow,
             whitelistedFoldersFlow,
+            hiddenTracksFlow,
             tracksSettingsFlow,
-            safManager.fetchLatestSafTracks()
-        ) { _, minTrackDuration, whitelistedFolders, tracksSettings, saf ->
+        ) { flows ->
+            val safTracks = flows[1] as List<CuteTrack>
+            val minDuration = flows[2] as Int
+            val whitelistedFolders = flows[3] as Set<String>
+            val hiddenTracksId = flows[4] as Set<String>
+            val tracksSettings = flows[5] as TracksSettings
 
-            val rawTracks = fetchTracks(
-                tracksSettings = tracksSettings,
-                minTrackDuration = minTrackDuration
-            )
+            val deviceTracks = fetchTracks(
+                minTrackDuration = minDuration,
+                hiddenTracksId = hiddenTracksId
+            ).fastFilter { whitelistedFolders.contains(it.folder) }
+            (deviceTracks + safTracks).ordered(tracksSettings)
+        }.flowOn(Dispatchers.Default).stateIn(
+            ioCoroutineScope,
+            SharingStarted.WhileSubscribed(5000),
+            emptyList()
+        )
+    }
 
-            val filtered = rawTracks.fastFilter { track ->
-                whitelistedFolders.contains(track.folder)
-            } + saf
-            if (tracksSettings.sort == TrackSort.ALBUM && tracksSettings.ascending) filtered.sortByAlbum()
-            else if (tracksSettings.sort == TrackSort.ALBUM) filtered.sortByAlbum().asReversed()
-            else filtered
-        }.flowOn(Dispatchers.IO)
+    private suspend fun fetchTracks(
+        minTrackDuration: Int,
+        hiddenTracksId: Set<String>
+    ): List<CuteTrack> = withContext(Dispatchers.IO) {
+        val tracks = mutableListOf<CuteTrack>()
+
+        val ids = hiddenTracksId.mapNotNull { it.toLongOrNull() }
+
+        val selection = buildString {
+            if (ids.isNotEmpty()) {
+                append("${MediaStore.Audio.Media._ID} NOT IN (${ids.joinToString(",")}) AND ")
+            }
+            append("${MediaStore.Audio.Media.DURATION} >= ? AND ")
+            append("${MediaStore.Audio.Media.IS_MUSIC} != ?")
+        }
+
+        context.contentResolver.query(
+            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
+            TRACKS_PROJECTION,
+            selection,
+            arrayOf("${minTrackDuration * 1000}", "0"),
+            null
+        )?.use { it.readTracks(tracks) }
+
+        tracks
     }
 
     /**
@@ -110,7 +126,7 @@ class AbstractTracksScanner(
                     chunk.toTypedArray() + arrayOf("0"),
                     "${MediaStore.Audio.Media.TITLE} ASC"
                 )?.use { cursor ->
-                    cursor.readCuteTracks(musics)
+                    cursor.readTracks(musics)
                 }
 
             }
@@ -118,36 +134,8 @@ class AbstractTracksScanner(
         }.flowOn(Dispatchers.IO)
     }
 
-    private fun fetchTracks(
-        tracksSettings: TracksSettings,
-        minTrackDuration: Int
-    ): List<CuteTrack> {
-        val musics = mutableListOf<CuteTrack>()
 
-        val selection = buildString {
-            append("${MediaStore.Audio.Media.DURATION} >= ? AND ")
-            append("${MediaStore.Audio.Media.IS_MUSIC} != ? ")
-        }
-
-        val selectionArgs = buildList {
-            add("${minTrackDuration * 1000}")
-            add("0")
-        }.toTypedArray()
-
-        context.contentResolver.query(
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-            TRACKS_PROJECTION,
-            selection,
-            selectionArgs,
-            tracksSettingsToMediaStore(tracksSettings)
-        )?.use { cursor ->
-            cursor.readCuteTracks(musics)
-        }
-        return musics
-    }
-
-
-    private fun Cursor.readCuteTracks(into: MutableList<CuteTrack>) {
+    private fun Cursor.readTracks(into: MutableList<CuteTrack>) {
         val idColumn = getColumnIndexOrThrow(MediaStore.Audio.Media._ID)
         val titleColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.TITLE)
         val artistColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST)
@@ -157,6 +145,8 @@ class AbstractTracksScanner(
         val albumIdColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
         val artistIdColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.ARTIST_ID)
         val durationColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+        val dateModifiedColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
+        val yearColumn = getColumnIndexOrThrow(MediaStore.Audio.Media.YEAR)
 
         while (moveToNext()) {
 
@@ -171,6 +161,8 @@ class AbstractTracksScanner(
             val albumId = getLong(albumIdColumn)
             val artistId = getLong(artistIdColumn)
             val durationMillis = getLong(durationColumn)
+            val dateModified = getLong(dateModifiedColumn)
+            val year = getInt(yearColumn)
             val uri = ContentUris.withAppendedId(
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                 id
@@ -193,31 +185,12 @@ class AbstractTracksScanner(
                     isSaf = false,
                     albumId = albumId,
                     artistId = artistId,
-                    durationMillis = durationMillis
+                    durationMillis = durationMillis,
+                    dateModifiedSeconds = dateModified,
+                    year = year
                 )
             )
         }
-    }
-
-    private fun tracksSettingsToMediaStore(tracksSettings: TracksSettings): String? {
-        val column = when (tracksSettings.sort) {
-            TrackSort.TITLE -> MediaStore.Audio.Media.TITLE
-            TrackSort.ALBUM -> MediaStore.Audio.Media.ALBUM
-            TrackSort.ARTIST -> MediaStore.Audio.Media.ARTIST
-            TrackSort.YEAR -> MediaStore.Audio.Media.YEAR
-            TrackSort.DATE_MODIFIED -> MediaStore.Audio.Media.DATE_MODIFIED
-            TrackSort.AS_ADDED -> return null
-        }
-        if (column.isBlank()) return null
-
-        val noCase = when (tracksSettings.sort) {
-            TrackSort.YEAR, TrackSort.DATE_MODIFIED -> ""
-            else -> "COLLATE NOCASE"
-        }
-
-        val direction = if (tracksSettings.ascending) "ASC" else "DESC"
-
-        return "$column $noCase $direction"
     }
 
     fun forceScanDevice() {
@@ -246,7 +219,9 @@ class AbstractTracksScanner(
             MediaStore.Audio.Media.TRACK,
             MediaStore.Audio.Media.ALBUM_ID,
             MediaStore.Audio.Media.ARTIST_ID,
-            MediaStore.Audio.Media.DURATION
+            MediaStore.Audio.Media.DURATION,
+            MediaStore.Audio.Media.DATE_MODIFIED,
+            MediaStore.Audio.Media.YEAR
         )
     }
 

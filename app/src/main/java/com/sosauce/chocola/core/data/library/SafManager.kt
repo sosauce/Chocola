@@ -14,6 +14,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.withContext
 
 class SafManager(
     private val context: Context,
@@ -27,12 +28,12 @@ class SafManager(
                 uriToTrack(uri.toUri())
             }
         }
-        .flowOn(Dispatchers.IO)
+        .flowOn(Dispatchers.Default)
 
-    private fun uriToTrack(
+    private suspend fun uriToTrack(
         uri: Uri
-    ): CuteTrack? {
-        return context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
+    ): CuteTrack? = withContext(Dispatchers.IO) {
+        return@withContext context.contentResolver.openFileDescriptor(uri, "r")?.use { fd ->
             val metadata = TagLib.getMetadata(fd.dup().detachFd())
 
             val title = metadata?.propertyMap?.get("TITLE")?.getOrNull(0) ?: "<unknown>"

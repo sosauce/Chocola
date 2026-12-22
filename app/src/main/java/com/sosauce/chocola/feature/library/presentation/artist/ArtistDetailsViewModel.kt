@@ -39,13 +39,13 @@ class ArtistDetailsViewModel(
 
     val state = combine(
         combine(
-            abstractTracksScanner.latestTracks(),
+            abstractTracksScanner.latestTracks,
             favoritesDao.observeArtistIds()
         ) { tracks, ids -> tracks to ids },
         userPreferences.searchSettings(),
         userPreferences.getHideSingleAlbums(),
         searchQuery
-    ) { (tracks, favoriteIds), settings, hideSingleAlbums, query ->
+    ) { [tracks, favoriteIds], settings, hideSingleAlbums, query ->
         val filtered = tracks
             .fastFilter { it.artist == artistName }
 
