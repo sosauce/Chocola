@@ -24,8 +24,8 @@ import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.ArtworkShape
 import com.sosauce.chocola.core.designsystem.ThumbStyle
 import com.sosauce.chocola.core.designsystem.TrackStyle
-import com.sosauce.chocola.core.presentation.preferences.rememberArtworkShape
 import com.sosauce.chocola.core.presentation.preferences.rememberAnimatedArtBackground
+import com.sosauce.chocola.core.presentation.preferences.rememberArtworkShape
 import com.sosauce.chocola.core.presentation.preferences.rememberCarousel
 import com.sosauce.chocola.core.presentation.preferences.rememberCenterTitle
 import com.sosauce.chocola.core.presentation.preferences.rememberDynamicDuration

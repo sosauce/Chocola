@@ -182,8 +182,6 @@
     <string name="lyrics_fading_edges_desc">Sfuma il testo nella parte superiore e inferiore della pagina a schermo intero.</string>
     <string name="add_favorite">Aggiungi ai preferiti</string>
     <string name="remove_favorite">Rimuovi dai preferiti</string>
-    <string name="favorite_playlists">Preferiti</string>
-    <string name="other_playlists">Playlist</string>
     <string name="bakery_desc">I tuoi ascolti, appena sfornati!</string>
     <string name="aod_desc">Per un po\' di batteria in più, giusto?</string>
     <string name="enable_gestures">Abilita gesture</string>
@@ -197,7 +195,6 @@
     <string name="export_settings_desc">Esporta le impostazione dell\'app in un file JSON.</string>
     <string name="importing_in_progress">Importazione, non dovrebbe volerci molto…</string>
     <string name="scanning_folders_notice">Sto cercando a fondo le cartelle con la musica…</string>
-    <string name="select_new_value">Seleziona un nuovo valore</string>
     <string name="tracks">Brani</string>
     <string name="shape_morph_desc">La copertina cambierà forma in modo dinamico a seconda che il lettore stia riproducendo o meno il contenuto</string>
     <string name="dynamic_duration">Durata dinamica</string>

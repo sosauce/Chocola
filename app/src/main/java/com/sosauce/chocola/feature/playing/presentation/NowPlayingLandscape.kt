@@ -35,8 +35,8 @@ import com.sosauce.chocola.core.presentation.components.SpeedCard
 import com.sosauce.chocola.core.presentation.components.TitleAndArtist
 import com.sosauce.chocola.core.presentation.components.dialogs.tracksDetails.TracksDetailsDialog
 import com.sosauce.chocola.core.presentation.navigation.Screen
-import com.sosauce.chocola.core.presentation.preferences.rememberSnapSpeedAndPitch
 import com.sosauce.chocola.core.presentation.preferences.rememberAnimatedArtBackground
+import com.sosauce.chocola.core.presentation.preferences.rememberSnapSpeedAndPitch
 import com.sosauce.chocola.feature.playing.presentation.components.Artwork
 import com.sosauce.chocola.feature.playing.presentation.components.PlayingTopRow
 import com.sosauce.chocola.feature.playing.presentation.components.QuickActionsRow

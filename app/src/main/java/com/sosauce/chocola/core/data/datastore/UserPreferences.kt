@@ -20,8 +20,8 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ALBUM_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.ARTIST_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.AUTO_ADD_SUBFOLDERS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.BLACKLISTED_FOLDERS
-import com.sosauce.chocola.core.data.datastore.PreferencesKeys.EQUALIZER_ENABLED
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.EQUALIZER_CUSTOM_PRESETS
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.EQUALIZER_ENABLED
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.EQUALIZER_GAINS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.GROUP_BY_FOLDERS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.HIDDEN_FOLDERS
@@ -35,11 +35,11 @@ import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NEW_FOLDER_POLICY
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.NOW_PLAYING_HIDDEN_BUTTONS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PAUSE_ON_MUTE
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_SORT
+import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.REGEX_FILTER
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SAF_TRACKS
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ALBUMS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_ARTISTS_ASCENDING
-import com.sosauce.chocola.core.data.datastore.PreferencesKeys.PLAYLIST_TRACK_SORT
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLISTS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_PLAYLIST_TRACKS_ASCENDING
 import com.sosauce.chocola.core.data.datastore.PreferencesKeys.SORT_TRACKS_ASCENDING

@@ -1,7 +1,6 @@
 package com.sosauce.chocola.core.presentation.components.dialogs.tracksDetails
 
 import android.app.Application
-import android.provider.MediaStore
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.webkit.MimeTypeMap

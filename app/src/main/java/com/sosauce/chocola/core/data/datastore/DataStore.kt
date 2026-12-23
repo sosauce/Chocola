@@ -24,7 +24,12 @@ private const val PREFERENCES_NAME = "settings"
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = PREFERENCES_NAME,
-    produceMigrations = { listOf(CleanupEqualizerSettingsMigration, ExtractPositionFromMusicStateMigration) }
+    produceMigrations = {
+        listOf(
+            CleanupEqualizerSettingsMigration,
+            ExtractPositionFromMusicStateMigration
+        )
+    }
 )
 
 // keys that are no longer in use

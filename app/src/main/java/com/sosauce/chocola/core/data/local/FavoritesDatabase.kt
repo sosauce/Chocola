@@ -22,26 +22,37 @@ data class FavoriteArtistEntity(@PrimaryKey val mediaId: Long, val dateAdded: Lo
 interface FavoritesDao {
     @Query("SELECT mediaId FROM favorite_tracks")
     fun observeTrackIds(): Flow<List<Long>>
+
     @Query("SELECT mediaId FROM favorite_albums")
     fun observeAlbumIds(): Flow<List<Long>>
+
     @Query("SELECT mediaId FROM favorite_artists")
     fun observeArtistIds(): Flow<List<Long>>
+
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_tracks WHERE mediaId = :id)")
     suspend fun isTrackFavorite(id: Long): Boolean
+
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_albums WHERE mediaId = :id)")
     suspend fun isAlbumFavorite(id: Long): Boolean
+
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_artists WHERE mediaId = :id)")
     suspend fun isArtistFavorite(id: Long): Boolean
+
     @Upsert
     suspend fun addTrack(item: FavoriteTrackEntity)
+
     @Upsert
     suspend fun addAlbum(item: FavoriteAlbumEntity)
+
     @Upsert
     suspend fun addArtist(item: FavoriteArtistEntity)
+
     @Query("DELETE FROM favorite_tracks WHERE mediaId = :id")
     suspend fun removeTrack(id: Long)
+
     @Query("DELETE FROM favorite_albums WHERE mediaId = :id")
     suspend fun removeAlbum(id: Long)
+
     @Query("DELETE FROM favorite_artists WHERE mediaId = :id")
     suspend fun removeArtist(id: Long)
 

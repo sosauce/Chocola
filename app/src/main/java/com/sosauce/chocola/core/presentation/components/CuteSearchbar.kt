@@ -5,7 +5,6 @@
 
 package com.sosauce.chocola.core.presentation.components
 
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -100,6 +99,7 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.SharedTransitionKeys
 import com.sosauce.chocola.core.designsystem.components.PlayPauseButton
+import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.domain.player.MusicState
 import com.sosauce.chocola.core.domain.player.PlayerActions
 import com.sosauce.chocola.core.presentation.navigation.LocalScreen
@@ -107,16 +107,15 @@ import com.sosauce.chocola.core.presentation.navigation.Screen
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumGrids
 import com.sosauce.chocola.core.presentation.preferences.rememberAlbumSort
 import com.sosauce.chocola.core.presentation.preferences.rememberArtistSort
-import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.presentation.preferences.rememberGroupByFolders
-import com.sosauce.chocola.core.presentation.preferences.rememberPlaylistTrackSort
-import com.sosauce.chocola.core.presentation.preferences.rememberSortPlaylistTracksAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberHasSeenTip
 import com.sosauce.chocola.core.presentation.preferences.rememberMatchCaseFilter
+import com.sosauce.chocola.core.presentation.preferences.rememberPlaylistTrackSort
 import com.sosauce.chocola.core.presentation.preferences.rememberRegexFilter
 import com.sosauce.chocola.core.presentation.preferences.rememberShowShuffleButton
 import com.sosauce.chocola.core.presentation.preferences.rememberSortAlbumsAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberSortArtistsAscending
+import com.sosauce.chocola.core.presentation.preferences.rememberSortPlaylistTracksAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberSortTracksAscending
 import com.sosauce.chocola.core.presentation.preferences.rememberTrackSort
 import com.sosauce.chocola.feature.playing.presentation.NowPlaying
@@ -126,8 +125,6 @@ import com.sosauce.nekobites.animations.AnimatedFab
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.Spacer
 import com.sosauce.nekobites.helpers.rememberInteractionSource
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.absoluteValue
@@ -206,7 +203,11 @@ fun SharedTransitionScope.CuteSearchbar(
                     )
                     .graphicsLayer {
                         translationY = yTranslationPlaying.value
-                        alpha = lerp(1f, 0.5f, (yTranslationPlaying.value / halfScreen).coerceIn(0f, 1f))
+                        alpha = lerp(
+                            1f,
+                            0.5f,
+                            (yTranslationPlaying.value / halfScreen).coerceIn(0f, 1f)
+                        )
                     },
                 musicState = musicState,
                 position = position,

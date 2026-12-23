@@ -98,6 +98,7 @@ fun DeletionDialog(
                         deletionViewModel.onLegacyPermissionResult(false)
                     }
                 }
+
                 LegacyDeletionEvent.Completed -> onDismissRequest()
                 LegacyDeletionEvent.Failed -> Toast.makeText(
                     context,

@@ -52,7 +52,8 @@ private suspend fun sampleWaveform(context: Context, uri: Uri): FloatArray? {
     try {
         extractor.setDataSource(context, uri, null)
         val trackIndex = (0 until extractor.trackCount).first {
-            extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
+            extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)
+                ?.startsWith("audio/") == true
         }
         val format = extractor.getTrackFormat(trackIndex)
         val durationUs = format.getLong(MediaFormat.KEY_DURATION)
@@ -65,7 +66,10 @@ private suspend fun sampleWaveform(context: Context, uri: Uri): FloatArray? {
             val levels = FloatArray(WAVEFORM_SAMPLES)
             for (i in levels.indices) {
                 currentCoroutineContext().ensureActive()
-                extractor.seekTo(durationUs * i / WAVEFORM_SAMPLES, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
+                extractor.seekTo(
+                    durationUs * i / WAVEFORM_SAMPLES,
+                    MediaExtractor.SEEK_TO_CLOSEST_SYNC
+                )
                 codec.flush()
                 levels[i] = decodeLevel(extractor, codec)
             }
@@ -109,7 +113,7 @@ private fun decodeLevel(extractor: MediaExtractor, codec: MediaCodec): Float {
             val output = codec.getOutputBuffer(outIndex)!!.order(ByteOrder.nativeOrder())
             val isFloat = codec.outputFormat.run {
                 containsKey(MediaFormat.KEY_PCM_ENCODING) &&
-                    getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+                        getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
             }
             if (isFloat) {
                 val samples = output.asFloatBuffer()

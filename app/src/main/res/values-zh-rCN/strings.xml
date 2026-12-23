@@ -218,11 +218,8 @@
     <string name="repeat">重复</string>
     <string name="favorite">收藏</string>
     <string name="sleep_timer">睡眠定时器</string>
-    <string name="support">支持</string>
     <string name="add_favorite">添加到收藏夹</string>
     <string name="remove_favorite">移出收藏夹</string>
-    <string name="favorite_playlists">收藏夹</string>
-    <string name="other_playlists">播放列表</string>
     <string name="use_turntable">黑胶唱机</string>
     <string name="use_turntable_desc">播放音乐的同时，将艺术作品以旋转唱片的形式展示。</string>
     <string name="select">选择</string>
@@ -248,6 +245,5 @@
     <string name="folder_tree_unsupported">只能选择设备存储上的文件夹</string>
     <string name="blacklist">黑名单</string>
     <string name="whitelist">白名单</string>
-    <string name="select_new_value">选择一个新值</string>
     <string name="bakery_desc">您正在收听的是新鲜出炉的节目！</string>
 </resources>

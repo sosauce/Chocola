@@ -14,7 +14,6 @@ import com.sosauce.chocola.core.data.library.AbstractTracksScanner
 import com.sosauce.chocola.core.data.local.FavoritesDao
 import com.sosauce.chocola.core.domain.library.search
 import com.sosauce.chocola.core.domain.model.CuteTrack
-import com.sosauce.chocola.core.domain.model.SearchSettings
 import com.sosauce.chocola.core.domain.util.combine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview

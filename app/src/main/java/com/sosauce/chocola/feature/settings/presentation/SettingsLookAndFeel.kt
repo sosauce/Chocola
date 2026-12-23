@@ -26,8 +26,8 @@ import com.sosauce.chocola.core.designsystem.theme.anyDarkColorScheme
 import com.sosauce.chocola.core.designsystem.theme.anyLightColorScheme
 import com.sosauce.chocola.core.presentation.preferences.rememberAppTheme
 import com.sosauce.chocola.core.presentation.preferences.rememberPaletteStyle
-import com.sosauce.chocola.core.presentation.preferences.rememberShowShuffleButton
 import com.sosauce.chocola.core.presentation.preferences.rememberShowAlbumTrackArtwork
+import com.sosauce.chocola.core.presentation.preferences.rememberShowShuffleButton
 import com.sosauce.chocola.core.presentation.preferences.rememberUseArtTheme
 import com.sosauce.chocola.core.presentation.preferences.rememberUseSystemFont
 import com.sosauce.chocola.feature.settings.presentation.components.PaletteTile

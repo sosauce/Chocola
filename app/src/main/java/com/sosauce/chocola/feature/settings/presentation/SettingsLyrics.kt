@@ -18,8 +18,8 @@ import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.LyricsAlignment
 import com.sosauce.chocola.core.presentation.preferences.rememberArtLyrics
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsAlignment
-import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFontSize
 import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFadingEdges
+import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFontSize
 import com.sosauce.nekobites.components.settings.SelectableTile
 import com.sosauce.nekobites.components.settings.SettingsGroup
 import com.sosauce.nekobites.components.settings.SettingsPicker

@@ -112,6 +112,7 @@ sealed interface PlaybackSettingsActions {
         val name: String,
         val emoji: String
     ) : PlaybackSettingsActions
+
     data class DeletePreset(val index: Int) : PlaybackSettingsActions
     data class SetBandGain(
         val frequency: Float,

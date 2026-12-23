@@ -3,13 +3,9 @@
 package com.sosauce.chocola.feature.lyrics.presentation
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.FloatingToolbarDefaults.vibrantFloatingToolbarColors
@@ -101,7 +97,8 @@ fun LyricsScreen(
     ) { paddingValues ->
 
         val applyFadingEdges = fadingEdges && musicState.lyrics.isNotEmpty()
-        val padding = if (applyFadingEdges) paddingValues + PaddingValues(vertical = 50.dp) else paddingValues
+        val padding =
+            if (applyFadingEdges) paddingValues + PaddingValues(vertical = 50.dp) else paddingValues
 
         LyricsList(
             contentPadding = padding,
@@ -111,7 +108,9 @@ fun LyricsScreen(
             emptyLyrics = emptyLyrics,
             modifier = Modifier
                 .thenIf(applyFadingEdges) {
-                    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+                    graphicsLayer {
+                        compositingStrategy = CompositingStrategy.Offscreen
+                    }.drawWithContent {
                         drawContent()
                         val fadeHeight = size.height * 0.14f
                         drawRect(

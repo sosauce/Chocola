@@ -120,13 +120,16 @@ class PlaylistViewModel(
                 viewModelScope.launch(Dispatchers.IO) {
                     val playlistFolder = File(
                         Environment.getExternalStorageDirectory(),
-                        DocumentsContract.getDocumentId(action.uri).substringAfter(':').substringBeforeLast('/', "")
+                        DocumentsContract.getDocumentId(action.uri).substringAfter(':')
+                            .substringBeforeLast('/', "")
                     )
                     application.contentResolver.openInputStream(action.uri)?.bufferedReader()
                         ?.useLines { lines ->
                             for (line in lines) {
                                 if (line.isBlank() || line.startsWith('#')) continue
-                                val path = if (line.startsWith('/')) line else playlistFolder.resolve(line).normalize().path
+                                val path =
+                                    if (line.startsWith('/')) line else playlistFolder.resolve(line)
+                                        .normalize().path
                                 tracksFromFile.add(getMediaIdFromFilePath(path))
                             }
 
@@ -169,7 +172,8 @@ class PlaylistViewModel(
         val previous = _state.value.playlists.find { it.id == id }?.banner
         val picked = banner?.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
         val stored = if (picked == null) banner else {
-            val file = File(application.filesDir, "playlist_banner_${System.currentTimeMillis()}.jpg")
+            val file =
+                File(application.filesDir, "playlist_banner_${System.currentTimeMillis()}.jpg")
             runCatching {
                 application.contentResolver.openInputStream(picked)?.use { input ->
                     file.outputStream().use { input.copyTo(it) }

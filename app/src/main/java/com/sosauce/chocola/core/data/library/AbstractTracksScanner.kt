@@ -9,19 +9,15 @@ import android.os.Bundle
 import android.provider.MediaStore
 import androidx.compose.ui.util.fastFilter
 import androidx.compose.ui.util.fastForEach
-import androidx.compose.ui.util.fastMap
 import androidx.core.net.toUri
 import com.sosauce.chocola.core.data.content.observe
 import com.sosauce.chocola.core.data.datastore.UserPreferences
 import com.sosauce.chocola.core.domain.library.ordered
-import com.sosauce.chocola.core.domain.library.sortByAlbum
 import com.sosauce.chocola.core.domain.model.CuteTrack
-import com.sosauce.chocola.core.domain.model.TrackSort
 import com.sosauce.chocola.core.domain.model.TracksSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +26,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
-import kotlin.math.min
 
 /**
  * An abstract way of containing function related to scanning tracks, so any part of the app that needs to fetch tracks can use the same scanning rules

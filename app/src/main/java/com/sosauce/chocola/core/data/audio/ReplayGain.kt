@@ -90,7 +90,12 @@ private fun Format.replayGain(): Float? {
                 is VorbisComment -> put(entry.key.lowercase(), entry.value)
                 is InternalFrame -> put(entry.description.lowercase(), entry.text)
                 is TextInformationFrame -> if (entry.id == "TXXX") {
-                    entry.description?.let { put(it.lowercase(), entry.values.firstOrNull().orEmpty()) }
+                    entry.description?.let {
+                        put(
+                            it.lowercase(),
+                            entry.values.firstOrNull().orEmpty()
+                        )
+                    }
                 }
             }
         }

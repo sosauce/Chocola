@@ -32,8 +32,8 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ripple
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -65,8 +65,8 @@ import com.sosauce.chocola.core.presentation.preferences.rememberLyricsFontSize
 import com.sosauce.chocola.core.presentation.util.toLyricsAlignment
 import com.sosauce.nekobites.animations.bouncySpec
 import com.sosauce.nekobites.components.NoXFound
-import com.sosauce.nekobites.helpers.rememberInteractionSource
 import com.sosauce.nekobites.components.Spacer
+import com.sosauce.nekobites.helpers.rememberInteractionSource
 import kotlinx.coroutines.launch
 
 @Composable

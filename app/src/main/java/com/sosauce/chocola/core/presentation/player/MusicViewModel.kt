@@ -78,6 +78,7 @@ class MusicViewModel(
     private var positionJob: Job? = null
 
     private val tracks = abstractTracksScanner.latestTracks
+
     @Volatile
     private var favoriteTrackIds: Set<Long> = emptySet()
 

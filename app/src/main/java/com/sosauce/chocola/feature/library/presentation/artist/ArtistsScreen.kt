@@ -38,7 +38,6 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.sosauce.chocola.R
 import com.sosauce.chocola.core.designsystem.components.CuteListItem
 import com.sosauce.chocola.core.designsystem.components.NoResult
-import com.sosauce.nekobites.components.SelectOverlayItem
 import com.sosauce.chocola.core.domain.model.Artist
 import com.sosauce.chocola.core.domain.player.MusicState
 import com.sosauce.chocola.core.domain.player.PlaySource
@@ -55,6 +54,7 @@ import com.sosauce.chocola.feature.library.presentation.artist.components.Favori
 import com.sosauce.nekobites.components.AnimatedSelectedIcon
 import com.sosauce.nekobites.components.LoadingBox
 import com.sosauce.nekobites.components.NoXFound
+import com.sosauce.nekobites.components.SelectOverlayItem
 import com.sosauce.sweetselect.rememberSweetSelectState
 import sv.lib.squircleshape.CornerSmoothing
 import sv.lib.squircleshape.SquircleShape

@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -94,7 +94,8 @@ fun WaveformSeekBar(
         val maxBarHeight = size.height - barWidth
         val drawBars = { color: Color ->
             for (i in 0 until WAVEFORM_SAMPLES) {
-                val level = lerp(PLACEHOLDER_LEVEL, levels?.getOrNull(i) ?: PLACEHOLDER_LEVEL, reveal.value)
+                val level =
+                    lerp(PLACEHOLDER_LEVEL, levels?.getOrNull(i) ?: PLACEHOLDER_LEVEL, reveal.value)
                 val halfHeight = maxBarHeight * level / 2
                 val x = slotWidth * (i + 0.5f)
                 drawLine(
