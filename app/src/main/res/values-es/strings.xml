@@ -79,7 +79,7 @@
     <string name="look_and_feel_desc">La música es tuya, ¿por qué no el estilo también?</string>
     <string name="now_playing">Reproduciendo ahora</string>
     <string name="library">Biblioteca</string>
-    <string name="library_desc">¡Gestiona todas tus pistas como un DJ!</string>
+    <string name="library_desc">¡Gestiona todas tus pistas, como un DJ!</string>
     <string name="add_queue">Añadir a la cola</string>
     <string name="art_as_bg">Portada como fondo</string>
     <string name="default_text">Predeterminado</string>
@@ -90,7 +90,7 @@
     <string name="better_luck_next_time">¡Más suerte la próxima vez!</string>
     <string name="no_playlist_desc">Sería genial que crearas una</string>
     <string name="no_album_desc">Prefieres los sencillos y eso está bien</string>
-    <string name="no_artist_desc">Seguro que el canto te sale mejor de todos modos</string>
+    <string name="no_artist_desc">Seguro que cantas mejor de todos modos</string>
     <string name="lyrics">Letras</string>
     <string name="playback_controls">Controles de reproducción</string>
     <string name="playback_controls_desc">¡Para quienes realmente aman la música!</string>
@@ -165,4 +165,13 @@
     <string name="lyrics_fading_edges">Desvanecer bordes de la letra</string>
     <string name="lyrics_fading_edges_desc">Desvanece la letra en los bordes superior e inferior de la pantalla completa.</string>
     <string name="equalizer_unavailable">El efecto de audio del dispositivo no está disponible. No se puede usar el ecualizador.</string>
+    <string name="add_favorite">Agregar a favoritos</string>
+    <string name="remove_favorite">Quitar de favoritos</string>
+    <string name="show_album_track_artwork">Mostrar portada de pista en albumes</string>
+    <string name="show_album_track_artwork_desc">Mostrar cada portada de pista en lugar del número de pista</string>
+    <string name="keep_alive_desc">Mantener la música reproduciendo cuando la app es removida de recientes</string>
+    <string name="replay_gain">Normalización de volumen</string>
+    <string name="replay_gain_desc">Ajustar volumen usando ReplayGain y etiquetas R128 cuando sea posible</string>
+    <string name="animated_art_background_desc">Usar una gradiente en movimiento basada en la portada. Reemplaza la portada de fondo mientras está habilitado.</string>
+    <string name="use_turntable_desc">Mostrar la portada como un disco giratorio mientras la música está sonando.</string>
 </resources>
