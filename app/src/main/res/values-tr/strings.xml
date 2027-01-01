@@ -13,7 +13,7 @@
     <string name="no_artists_found">Sanatçı bulunamadı!</string>
     <string name="artwork">Albüm kapağı</string>
     <string name="artists">Sanatçılar</string>
-    <string name="albums">Albüm</string>
+    <string name="albums">Albümler</string>
     <string name="close">Kapat</string>
     <string name="request_permission">İzin iste</string>
     <string name="no_music_title">Parça bulunamadı!</string>
@@ -216,4 +216,8 @@
     <string name="lyrics_fading_edges">Şarkı sözü kenarlarını soldur</string>
     <string name="lyrics_fading_edges_desc">Tam ekran şarkı sözü sayfasının üst ve alt kenarlarındaki sözleri soldur.</string>
     <string name="equalizer_unavailable">Cihazın ses efekti kullanılamıyor. Ekolayzır kullanılamaz.</string>
+    <string name="add_favorite">Favorilere ekle</string>
+    <string name="remove_favorite">Favorilerden kaldır</string>
+    <string name="show_album_track_artwork">Albümlerde parçaların kapak resmini göster</string>
+    <string name="show_album_track_artwork_desc">Her parçanın parça numarası yerine parçanın kapak resmini göster</string>
 </resources>
